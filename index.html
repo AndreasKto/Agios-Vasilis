@@ -7,6 +7,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Άγιος Βασίλης">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <title>Ο Άγιος Βασίλης στον ουρανό</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,6 +65,7 @@ input::placeholder{color:rgba(246,242,234,.45)}
 .seg span{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--line);border-radius:12px;font-weight:800;cursor:pointer}
 .seg input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .seg input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+.seg.wish span{font-size:14px;line-height:1.2;text-align:center;padding:6px 4px}
 .tog{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;border-top:1px solid var(--line);font-weight:600;cursor:pointer}
 .tog input{-webkit-appearance:none;appearance:none;flex:none;position:relative;width:52px;height:32px;margin:0;border-radius:99px;background:rgba(255,255,255,.2);cursor:pointer;transition:background .2s}
 .tog input::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s}
@@ -138,6 +143,13 @@ input::placeholder{color:rgba(246,242,234,.45)}
           <div class="f" style="margin:0"><label for="date">Ημερομηνία</label><input type="date" id="date"></div>
           <div class="f" style="margin:0"><label for="time">Ώρα</label><input type="time" id="time" step="60"></div>
         </div>
+        <fieldset class="seg wish f">
+          <legend>Ποια ευχή θα πει</legend>
+          <label><input type="radio" name="wish" value="auto"><span>Από την<br>ημερομηνία</span></label>
+          <label><input type="radio" name="wish" value="xmas"><span>Καλά<br>Χριστούγεννα</span></label>
+          <label><input type="radio" name="wish" value="ny"><span>Καλή<br>Πρωτοχρονιά</span></label>
+        </fieldset>
+        <p class="help" id="wishHelp" style="margin:-8px 0 16px"></p>
         <fieldset class="seg f">
           <legend>Πόσες φορές θα περάσει</legend>
           <label><input type="radio" name="passes" value="1"><span>1</span></label>
@@ -229,7 +241,7 @@ const RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').ma
 
 /* ---------- settings ---------- */
 const KEY='santa-sky-v3', Y=new Date().getFullYear();
-const DEF={names:'',date:Y+'-12-24',time:'20:00',passes:2,sound:true,voice:true,msg:true};
+const DEF={names:'',date:Y+'-12-24',time:'20:00',passes:2,wish:'auto',sound:true,voice:true,msg:true};
 let S=Object.assign({},DEF), hadSaved=false;
 try{
   const raw=localStorage.getItem(KEY),old=localStorage.getItem('santa-sky-v2')||localStorage.getItem('santa-sky-v1');
@@ -240,10 +252,12 @@ const F={names:$('names'),date:$('date'),time:$('time'),sound:$('sound'),voice:$
 function fill(){
   F.names.value=S.names;F.date.value=S.date;F.time.value=S.time;F.sound.checked=!!S.sound;F.voice.checked=!!S.voice;F.msg.checked=S.msg!==false;
   const r=document.querySelector('input[name=passes][value="'+S.passes+'"]');if(r)r.checked=true;
+  const w=document.querySelector('input[name=wish][value="'+S.wish+'"]')||document.querySelector('input[name=wish][value=auto]');if(w)w.checked=true;
 }
 function readForm(){
   S.names=F.names.value.trim();S.date=F.date.value||DEF.date;S.time=F.time.value||DEF.time;
   const r=document.querySelector('input[name=passes]:checked');S.passes=r?+r.value:2;
+  const w=document.querySelector('input[name=wish]:checked');S.wish=w?w.value:'auto';
   S.sound=F.sound.checked;S.voice=F.voice.checked;S.msg=F.msg.checked;
   try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
   ticket();
@@ -251,7 +265,8 @@ function readForm(){
 function names(){return S.names.split(/\s*[,;&+]\s*|\s+και\s+/i).map(s=>s.trim()).filter(Boolean).slice(0,6);}
 function joinNames(a){return a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+' και '+a[a.length-1];}
 function occ(){
-  const d=(S.date||DEF.date).split('-').map(Number),m=d[1],day=d[2],ny=(m===12&&day>=31)||(m===1&&day<=6);
+  const d=(S.date||DEF.date).split('-').map(Number),m=d[1],day=d[2];
+  const ny=S.wish==='ny'?true:S.wish==='xmas'?false:(m===12&&day>=31)||(m===1&&day<=6);
   return ny?{ny:true,eve:'της Πρωτοχρονιάς',wish:'Καλή Πρωτοχρονιά',next:'την επόμενη Πρωτοχρονιά'}:{ny:false,eve:'των Χριστουγέννων',wish:'Καλά Χριστούγεννα',next:'τα επόμενα Χριστούγεννα'};
 }
 function goodList(){const n=names();return n.length===1?n[0]+', είσαι στη λίστα με τα καλά παιδιά!':n.length?joinNames(n)+', είστε στη λίστα με τα καλά παιδιά!':'Είστε στη λίστα με τα καλά παιδιά!';}
@@ -287,6 +302,7 @@ function ticket(){
   if(now<T[0])r=rel(T[0]-now)+(T.length>1?' · '+T.length+' περάσματα':'');
   else if(now<T[T.length-1]+GRACE)r='Είναι η ώρα του! Ανοίξτε τον ουρανό.';
   else r='Αυτή η ώρα έχει περάσει. Αλλάξτε την ημερομηνία στις ρυθμίσεις.';
+  const wh=$('wishHelp');if(wh)wh.textContent=S.wish==='xmas'||S.wish==='ny'?'Θα πει «'+occ().wish+'!» όποια ημερομηνία κι αν βάλετε.':occ().ny?'Θα πει «Καλή Πρωτοχρονιά!», αφού η ημερομηνία είναι από 31/12 ως 6/1.':'Θα πει «Καλά Χριστούγεννα!». Από 31/12 ως 6/1 θα έλεγε «Καλή Πρωτοχρονιά!».';
   const ld=$('lead');if(ld)ld.textContent='Την παραμονή '+occ().eve+', σηκώστε το κινητό στο παράθυρο. Το ραντάρ δείχνει πού βρίσκεται ο Άγιος Βασίλης και, την ώρα που ορίσατε, το έλκηθρό του έρχεται μέσα από την κάμερα και σας μιλάει.';
   $('ticket').innerHTML='<div class="tm">'+hhmm(T[0])+'</div><div class="d">'+esc(dayName(T[0]))+'</div><div class="r">'+esc(r)+(n?' · '+esc(n):'')+'</div>';
 }
@@ -751,23 +767,31 @@ function edgeArrow(c,v,x,y,now){
 const msgCv=document.createElement('canvas'),mctx=msgCv.getContext('2d',{willReadFrequently:true});
 const glowCv=document.createElement('canvas'),gctx=glowCv.getContext('2d');
 let MSG=null;
-function startMsg(v,fx0,fy0,yTop){
+function startMsg(v,fx0,fy0){
   const W=v.W,H=v.H,maxW=W*.86;
-  let fs=Math.min(68,W*.14),lines=names().length?[occ().wish+',',joinNames(names())+'!']:[occ().wish+'!'];
+  /* the free band of sky: below the radar card, above the camera button */
+  const rb=$('radar').getBoundingClientRect(),sb=$('shot').getBoundingClientRect();
+  const top=(rb.bottom>0?rb.bottom:70)+6,bot=(sb.top>0?sb.top:H-110)-6,avail=Math.max(90,bot-top);
+  const nm=names().length?joinNames(names()):'';
+  const fit=ls=>{let f=Math.min(68,W*.14);mctx.font='italic 700 '+f+'px '+SERIF;
+    const w=Math.max.apply(null,ls.map(l=>mctx.measureText(l).width));if(w>maxW)f*=maxW/w;
+    const h=f*(1.12*ls.length+.7);if(h>avail)f*=avail/h;return {fs:f,lines:ls};};
+  const two=fit(nm?[occ().wish+',',nm+'!']:[occ().wish+'!']),one=nm?fit([occ().wish+', '+nm+'!']):two;
+  let L=one.fs>two.fs*1.08?one:two,fs=L.fs,lines=L.lines;
   const font=()=>'italic 700 '+fs+'px '+SERIF;
-  mctx.font=font();let wmax=Math.max.apply(null,lines.map(l=>mctx.measureText(l).width));
-  if(wmax>maxW){
-    fs=Math.max(32,fs*maxW/wmax);mctx.font=font();
-    const outL=[];lines.forEach(l=>{if(mctx.measureText(l).width<=maxW){outL.push(l);return;}let cur='';l.split(' ').forEach(wd=>{const tt=cur?cur+' '+wd:wd;if(cur&&mctx.measureText(tt).width>maxW){outL.push(cur);cur=wd;}else cur=tt;});if(cur)outL.push(cur);});
-    lines=outL;
+  if(fs<26){
+    /* many names: wrap the words, then shrink to the free band */
+    fs=26;mctx.font=font();const outL=[];
+    (nm?[occ().wish+',',nm+'!']:[occ().wish+'!']).forEach(l=>{let cur='';l.split(' ').forEach(wd=>{const tt=cur?cur+' '+wd:wd;if(cur&&mctx.measureText(tt).width>maxW){outL.push(cur);cur=wd;}else cur=tt;});if(cur)outL.push(cur);});
+    lines=outL;const h=fs*(1.12*lines.length+.7);if(h>avail)fs=Math.max(16,fs*avail/h);
   }
-  const lh=fs*1.12,padY=fs*.5,tw=Math.ceil(W),th=Math.ceil(lh*lines.length+padY*2);
+  const lh=fs*1.12,padY=fs*.35,tw=Math.ceil(W),th=Math.ceil(lh*lines.length+padY*2);
   msgCv.width=tw;msgCv.height=th;mctx.font=font();mctx.textAlign='center';mctx.textBaseline='middle';mctx.fillStyle='#fff';
   lines.forEach((l,i)=>mctx.fillText(l,tw/2,padY+lh*(i+.5)));
   const data=mctx.getImageData(0,0,tw,th).data,step=Math.max(2,Math.round(fs/15));let pts=[];
   for(let yy=0;yy<th;yy+=step)for(let xx=0;xx<tw;xx+=step)if(data[(yy*tw+xx)*4+3]>150)pts.push([xx,yy]);
   if(pts.length>760){const st=pts.length/760,kp=[];for(let i=0;i<760;i++)kp.push(pts[Math.floor(i*st)]);pts=kp;}
-  const y0=yTop!=null?clamp(yTop,120,Math.max(120,H-th-150)):clamp(H*.56-th/2,120,Math.max(120,H-th-150));
+  const y0=Math.round(top+Math.max(0,avail-th)*.55);
   glowCv.width=Math.ceil(tw*DPR);glowCv.height=Math.ceil(th*DPR);
   gctx.setTransform(DPR,0,0,DPR,0,0);gctx.font=font();gctx.textAlign='center';gctx.textBaseline='middle';gctx.fillStyle='#fff6dc';
   gctx.shadowColor='rgba(255,196,90,.95)';gctx.shadowBlur=18*DPR;lines.forEach((l,i)=>gctx.fillText(l,tw/2,padY+lh*(i+.5)));
@@ -1083,11 +1107,20 @@ function show(m){
   document.documentElement.style.overflow=m==='sky'?'hidden':'';
   if(m==='sky')sizeFx();else{ticket();sizeHero();}
 }
+function goFull(){
+  const d=document.documentElement,rq=d.requestFullscreen||d.webkitRequestFullscreen;
+  if(!rq||document.fullscreenElement||document.webkitFullscreenElement)return;
+  try{const p=rq.call(d,{navigationUI:'hide'});if(p&&p.catch)p.catch(()=>{});}catch(e){}
+}
+function leaveFull(){
+  try{if(document.fullscreenElement&&document.exitFullscreen){const p=document.exitFullscreen();if(p&&p.catch)p.catch(()=>{});}else if(document.webkitFullscreenElement&&document.webkitExitFullscreen)document.webkitExitFullscreen();}catch(e){}
+}
 async function enterSky(test){
   readForm();
   initAudio();
   try{SV.muted=true;const pv=SV.play();if(pv&&pv.then)pv.then(()=>{if(!FLY||!FLY.vid||!FLY.started)SV.pause();}).catch(()=>{});}catch(e){}
   const pO=startOri(),pC=startCam();
+  goFull();
   show('sky');wake();hud(performance.now());
   await Promise.allSettled([pO,pC]);
   SKY.ppd=calcPPD();
@@ -1097,7 +1130,7 @@ function exitSky(){
   stopCam();try{SV.pause();}catch(e){}voiceStop();dimRadar(false);heroNext=0;heroCut=false;
   FLY=null;PENDING=null;MSG=null;TRAIL.length=0;
   try{if(WL)WL.release();}catch(e){}WL=null;
-  show('setup');$('prefs').open=true;
+  leaveFull();show('setup');$('prefs').open=true;
 }
 
 /* ---------- start ---------- */
@@ -1106,6 +1139,8 @@ fill();ticket();if(!hadSaved)$('prefs').open=true;
 $('form').addEventListener('input',readForm);$('form').addEventListener('change',readForm);$('form').addEventListener('submit',e=>e.preventDefault());
 $('go').addEventListener('click',()=>enterSky(false));
 $('test').addEventListener('click',()=>enterSky(true));
+/* if fullscreen was left (back button, swipe), a tap on the sky brings it back */
+$('sky').addEventListener('click',()=>{if(mode==='sky')goFull();});
 addEventListener('resize',()=>{if(mode==='sky')sizeFx();else sizeHero();});
 setInterval(()=>{if(mode==='setup')ticket();},30000);
 try{if(document.fonts&&document.fonts.load){document.fonts.load('italic 700 40px Alegreya');document.fonts.load('800 20px Alegreya');}}catch(e){}
