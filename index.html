@@ -148,7 +148,7 @@ label.sub{font-weight:600;font-size:13px;color:var(--muted)}
 .story.accent{font:italic 600 20px/1.4 var(--serif);color:#e7c77a;margin-top:4px}
 .col .btn{max-width:340px;margin-top:10px}
 .foot{font:700 11px var(--sans);letter-spacing:.2em;color:#7486bd;margin:8px 0 0}
-.radarbig{display:block;width:min(70vw,270px);height:min(70vw,270px);margin:2px 0}
+.radarbig{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation;display:block;width:min(70vw,270px);height:min(70vw,270px);margin:2px 0}
 .count{font:300 clamp(60px,19vw,88px)/1 var(--sans);letter-spacing:.03em;color:#f3dfa6;font-variant-numeric:tabular-nums;margin-top:2px}
 .count small{display:block;font:500 16px var(--sans);letter-spacing:0;color:var(--muted);margin-top:6px}
 .energy{width:100%;padding:14px 16px;border-radius:18px;background:rgba(22,34,70,.62);border:1px solid rgba(255,255,255,.12);margin-top:6px}
@@ -221,6 +221,7 @@ label.sub{font-weight:600;font-size:13px;color:var(--muted)}
       <h2>Μυστικά για τους γονείς</h2>
       <ol>
         <li><b>Πώς παίζεται:</b> πάτησε «Ενεργοποίηση μαγικής κάμερας» και δώσε το κινητό στο παιδί. Θα δει έναν μαγικό ανιχνευτή με αντίστροφη μέτρηση. Την ώρα που όρισες πατάει «Άνοιξε τη μαγική κάμερα», σηκώνει το κινητό στον ουρανό, και έρχεται ο Άγιος Βασίλης.</li>
+        <li><b>Για να μην περιμένετε:</b> στον μαγικό ανιχνευτή, κράτησε πατημένο το ραντάρ για ενάμισι δευτερόλεπτο. Η μέτρηση πηγαίνει στα τελευταία 10 δευτερόλεπτα.</li>
         <li><b>Πίσω σε αυτή τη σελίδα:</b> κράτησε πατημένο το μικρό κουμπί πάνω δεξιά για δύο δευτερόλεπτα.</li>
         <li><b>Να ξαναπεράσει:</b> στην κάμερα, κράτησε πατημένη την κάρτα του ραντάρ για ένα δευτερόλεπτο.</li>
         <li>Σβήσε τα φώτα του δωματίου ή άνοιξε το παράθυρο, για να μη φαίνονται αντανακλάσεις στο τζάμι. Δυνάμωσε την ένταση.</li>
@@ -1321,10 +1322,15 @@ function drawWait(nowP,force){
     /* the journey from the North Pole, spread over the last three hours (or over a short test) */
     const m=(MAGIC.span<TRIP?rem/MAGIC.span*TRIP:rem)/60000;
     if(m>180)tx=E<.01?'Ο ανιχνευτής ψάχνει στον ουρανό…':'Ανιχνεύεται χριστουγεννιάτικη μαγεία στον ουρανό…';
-    else{tx=ROUTE[0][1];for(const q of ROUTE)if(m<=q[0])tx=q[1];tx+='…';}
+    else{tx=ROUTE[0][1];for(const q of ROUTE)if(m<=q[0])tx=q[1];if(!/!$/.test(tx))tx+='…';}
   }
   setT($('eTxt'),tx);
   if(done&&$('openCam').hidden){$('openCam').hidden=false;}
+}
+/* secret for parents: hold the radar to jump to the last 10 seconds, so the child still gets the finale */
+function skipCountdown(){
+  if(!MAGIC||mode!=='wait')return;
+  const now=Date.now();if(MAGIC.target-now>10500){MAGIC.target=now+10000;MAGIC.lastSec=null;drawWait(performance.now(),true);}
 }
 function toParent(){
   MAGIC=null;try{if(WL)WL.release();}catch(e){}WL=null;leaveFull();show('setup');
@@ -1377,7 +1383,7 @@ $('test2').addEventListener('click',()=>startMagic(true));
 $('test').addEventListener('click',()=>enterSky('test'));
 $('ready').addEventListener('click',startCountdown);
 $('openCam').addEventListener('click',()=>{MAGIC=null;enterSky('magic');});
-longPress($('gear2'),1500,toParent);longPress($('gear3'),1500,toParent);
+longPress($('gear2'),1500,toParent);longPress($('gear3'),1500,toParent);longPress($('radarCv'),1500,skipCountdown);
 /* if fullscreen was left (back button, swipe), a tap brings it back */
 ['intro','wait','sky'].forEach(id=>$(id).addEventListener('click',()=>{if(mode===id)goFull();}));
 addEventListener('resize',()=>{if(mode==='sky')sizeFx();});
