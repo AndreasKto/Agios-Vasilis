@@ -171,68 +171,68 @@ label.sub{font-weight:600;font-size:13px;color:var(--muted)}
   <div class="wrap">
     <header class="brand">
       <canvas class="emblem" id="emb1" aria-hidden="true"></canvas>
-      <h1 class="title">Η Μαγική Κάμερα<br>του Αγίου Βασίλη</h1>
-      <p class="tag">ΔΕΣ ΤΗ ΜΑΓΕΙΑ · ΔΕΣ ΤΟΝ ΑΓΙΟ ΒΑΣΙΛΗ</p>
+      <h1 class="title" data-th="p_h1">Η Μαγική Κάμερα<br>του Αγίου Βασίλη</h1>
+      <p class="tag" data-t="p_tag">ΔΕΣ ΤΗ ΜΑΓΕΙΑ · ΔΕΣ ΤΟΝ ΑΓΙΟ ΒΑΣΙΛΗ</p>
     </header>
 
     <section class="card">
-      <p class="kick">✦ ΡΥΘΜΙΣΕΙΣ ΓΟΝΕΑ</p>
-      <h2>Η μαγική συνάντηση</h2>
-      <p class="help">Ετοίμασε μια αξέχαστη χριστουγεννιάτικη έκπληξη για το παιδί σου.</p>
+      <p class="kick" data-t="p_kick">✦ ΡΥΘΜΙΣΕΙΣ ΓΟΝΕΑ</p>
+      <h2 data-t="p_h2">Η μαγική συνάντηση</h2>
+      <p class="help" data-t="p_intro">Ετοίμασε μια αξέχαστη χριστουγεννιάτικη έκπληξη για το παιδί σου.</p>
       <form id="form" autocomplete="off">
         <div class="f">
-          <label for="names">Όνομα παιδιού</label>
-          <input type="text" id="names" maxlength="60" placeholder="π.χ. Ναταλία" enterkeyhint="done">
-          <p class="help">Όπως θα το γράψει ο Άγιος Βασίλης με αστερόσκονη, π.χ. «Γιώργο», «Ναταλία». Για περισσότερα παιδιά, χώρισέ τα με κόμμα.</p>
+          <label for="names" data-t="p_name">Όνομα παιδιού</label>
+          <input type="text" id="names" maxlength="60" placeholder="π.χ. Ναταλία" data-tph="p_nameEg" enterkeyhint="done">
+          <p class="help" data-t="p_nameHelp">Όπως θα το γράψει ο Άγιος Βασίλης με αστερόσκονη, π.χ. «Γιώργο», «Ναταλία». Για περισσότερα παιδιά, χώρισέ τα με κόμμα.</p>
         </div>
         <div class="f">
-          <label for="lang">Γλώσσα Αγίου Βασίλη</label>
-          <select id="lang"><option value="el">🇬🇷 Ελληνικά</option><option value="en">🇬🇧 English</option></select>
-          <p class="help">Σε αυτή τη γλώσσα μιλάει ο Άγιος Βασίλης και γράφονται όσα βλέπει το παιδί.</p>
+          <label for="lang" data-t="p_lang">Γλώσσα Αγίου Βασίλη</label>
+          <select id="lang"><option value="el">🇬🇷 Ελληνικά</option><option value="en">🇬🇧 English</option><option value="ru">🇷🇺 Русский</option></select>
+          <p class="help" data-t="p_langHelp">Σε αυτή τη γλώσσα μιλάει ο Άγιος Βασίλης και εμφανίζεται όλη η εφαρμογή.</p>
         </div>
-        <p class="lbl">Πότε θα εμφανιστεί;</p>
-        <div class="f"><label class="sub" for="date">Ημερομηνία</label><input type="date" id="date"></div>
-        <div class="f"><label class="sub" for="hh">Ώρα</label>
+        <p class="lbl" data-t="p_when">Πότε θα εμφανιστεί;</p>
+        <div class="f"><label class="sub" for="date" data-t="p_date">Ημερομηνία</label><input type="date" id="date"></div>
+        <div class="f"><label class="sub" for="hh" data-t="p_time">Ώρα</label>
           <div class="clock">
-            <div class="spin" data-max="23"><button type="button" class="nb up" tabindex="-1" aria-hidden="true"></button><input id="hh" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Ώρα, 00 έως 23"><button type="button" class="nb dn" tabindex="-1" aria-hidden="true"></button></div>
+            <div class="spin" data-max="23"><button type="button" class="nb up" tabindex="-1" aria-hidden="true"></button><input id="hh" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Ώρα, 00 έως 23" data-ta="p_hhA"><button type="button" class="nb dn" tabindex="-1" aria-hidden="true"></button></div>
             <b aria-hidden="true">:</b>
-            <div class="spin" data-max="59"><button type="button" class="nb up" tabindex="-1" aria-hidden="true"></button><input id="mm" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Λεπτά, 00 έως 59"><button type="button" class="nb dn" tabindex="-1" aria-hidden="true"></button></div>
+            <div class="spin" data-max="59"><button type="button" class="nb up" tabindex="-1" aria-hidden="true"></button><input id="mm" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Λεπτά, 00 έως 59" data-ta="p_mmA"><button type="button" class="nb dn" tabindex="-1" aria-hidden="true"></button></div>
           </div>
-          <p class="help" style="margin-top:6px">Γράψε την ώρα ή σύρε τα νούμερα πάνω-κάτω. Ισχύει η ώρα του κινητού.</p>
+          <p class="help" style="margin-top:6px" data-t="p_timeHelp">Γράψε την ώρα ή σύρε τα νούμερα πάνω-κάτω. Ισχύει η ώρα του κινητού.</p>
         </div>
         <div class="ticket" id="ticket" aria-live="polite"></div>
-        <button class="btn gold" id="go" type="button">✦ Ενεργοποίηση μαγικής κάμερας</button>
+        <button class="btn gold" id="go" type="button" data-t="p_go">✦ Ενεργοποίηση μαγικής κάμερας</button>
         <p class="help center gold-note" id="goNote" style="margin-top:10px" hidden></p>
         <details class="prefs" id="prefs">
-          <summary>Περισσότερες ρυθμίσεις</summary>
+          <summary data-t="p_more">Περισσότερες ρυθμίσεις</summary>
           <fieldset class="seg wish f">
-          <legend>Ποια ευχή θα πει</legend>
-          <label><input type="radio" name="wish" value="auto"><span>Από την<br>ημερομηνία</span></label>
-          <label><input type="radio" name="wish" value="xmas"><span>Καλά<br>Χριστούγεννα</span></label>
-          <label><input type="radio" name="wish" value="ny"><span>Καλή<br>Πρωτοχρονιά</span></label>
+          <legend data-t="p_wish">Ποια ευχή θα πει</legend>
+          <label><input type="radio" name="wish" value="auto"><span data-th="p_wAuto">Από την<br>ημερομηνία</span></label>
+          <label><input type="radio" name="wish" value="xmas"><span data-th="p_wX">Καλά<br>Χριστούγεννα</span></label>
+          <label><input type="radio" name="wish" value="ny"><span data-th="p_wNY">Καλή<br>Πρωτοχρονιά</span></label>
         </fieldset>
         <p class="help" id="wishHelp" style="margin:-8px 0 16px"></p>
-          <label class="tog"><span>Κουδουνάκια και μουσική</span><input type="checkbox" id="sound"></label>
-        <label class="tog"><span>Το όνομα γράφεται στον ουρανό με αστερόσκονη</span><input type="checkbox" id="msg"></label>
-        <label class="tog"><span>Ο Άγιος Βασίλης μιλάει στο παιδί: «Με ανακάλυψες; Χο χο χο!»</span><input type="checkbox" id="voice"></label>
-          <button class="btn ghost" id="test2" type="button" style="margin-top:14px">Δοκιμή όλης της σειράς (μέτρηση 15″)</button>
-          <button class="btn ghost" id="test" type="button" style="margin-top:10px">Δοκιμή: κατευθείαν στην κάμερα</button>
+          <label class="tog"><span data-t="p_sound">Κουδουνάκια και μουσική</span><input type="checkbox" id="sound"></label>
+        <label class="tog"><span data-t="p_msg">Το όνομα γράφεται στον ουρανό με αστερόσκονη</span><input type="checkbox" id="msg"></label>
+        <label class="tog"><span data-t="p_voice">Ο Άγιος Βασίλης μιλάει στο παιδί: «Με ανακάλυψες; Χο χο χο!»</span><input type="checkbox" id="voice"></label>
+          <button class="btn ghost" id="test2" type="button" style="margin-top:14px" data-t="p_test2">Δοκιμή όλης της σειράς (μέτρηση 15″)</button>
+          <button class="btn ghost" id="test" type="button" style="margin-top:10px" data-t="p_test">Δοκιμή: κατευθείαν στην κάμερα</button>
         </details>
       </form>
     </section>
 
-    <p class="quote">«Μερικά πράγματα μπορείς να τα δεις μόνο μέσα από τη μαγεία…»</p>
+    <p class="quote" data-t="p_quote">«Μερικά πράγματα μπορείς να τα δεις μόνο μέσα από τη μαγεία…»</p>
 
     <section class="secrets">
-      <h2>Μυστικά για τους γονείς</h2>
+      <h2 data-t="p_secrets">Μυστικά για τους γονείς</h2>
       <ol>
-        <li><b>Πώς παίζεται:</b> πάτησε «Ενεργοποίηση μαγικής κάμερας» και δώσε το κινητό στο παιδί. Θα δει έναν μαγικό ανιχνευτή με αντίστροφη μέτρηση. Την ώρα που όρισες πατάει «Άνοιξε τη μαγική κάμερα», σηκώνει το κινητό στον ουρανό, και έρχεται ο Άγιος Βασίλης.</li>
-        <li><b>Για να μην περιμένετε:</b> στον μαγικό ανιχνευτή, κράτησε πατημένο το ραντάρ για ενάμισι δευτερόλεπτο. Η μέτρηση πηγαίνει στα τελευταία 10 δευτερόλεπτα.</li>
-        <li><b>Πίσω σε αυτή τη σελίδα:</b> κράτησε πατημένο το μικρό κουμπί πάνω δεξιά για δύο δευτερόλεπτα.</li>
-        <li><b>Να ξαναπεράσει:</b> στην κάμερα, κράτησε πατημένη την κάρτα του ραντάρ για ένα δευτερόλεπτο.</li>
-        <li>Σβήσε τα φώτα του δωματίου ή άνοιξε το παράθυρο, για να μη φαίνονται αντανακλάσεις στο τζάμι. Δυνάμωσε την ένταση.</li>
-        <li>Το κουμπί της κάμερας αποθηκεύει τις φωτογραφίες στο κινητό. Όσες τραβάει μόνη της η εφαρμογή είναι κάτω αριστερά.</li>
-        <li>Το όνομα μένει μόνο σε αυτό το κινητό.</li>
+        <li data-th="p_s1"><b>Πώς παίζεται:</b> πάτησε «Ενεργοποίηση μαγικής κάμερας» και δώσε το κινητό στο παιδί. Θα δει έναν μαγικό ανιχνευτή με αντίστροφη μέτρηση. Την ώρα που όρισες πατάει «Άνοιξε τη μαγική κάμερα», σηκώνει το κινητό στον ουρανό, και έρχεται ο Άγιος Βασίλης.</li>
+        <li data-th="p_s2"><b>Για να μην περιμένετε:</b> στον μαγικό ανιχνευτή, κράτησε πατημένο το ραντάρ για ενάμισι δευτερόλεπτο. Η μέτρηση πηγαίνει στα τελευταία 10 δευτερόλεπτα.</li>
+        <li data-th="p_s3"><b>Πίσω σε αυτή τη σελίδα:</b> κράτησε πατημένο το μικρό κουμπί πάνω δεξιά για δύο δευτερόλεπτα.</li>
+        <li data-th="p_s4"><b>Να ξαναπεράσει:</b> στην κάμερα, κράτησε πατημένη την κάρτα του ραντάρ για ένα δευτερόλεπτο.</li>
+        <li data-th="p_s5">Σβήσε τα φώτα του δωματίου ή άνοιξε το παράθυρο, για να μη φαίνονται αντανακλάσεις στο τζάμι. Δυνάμωσε την ένταση.</li>
+        <li data-th="p_s6">Το κουμπί της κάμερας αποθηκεύει τις φωτογραφίες στο κινητό. Όσες τραβάει μόνη της η εφαρμογή είναι κάτω αριστερά.</li>
+        <li data-th="p_s7">Το όνομα μένει μόνο σε αυτό το κινητό.</li>
       </ol>
     </section>
   </div>
@@ -250,7 +250,7 @@ label.sub{font-weight:600;font-size:13px;color:var(--muted)}
     <button class="btn gold" id="ready" type="button" data-t="ready">✦ Πάμε!</button>
     <p class="foot" data-t="foot">✦ ΧΡΙΣΤΟΥΓΕΝΝΙΑΤΙΚΗ ΜΑΓΕΙΑ ✦</p>
   </div>
-  <button class="gear corner" id="gear2" type="button" aria-label="Για γονείς, κράτησε πατημένο"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1"/></svg></button>
+  <button class="gear corner" id="gear2" type="button" aria-label="Για γονείς, κράτησε πατημένο" data-ta="gear"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1"/></svg></button>
 </section>
 
 <section class="screen" id="wait" hidden>
@@ -265,7 +265,7 @@ label.sub{font-weight:600;font-size:13px;color:var(--muted)}
     <button class="btn gold glow" id="openCam" type="button" hidden data-t="openCam">✦ Άνοιξε τη μαγική κάμερα</button>
     <p class="quote" id="wQuote"></p>
   </div>
-  <button class="gear corner" id="gear3" type="button" aria-label="Για γονείς, κράτησε πατημένο"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1"/></svg></button>
+  <button class="gear corner" id="gear3" type="button" aria-label="Για γονείς, κράτησε πατημένο" data-ta="gear"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1"/></svg></button>
 </section>
 
 <video id="sv" muted playsinline preload="auto" aria-hidden="true" tabindex="-1" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none"></video>
@@ -278,7 +278,7 @@ label.sub{font-weight:600;font-size:13px;color:var(--muted)}
       <div class="scope" aria-hidden="true"><i class="sweep"></i><i class="home"></i><b id="blip"></b></div>
       <div class="rt" aria-live="polite"><small data-t="radar">Ραντάρ Αγίου Βασίλη</small><strong id="st1" data-t="looking">Ψάχνω τον Άγιο Βασίλη</strong><span id="st2"></span></div>
     </div>
-    <button class="gear" id="gear" type="button" aria-label="Για γονείς, κρατήστε πατημένο"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1"/></svg></button>
+    <button class="gear" id="gear" type="button" aria-label="Για γονείς, κράτησε πατημένο" data-ta="gear"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1"/></svg></button>
   </div>
   <div class="hint" id="hint" hidden><svg viewBox="0 0 24 24" fill="none" stroke="#f2c14e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg><span data-t="hint">Στρέψε το κινητό στον ουρανό</span></div>
   <div class="big" id="big" hidden></div>
@@ -291,10 +291,10 @@ label.sub{font-weight:600;font-size:13px;color:var(--muted)}
   <div class="flash" id="flash"></div>
 </div>
 
-<div class="modal" id="photoModal" hidden role="dialog" aria-modal="true" aria-label="Φωτογραφία">
+<div class="modal" id="photoModal" hidden role="dialog" aria-modal="true" aria-label="Φωτογραφία" data-ta="photo">
   <div class="sheet">
     <img id="photoImg" alt="Φωτογραφία με τον Άγιο Βασίλη στον ουρανό" data-talt="photoAlt">
-    <div class="pager" id="pager"><button type="button" id="prev" aria-label="Προηγούμενη">‹</button><span class="help" id="pcount"></span><button type="button" id="next" aria-label="Επόμενη">›</button></div>
+    <div class="pager" id="pager"><button type="button" id="prev" aria-label="Προηγούμενη" data-ta="prev">‹</button><span class="help" id="pcount"></span><button type="button" id="next" aria-label="Επόμενη" data-ta="next">›</button></div>
     <p class="help" id="saveHelp">Για να την κρατήσετε: «Αποθήκευση», ή πατήστε παρατεταμένα πάνω στη φωτογραφία.</p>
     <button class="btn primary" id="save" type="button" data-t="save">Αποθήκευση</button>
     <button class="btn ghost" id="closeP" type="button" data-t="back">Πίσω στον ουρανό</button>
@@ -303,11 +303,11 @@ label.sub{font-weight:600;font-size:13px;color:var(--muted)}
 
 <div class="modal" id="parent" hidden role="dialog" aria-modal="true" aria-labelledby="pt">
   <div class="sheet">
-    <h2 id="pt">Για τους γονείς</h2>
+    <h2 id="pt" data-t="parT">Για τους γονείς</h2>
     <p class="help" id="pinfo"></p>
-    <button class="btn primary" id="pNow" type="button">Να περάσει τώρα</button>
-    <button class="btn ghost" id="pSet" type="button">Ρυθμίσεις</button>
-    <button class="btn ghost" id="pClose" type="button">Συνέχεια</button>
+    <button class="btn primary" id="pNow" type="button" data-t="parNow">Να περάσει τώρα</button>
+    <button class="btn ghost" id="pSet" type="button" data-t="parSet">Ρυθμίσεις</button>
+    <button class="btn ghost" id="pClose" type="button" data-t="parClose">Συνέχεια</button>
   </div>
 </div>
 
@@ -340,7 +340,7 @@ try{
 }catch(e){}
 const F={names:$('names'),lang:$('lang'),date:$('date'),hh:$('hh'),mm:$('mm'),sound:$('sound'),voice:$('voice'),msg:$('msg')};
 function fill(){
-  F.names.value=S.names;F.lang.value=S.lang==='en'?'en':'el';F.date.value=S.date;
+  F.names.value=S.names;F.lang.value=TX[S.lang]?S.lang:'el';F.date.value=S.date;
   const tp=(S.time||DEF.time).split(':');setSpin(F.hh,+tp[0]||0);setSpin(F.mm,+tp[1]||0);F.sound.checked=!!S.sound;F.voice.checked=!!S.voice;F.msg.checked=S.msg!==false;
   const r=document.querySelector('input[name=passes][value="'+S.passes+'"]');if(r)r.checked=true;
   const w=document.querySelector('input[name=wish][value="'+S.wish+'"]')||document.querySelector('input[name=wish][value=auto]');if(w)w.checked=true;
@@ -379,17 +379,19 @@ document.querySelectorAll('.spin').forEach(sp=>{
   inp.addEventListener('blur',()=>{const d=inp.value.replace(/\D/g,'');setSpin(inp,d===''?cur():Math.min(+d,max));commit();});
 });
 function readForm(){
-  S.names=F.names.value.trim();S.lang=F.lang.value==='en'?'en':'el';S.date=F.date.value||DEF.date;S.time=pad(+F.hh.dataset.ok||0)+':'+pad(+F.mm.dataset.ok||0);
+  S.names=F.names.value.trim();S.lang=TX[F.lang.value]?F.lang.value:'el';S.date=F.date.value||DEF.date;S.time=pad(+F.hh.dataset.ok||0)+':'+pad(+F.mm.dataset.ok||0);
   S.passes=1;
   const w=document.querySelector('input[name=wish]:checked');S.wish=w?w.value:'auto';
   S.sound=F.sound.checked;S.voice=F.voice.checked;S.msg=F.msg.checked;
   try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
-  ticket();
+  applyLang();ticket();
 }
-function names(){return S.names.split(/\s*[,;&+]\s*|\s+και\s+|\s+and\s+/i).map(s=>s.trim()).filter(Boolean).slice(0,6);}
-function joinNames(a){return a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+(EN()?' and ':' και ')+a[a.length-1];}
+function names(){return S.names.split(/\s*[,;&+]\s*|\s+και\s+|\s+and\s+|\s+и\s+/i).map(s=>s.trim()).filter(Boolean).slice(0,6);}
+function joinNames(a){return a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+X_().and+a[a.length-1];}
 
-/* ---------- what the child sees and hears, in Santa's language ---------- */
+/* ---------- every word of the app, in Santa's language (the parent page too) ---------- */
+const elP=(n,one,many)=>n+' '+(n===1?one:many),enP=elP;
+const ruW=(n,a,b,c)=>{const t=n%10,h=n%100;return t===1&&h!==11?a:t>=2&&t<=4&&(h<12||h>14)?b:c;},ruP=(n,a,b,c)=>n+' '+ruW(n,a,b,c);
 const TX={
   el:{title:'Η Μαγική Κάμερα του Αγίου Βασίλη',kIntro:'✦ ΕΝΑ ΜΑΓΙΚΟ ΜΥΣΤΙΚΟ ✦',ready:'✦ Πάμε!',foot:'✦ ΧΡΙΣΤΟΥΓΕΝΝΙΑΤΙΚΗ ΜΑΓΕΙΑ ✦',
     kWait:'✦ ΜΑΓΙΚΟΣ ΑΝΙΧΝΕΥΤΗΣ ✦',energy:'ΜΑΓΙΚΗ ΕΝΕΡΓΕΙΑ',openCam:'✦ Άνοιξε τη μαγική κάμερα',
@@ -404,7 +406,22 @@ const TX={
     saved:'Αποθηκεύτηκε στο κινητό, στις «Λήψεις». Θα τη βρείτε και στη Συλλογή.',kept:'Η φωτογραφία κρατήθηκε. Πατήστε τη μικρή φωτογραφία κάτω αριστερά για να την αποθηκεύσετε.',
     noSave:'Στην προεπισκόπηση δεν γίνεται αποθήκευση. Ανοίξτε τη σελίδα από το link του GitHub.',
     helpIOS:'Πατήστε «Αποθήκευση» και μετά «Αποθήκευση εικόνας». Ή πατήστε παρατεταμένα πάνω στη φωτογραφία.',helpAnd:'Η «Αποθήκευση» τη βάζει στις «Λήψεις» του κινητού. Θα τη βρείτε και στη Συλλογή.',
-    camHttps:'Η κάμερα θέλει σύνδεσμο https. Μέχρι τότε βλέπεις ζωγραφιστό ουρανό.',camFrame:'Στην προεπισκόπηση η κάμερα δεν ανοίγει, γι’ αυτό βλέπεις ζωγραφιστό ουρανό.',camDenied:'Δεν δόθηκε άδεια για την κάμερα, γι’ αυτό βλέπεις ζωγραφιστό ουρανό. Επιτρέψτε την κάμερα και ανοίξτε ξανά τη σελίδα.',camFail:'Η κάμερα δεν άνοιξε, γι’ αυτό βλέπεις ζωγραφιστό ουρανό.'},
+    camHttps:'Η κάμερα θέλει σύνδεσμο https. Μέχρι τότε βλέπεις ζωγραφιστό ουρανό.',camFrame:'Στην προεπισκόπηση η κάμερα δεν ανοίγει, γι’ αυτό βλέπεις ζωγραφιστό ουρανό.',camDenied:'Δεν δόθηκε άδεια για την κάμερα, γι’ αυτό βλέπεις ζωγραφιστό ουρανό. Επιτρέψτε την κάμερα και ανοίξτε ξανά τη σελίδα.',camFail:'Η κάμερα δεν άνοιξε, γι’ αυτό βλέπεις ζωγραφιστό ουρανό.',
+    and:' και ',km:' χλμ',
+    occ:ny=>ny?{eve:'της Πρωτοχρονιάς',wish:'Καλή Πρωτοχρονιά',next:'την επόμενη Πρωτοχρονιά'}:{eve:'των Χριστουγέννων',wish:'Καλά Χριστούγεννα',next:'τα επόμενα Χριστούγεννα'},
+    good:(n,nm)=>n===1?nm+', είσαι στη λίστα με τα καλά παιδιά!':n?nm+', είστε στη λίστα με τα καλά παιδιά!':'Είστε στη λίστα με τα καλά παιδιά!',
+    rel:(n,u)=>'σε '+(u==='m'?elP(n,'λεπτό','λεπτά'):u==='h'?elP(n,'ώρα','ώρες'):elP(n,'μέρα','μέρες')),
+    dh:(d,h)=>elP(d,'μέρα','μέρες')+', '+elP(h,'ώρα','ώρες'),
+    cdBig:(d,h)=>({big:elP(d,'μέρα','μέρες'),sub:h?'και '+elP(h,'ώρα','ώρες'):''}),
+    fill:(n,many,nm,tonight)=>({hello:n?(many?'Γεια σας, ':'Γεια σου, ')+nm+'!':'Γεια σου!',
+      s1:(many?'Ξέρατε':'Ήξερες')+' ότι ο Άγιος Βασίλης ταξιδεύει στον ουρανό χωρίς να τον βλέπει κανείς;',
+      s2:(tonight?'Απόψε, όμως, η κάμερά '+(many?'σας':'σου')+' έχει αποκτήσει':'Την παραμονή '+occ().eve+', όμως, η κάμερά '+(many?'σας':'σου')+' θα αποκτήσει')+' μια ξεχωριστή μαγική δύναμη…',
+      s3:many?'Ίσως καταφέρετε να τον δείτε!':'Ίσως καταφέρεις να τον δεις!',
+      q:'«'+(n?nm+', κ':'Κ')+'άτι μαγικό '+(tonight?'συμβαίνει απόψε':'θα συμβεί σύντομα')+'…»'}),
+    tk:(day,t)=>'Θα εμφανιστεί <b>'+esc(day)+', '+t+'</b>',now:'Είναι η ώρα του!',past:'Αυτή η ώρα έχει περάσει. Άλλαξε την ημερομηνία ή την ώρα.',
+    wh:(f,ny,wx,wn)=>f?'Θα πει «'+(ny?wn:wx)+'!» όποια ημερομηνία κι αν βάλετε.':ny?'Θα πει «'+wn+'!», αφού η ημερομηνία είναι από 31/12 ως 6/1.':'Θα πει «'+wx+'!». Από 31/12 ως 6/1 θα έλεγε «'+wn+'!».',
+    pinfo:(t,day)=>'Ώρα: '+t+' · '+day+'. Το «Να περάσει τώρα» φέρνει τον Άγιο Βασίλη αμέσως.',
+    p_camNo:'Η κάμερα δεν επιτράπηκε, οπότε ο Άγιος Βασίλης θα εμφανιστεί σε ζωγραφιστό ουρανό. Επίτρεψέ την από τις ρυθμίσεις του browser, ή πάτησε ξανά για να συνεχίσεις.'},
   en:{title:'Santa’s Magic Camera',kIntro:'✦ A MAGIC SECRET ✦',ready:'✦ Let’s go!',foot:'✦ CHRISTMAS MAGIC ✦',
     kWait:'✦ MAGIC DETECTOR ✦',energy:'MAGIC ENERGY',openCam:'✦ Open the magic camera',
     headWait:'The magic is getting closer…',headDone:'The magic is here!',capWait:'UNTIL THE MAGIC MEETING',capDone:'THE MAGIC MEETING IS NOW',
@@ -419,22 +436,112 @@ const TX={
     noSave:'Saving doesn’t work in the preview. Open the page from the GitHub link.',
     helpIOS:'Tap “Save”, then “Save Image”. Or press and hold the photo.',helpAnd:'“Save” puts it in your phone’s Downloads. You’ll also find it in your Gallery.',
     camHttps:'The camera needs an https link. Until then you’ll see a painted sky.',camFrame:'The camera doesn’t open in the preview, so you’ll see a painted sky.',
-    camDenied:'Camera access wasn’t allowed, so you’ll see a painted sky. Allow the camera and open the page again.',camFail:'The camera didn’t open, so you’ll see a painted sky.'}
+    camDenied:'Camera access wasn’t allowed, so you’ll see a painted sky. Allow the camera and open the page again.',camFail:'The camera didn’t open, so you’ll see a painted sky.',
+    gear:'For parents: press and hold',photo:'Photo',prev:'Previous',next:'Next',
+    and:' and ',km:' km',
+    occ:ny=>ny?{eve:'New Year’s Eve',wish:'Happy New Year',next:'next New Year'}:{eve:'Christmas Eve',wish:'Merry Christmas',next:'next Christmas'},
+    good:(n,nm)=>n===1?nm+', you’re on the nice list!':n?nm+', you’re all on the nice list!':'You’re on the nice list!',
+    rel:(n,u)=>'in '+(u==='m'?enP(n,'minute','minutes'):u==='h'?enP(n,'hour','hours'):enP(n,'day','days')),
+    dh:(d,h)=>enP(d,'day','days')+', '+enP(h,'hour','hours'),
+    cdBig:(d,h)=>({big:enP(d,'day','days'),sub:h?'and '+enP(h,'hour','hours'):''}),
+    fill:(n,many,nm,tonight)=>({hello:n?'Hello, '+nm+'!':'Hello!',
+      s1:'Did you know that Santa travels across the sky without anyone seeing him?',
+      s2:tonight?'But tonight, your camera has a very special magic power…':'But on '+occ().eve+', your camera will have a very special magic power…',
+      s3:'Maybe you’ll get to see him!',
+      q:'“'+(n?nm+', s':'S')+'omething magical '+(tonight?'is happening tonight':'will happen soon')+'…”'}),
+    tk:(day,t)=>'He’ll appear on <b>'+esc(day)+' at&nbsp;'+t+'</b>',now:'It’s his time!',past:'That time has passed. Change the date or the time.',
+    wh:(f,ny,wx,wn)=>f?'He’ll say “'+(ny?wn:wx)+'!” whatever date you set.':ny?'He’ll say “'+wn+'!”, because the date is between 31/12 and 6/1.':'He’ll say “'+wx+'!”. From 31/12 to 6/1 he would say “'+wn+'!”.',
+    pinfo:(t,day)=>'Time: '+t+' · '+day+'. “Fly by now” brings Santa straight away.',
+    parT:'For parents',parNow:'Fly by now',parSet:'Settings',parClose:'Continue',
+    p_h1:'Santa’s<br>Magic Camera',p_tag:'SEE THE MAGIC · SEE SANTA',p_kick:'✦ PARENT SETTINGS',p_h2:'The magic meeting',
+    p_intro:'Prepare an unforgettable Christmas surprise for your child.',
+    p_name:'Child’s name',p_nameEg:'e.g. Natalie',p_nameHelp:'As Santa will write it in stardust, e.g. “Natalie”. For more than one child, separate the names with commas.',
+    p_lang:'Santa’s language',p_langHelp:'Santa speaks this language, and the whole app is shown in it.',
+    p_when:'When will he appear?',p_date:'Date',p_time:'Time',p_hhA:'Hour, 00 to 23',p_mmA:'Minutes, 00 to 59',
+    p_timeHelp:'Type the time or swipe the numbers up and down. The phone’s clock is used.',
+    p_go:'✦ Activate the magic camera',p_camNo:'The camera wasn’t allowed, so Santa will appear in a painted sky. Allow it in the browser settings, or tap again to continue.',
+    p_more:'More settings',p_wish:'Which greeting he says',p_wAuto:'From the<br>date',p_wX:'Merry<br>Christmas',p_wNY:'Happy<br>New Year',
+    p_sound:'Bells and music',p_msg:'The name is written in the sky in stardust',p_voice:'Santa talks to the child: “You found me? Ho ho ho!”',
+    p_test2:'Test the whole sequence (15″ countdown)',p_test:'Test: straight to the camera',
+    p_quote:'“Some things can only be seen through magic…”',p_secrets:'Secrets for parents',
+    p_s1:'<b>How it works:</b> tap “Activate the magic camera” and give the phone to your child. They’ll see a magic detector with a countdown. At the time you set, they tap “Open the magic camera”, hold the phone up to the sky, and Santa comes.',
+    p_s2:'<b>To skip the wait:</b> on the magic detector, press and hold the radar for a second and a half. The countdown jumps to the last 10 seconds.',
+    p_s3:'<b>Back to this page:</b> press and hold the small button at the top right for two seconds.',
+    p_s4:'<b>To fly by again:</b> in the camera, press and hold the radar card for one second.',
+    p_s5:'Turn off the room lights or open the window, so there are no reflections in the glass. Turn the volume up.',
+    p_s6:'The camera button saves the photos to the phone. The ones the app takes by itself are at the bottom left.',
+    p_s7:'The name stays only on this phone.'},
+  ru:{title:'Волшебная камера Санта-Клауса',kIntro:'✦ ВОЛШЕБНЫЙ СЕКРЕТ ✦',ready:'✦ Поехали!',foot:'✦ ПРАЗДНИЧНОЕ ВОЛШЕБСТВО ✦',
+    kWait:'✦ ВОЛШЕБНЫЙ ДЕТЕКТОР ✦',energy:'ВОЛШЕБНАЯ ЭНЕРГИЯ',openCam:'✦ Открой волшебную камеру',
+    headWait:'Волшебство уже близко…',headDone:'Волшебство уже здесь!',capWait:'ДО ВОЛШЕБНОЙ ВСТРЕЧИ',capDone:'ВОЛШЕБНАЯ ВСТРЕЧА — СЕЙЧАС',
+    eSearch:'Детектор ищет в небе…',eDetect:'В небе обнаружено волшебство…',eFull:'Волшебная энергия на максимуме!',
+    compass:['С','В','Ю','З'],
+    radar:'Радар Санты',looking:'Ищу Санту',hint:'Направь телефон на небо',photos:'Твои фотографии',shot:'Сделать фото',
+    sees:'Он тебя видит!',listen:'Послушай, что он говорит',there:'Вот он! Видишь его?',over:'Летит над твоим домом',bells:'Слышишь колокольчики?',look:'Посмотри ',up0:'вверх',
+    sides:{left:'налево',right:'направо',up:'выше',down:'ниже'},gone:'Полетел раздавать подарки',here:'Он здесь!',lookUp:'Посмотри вверх, на небо',saw:'Он тебя увидел!',
+    lap:'Делает круг над районом',again:'Снова прилетит через ',prep:'Готовит подарки',arrives:'Прилетит через ',inT:' · через ',passed:'Он пролетел над твоим домом!',came:'Санта уже побывал у нас в этом году',see:'До ',
+    save:'Сохранить',back:'Назад в небо',of:' из ',photoAlt:'Фото: Санта в небе',caption:'Санта над нашим домом · ',loc:'ru-RU',
+    saved:'Фото сохранено в телефоне, в папке «Загрузки». Его можно найти и в Галерее.',kept:'Фото готово. Нажмите на маленькое фото внизу слева, чтобы сохранить его.',
+    noSave:'В предпросмотре сохранять нельзя. Откройте страницу по ссылке GitHub.',
+    helpIOS:'Нажмите «Сохранить», затем «Сохранить изображение». Или нажмите на фото и удерживайте.',helpAnd:'Кнопка «Сохранить» отправляет фото в «Загрузки» телефона. Его можно найти и в Галерее.',
+    camHttps:'Камере нужна ссылка https. А пока ты видишь нарисованное небо.',camFrame:'В предпросмотре камера не открывается, поэтому ты видишь нарисованное небо.',
+    camDenied:'Доступ к камере не разрешён, поэтому ты видишь нарисованное небо. Разрешите камеру и откройте страницу снова.',camFail:'Камера не открылась, поэтому ты видишь нарисованное небо.',
+    gear:'Для родителей: нажмите и удерживайте',photo:'Фото',prev:'Предыдущее',next:'Следующее',
+    and:' и ',km:' км',
+    occ:ny=>ny?{eve:'в канун Нового года',wish:'С Новым годом',next:'следующего Нового года'}:{eve:'в канун Рождества',wish:'С Рождеством',next:'следующего Рождества'},
+    good:(n,nm)=>n===1?nm+', ты в списке хороших детей!':n?nm+', вы все в списке хороших детей!':'Ты в списке хороших детей!',
+    rel:(n,u)=>'через '+(u==='m'?ruP(n,'минуту','минуты','минут'):u==='h'?ruP(n,'час','часа','часов'):ruP(n,'день','дня','дней')),
+    dh:(d,h)=>ruP(d,'день','дня','дней')+', '+ruP(h,'час','часа','часов'),
+    cdBig:(d,h)=>({big:ruP(d,'день','дня','дней'),sub:h?'и '+ruP(h,'час','часа','часов'):''}),
+    fill:(n,many,nm,tonight)=>{const q=(tonight?'сегодня':'скоро')+' случится что-то волшебное…';return {hello:n?'Привет, '+nm+'!':'Привет!',
+      s1:(many?'А вы знаете':'А ты знаешь')+', что Санта путешествует по небу так, что его никто не видит?',
+      s2:'Но '+(tonight?'сегодня':occ().eve)+' у '+(many?'вашей':'твоей')+' камеры '+(tonight?'появилась':'появится')+' особая волшебная сила…',
+      s3:many?'Может быть, вы его увидите!':'Может быть, ты его увидишь!',
+      q:'«'+(n?nm+', '+q:q[0].toUpperCase()+q.slice(1))+'»'};},
+    tk:(day,t)=>'Он появится: <b>'+esc(day)+', в&nbsp;'+t+'</b>',now:'Его время пришло!',past:'Это время уже прошло. Измените дату или время.',
+    wh:(f,ny,wx,wn)=>f?'Он скажет «'+(ny?wn:wx)+'!» при любой дате.':ny?'Он скажет «'+wn+'!», потому что дата — с 31.12 по 6.01.':'Он скажет «'+wx+'!». С 31.12 по 6.01 он сказал бы «'+wn+'!».',
+    pinfo:(t,day)=>'Время: '+t+' · '+day+'. Кнопка «Пусть пролетит сейчас» вызывает Санту сразу.',
+    parT:'Для родителей',parNow:'Пусть пролетит сейчас',parSet:'Настройки',parClose:'Продолжить',
+    p_h1:'Волшебная камера<br>Санта-Клауса',p_tag:'УВИДЬ ВОЛШЕБСТВО · УВИДЬ САНТУ',p_kick:'✦ НАСТРОЙКИ ДЛЯ РОДИТЕЛЕЙ',p_h2:'Волшебная встреча',
+    p_intro:'Подготовьте незабываемый праздничный сюрприз для вашего ребёнка.',
+    p_name:'Имя ребёнка',p_nameEg:'например, Маша',p_nameHelp:'Так Санта напишет его звёздной пылью, например «Маша». Если детей несколько, перечислите имена через запятую.',
+    p_lang:'Язык Санты',p_langHelp:'На этом языке говорит Санта, и на нём показывается всё приложение.',
+    p_when:'Когда он появится?',p_date:'Дата',p_time:'Время',p_hhA:'Часы, от 00 до 23',p_mmA:'Минуты, от 00 до 59',
+    p_timeHelp:'Введите время или листайте цифры вверх и вниз. Используется время телефона.',
+    p_go:'✦ Включить волшебную камеру',p_camNo:'Камера не разрешена, поэтому Санта появится на нарисованном небе. Разрешите её в настройках браузера или нажмите ещё раз, чтобы продолжить.',
+    p_more:'Дополнительные настройки',p_wish:'Какое поздравление он скажет',p_wAuto:'По<br>дате',p_wX:'С<br>Рождеством',p_wNY:'С Новым<br>годом',
+    p_sound:'Колокольчики и музыка',p_msg:'Имя появляется в небе из звёздной пыли',p_voice:'Санта говорит с ребёнком: «Ты меня видишь? Хо-хо-хо!»',
+    p_test2:'Проверить всё по порядку (отсчёт 15″)',p_test:'Проверка: сразу в камеру',
+    p_quote:'«Некоторые вещи можно увидеть только с помощью волшебства…»',p_secrets:'Секреты для родителей',
+    p_s1:'<b>Как это работает:</b> нажмите «Включить волшебную камеру» и дайте телефон ребёнку. Он увидит волшебный детектор с обратным отсчётом. В назначенное время ребёнок нажимает «Открой волшебную камеру», поднимает телефон к небу — и прилетает Санта.',
+    p_s2:'<b>Чтобы не ждать:</b> на волшебном детекторе нажмите на радар и подержите полторы секунды. Отсчёт перескочит на последние 10 секунд.',
+    p_s3:'<b>Вернуться на эту страницу:</b> нажмите на маленькую кнопку вверху справа и подержите две секунды.',
+    p_s4:'<b>Чтобы он пролетел ещё раз:</b> в камере нажмите на карточку радара и подержите одну секунду.',
+    p_s5:'Выключите свет в комнате или откройте окно, чтобы в стекле не было отражений. Сделайте звук погромче.',
+    p_s6:'Кнопка камеры сохраняет фото в телефон. Снимки, которые приложение делает само, — внизу слева.',
+    p_s7:'Имя хранится только на этом телефоне.'}
 };
-const EN=()=>S.lang==='en',X_=()=>EN()?TX.en:TX.el;
+const LG=()=>TX[S.lang]?S.lang:'el',X_=()=>TX[LG()];
+/* the Greek words of the page are the page itself: keep them before another language is shown */
+[['t',e=>e.textContent],['th',e=>e.innerHTML],['ta',e=>e.getAttribute('aria-label')],['tph',e=>e.getAttribute('placeholder')],['talt',e=>e.getAttribute('alt')]].forEach(([k,get])=>
+  document.querySelectorAll('[data-'+k+']').forEach(e=>{const key=e.dataset[k];if(TX.el[key]==null)TX.el[key]=get(e);}));
+let FONTK='';
 function applyLang(){
-  const X=X_();
-  document.querySelectorAll('[data-t]').forEach(e=>{const v=X[e.dataset.t];if(v!=null&&e.textContent!==v)e.textContent=v;});
-  document.querySelectorAll('[data-ta]').forEach(e=>e.setAttribute('aria-label',X[e.dataset.ta]));
-  document.querySelectorAll('[data-talt]').forEach(e=>e.setAttribute('alt',X[e.dataset.talt]));
+  const X=X_(),put=(k,set)=>document.querySelectorAll('[data-'+k+']').forEach(e=>{const v=X[e.dataset[k]];if(typeof v==='string')set(e,v);});
+  put('t',(e,v)=>{if(e.textContent!==v)e.textContent=v;});
+  put('th',(e,v)=>{if(e.innerHTML!==v)e.innerHTML=v;});
+  put('ta',(e,v)=>e.setAttribute('aria-label',v));put('talt',(e,v)=>e.setAttribute('alt',v));put('tph',(e,v)=>e.setAttribute('placeholder',v));
+  document.documentElement.lang=LG();if(document.title!==X.title)document.title=X.title;
+  /* the stardust is drawn on a canvas, so its letters (Greek, Cyrillic) are loaded ahead */
+  const w=occ().wish+', '+S.names+'!';
+  if(FONTK!==LG()+w){FONTK=LG()+w;try{if(document.fonts&&document.fonts.load){document.fonts.load('italic 700 40px Alegreya',w);document.fonts.load('800 20px Alegreya',X.title);}}catch(e){}}
 }
 function occ(){
   const d=(S.date||DEF.date).split('-').map(Number),m=d[1],day=d[2];
   const ny=S.wish==='ny'?true:S.wish==='xmas'?false:(m===12&&day>=31)||(m===1&&day<=6);
-  if(EN())return ny?{ny:true,eve:'New Year’s Eve',wish:'Happy New Year',next:'next New Year'}:{ny:false,eve:'Christmas Eve',wish:'Merry Christmas',next:'next Christmas'};
-  return ny?{ny:true,eve:'της Πρωτοχρονιάς',wish:'Καλή Πρωτοχρονιά',next:'την επόμενη Πρωτοχρονιά'}:{ny:false,eve:'των Χριστουγέννων',wish:'Καλά Χριστούγεννα',next:'τα επόμενα Χριστούγεννα'};
+  return Object.assign({ny},X_().occ(ny));
 }
-function goodList(){const n=names();if(EN())return n.length===1?n[0]+', you’re on the nice list!':n.length?joinNames(n)+', you’re all on the nice list!':'You’re on the nice list!';return n.length===1?n[0]+', είσαι στη λίστα με τα καλά παιδιά!':n.length?joinNames(n)+', είστε στη λίστα με τα καλά παιδιά!':'Είστε στη λίστα με τα καλά παιδιά!';}
+function goodList(){const n=names();return X_().good(n.length,joinNames(n));}
 
 
 const GAP=10*60000, GRACE=20*60000, TRIP=180*60000, FAR=6100;
@@ -446,29 +553,26 @@ function times(){
   return out;
 }
 const hhmm=ms=>{const d=new Date(ms);return pad(d.getHours())+':'+pad(d.getMinutes());};
-function dayName(ms){try{return new Date(ms).toLocaleDateString('el-GR',{weekday:'long',day:'numeric',month:'long'});}catch(e){return new Date(ms).toDateString();}}
+function dayName(ms){try{return new Date(ms).toLocaleDateString(X_().loc,{weekday:'long',day:'numeric',month:'long'});}catch(e){return new Date(ms).toDateString();}}
 const plural=(n,one,many)=>n+' '+(n===1?one:many);
 function rel(ms){
   const m=Math.round(ms/60000);
-  if(m<60)return 'σε '+plural(Math.max(1,m),'λεπτό','λεπτά');
+  if(m<60)return X_().rel(Math.max(1,m),'m');
   const h=Math.round(ms/3600000);
-  if(h<36)return 'σε '+plural(h,'ώρα','ώρες');
-  return 'σε '+plural(Math.round(ms/86400000),'μέρα','μέρες');
+  if(h<36)return X_().rel(h,'h');
+  return X_().rel(Math.round(ms/86400000),'d');
 }
 function cd(ms){
   const s=Math.max(0,Math.floor(ms/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60;
-  if(d>0)return EN()?d+(d===1?' day':' days')+', '+h+(h===1?' hour':' hours'):plural(d,'μέρα','μέρες')+', '+plural(h,'ώρα','ώρες');
+  if(d>0)return X_().dh(d,h);
   return (h>0?pad(h)+':':'')+pad(m)+':'+pad(x);
 }
-const km=x=>Math.round(x).toLocaleString(EN()?'en-GB':'el-GR')+(EN()?' km':' χλμ');
+const km=x=>Math.round(x).toLocaleString(X_().loc)+X_().km;
 function ticket(){
-  const T=times(),now=Date.now(),n=joinNames(names());
-  let r;
-  if(now<T[0])r=rel(T[0]-now);
-  else if(now<T[T.length-1]+GRACE)r='Είναι η ώρα του!';
-  else r='Αυτή η ώρα έχει περάσει. Άλλαξε την ημερομηνία ή την ώρα.';
-  const wh=$('wishHelp');if(wh)wh.textContent=S.wish==='xmas'||S.wish==='ny'?'Θα πει «'+occ().wish+'!» όποια ημερομηνία κι αν βάλετε.':occ().ny?'Θα πει «'+(EN()?'Happy New Year':'Καλή Πρωτοχρονιά')+'!», αφού η ημερομηνία είναι από 31/12 ως 6/1.':'Θα πει «'+(EN()?'Merry Christmas':'Καλά Χριστούγεννα')+'!». Από 31/12 ως 6/1 θα έλεγε «'+(EN()?'Happy New Year':'Καλή Πρωτοχρονιά')+'!».';
-  $('ticket').innerHTML='Θα εμφανιστεί <b>'+esc(dayName(T[0]))+', '+hhmm(T[0])+'</b><br>'+esc(r);
+  const T=times(),now=Date.now(),X=X_();
+  const r=now<T[0]?rel(T[0]-now):now<T[T.length-1]+GRACE?X.now:X.past;
+  const wh=$('wishHelp');if(wh)wh.textContent=X.wh(S.wish==='xmas'||S.wish==='ny',occ().ny,X.occ(false).wish,X.occ(true).wish);
+  $('ticket').innerHTML=X.tk(dayName(T[0]),hhmm(T[0]))+'<br>'+esc(r);
 }
 
 /* ---------- audio ---------- */
@@ -536,10 +640,11 @@ function click(){
 }
 
 /* ---------- the film's own sound (his voice, the hooves): it follows the picture ---------- */
-/* two versions of the sound: the closing wish is «Καλά Χριστούγεννα!» or «Καλή Πρωτοχρονιά!», by the date set */
+/* two versions of the sound in each language: the closing wish is Christmas or New Year, by the date or the parent's choice */
 let VBUF=null,VFOR='',VLOAD='',VBAD={},VSRC=null,VRESTART=0;
 function voiceFile(){
-  const ny=occ().ny,c=EN()?[ny?'santa-final-en-ny.mp3':'santa-final-en.mp3','santa-final-en.mp3']:[];
+  const L=LG(),ny=occ().ny,c=[];
+  if(L!=='el')c.push('santa-final-'+L+(ny?'-ny':'')+'.mp3','santa-final-'+L+'.mp3');
   c.push(ny?'santa-final-ny.mp3':'santa-final.mp3','santa-final.mp3');
   return c.find(f=>!VBAD[f])||'santa-final.mp3';
 }
@@ -1127,7 +1232,8 @@ function drawSky(now,dt){
 }
 const ROUTE=[[180,'Ξεκίνησε από τον Βόρειο Πόλο'],[150,'Πετάει πάνω από τη Λαπωνία'],[120,'Πετάει πάνω από τη Σκανδιναβία'],[95,'Περνάει πάνω από τη Γερμανία'],[70,'Περνάει πάνω από τις Άλπεις'],[50,'Πετάει πάνω από την Ιταλία'],[32,'Πετάει πάνω από την Ελλάδα'],[18,'Περνάει πάνω από την Κρήτη'],[8,'Πετάει πάνω από τη θάλασσα, προς την Κύπρο'],[3,'Είναι πάνω από την Κύπρο!'],[1,'Πλησιάζει το σπίτι σου!']];
 const ROUTE_EN=[[180,'He left the North Pole'],[150,'Flying over Lapland'],[120,'Flying over Scandinavia'],[95,'Passing over Germany'],[70,'Passing over the Alps'],[50,'Flying over Italy'],[32,'Flying over Greece'],[18,'Passing over Crete'],[8,'Flying over the sea, towards Cyprus'],[3,'He’s over Cyprus!'],[1,'He’s almost at your house!']];
-const RT=()=>EN()?ROUTE_EN:ROUTE;
+const ROUTE_RU=[[180,'Вылетел с Северного полюса'],[150,'Летит над Лапландией'],[120,'Летит над Скандинавией'],[95,'Пролетает над Германией'],[70,'Пролетает над Альпами'],[50,'Летит над Италией'],[32,'Летит над Грецией'],[18,'Пролетает над Критом'],[8,'Летит над морем, к Кипру'],[3,'Он над Кипром!'],[1,'Он почти у твоего дома!']];
+const RT=()=>({en:ROUTE_EN,ru:ROUTE_RU})[LG()]||ROUTE;
 function hud(nowP){
   const now=Date.now(),T=times(),X=X_();
   let s1,s2,frac=1,big=null,hint=false;
@@ -1240,7 +1346,7 @@ function longPress(el,ms,fn){
 longPress($('radar'),1100,()=>requestPass(1500));
 longPress($('gear'),1500,()=>{
   const T=times();
-  $('pinfo').textContent='Ώρα: '+hhmm(T[0])+' · '+dayName(T[0])+'. Το «Να περάσει τώρα» φέρνει τον Άγιο Βασίλη αμέσως.';
+  $('pinfo').textContent=X_().pinfo(hhmm(T[0]),dayName(T[0]));
   $('parent').hidden=false;pushModal();
 });
 $('pNow').addEventListener('click',()=>{closeModal();requestPass(2500);});
@@ -1309,7 +1415,7 @@ function drawRadar(cv,now,f,done){
 }
 function cdParts(ms){
   const s=Math.max(0,Math.ceil(ms/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60;
-  if(d>=1)return EN()?{big:d+(d===1?' day':' days'),sub:h?'and '+h+(h===1?' hour':' hours'):''}:{big:d+(d===1?' μέρα':' μέρες'),sub:h?'και '+plural(h,'ώρα','ώρες'):''};
+  if(d>=1)return X_().cdBig(d,h);
   if(h>=1)return {big:h+':'+pad(m)+':'+pad(x),sub:''};
   return {big:pad(m)+':'+pad(x),sub:''};
 }
@@ -1317,20 +1423,8 @@ function cdParts(ms){
 /* ---------- the child's path: welcome, countdown, magic camera ---------- */
 let MAGIC=null,PERM_ASKED=false;
 function fillChild(){
-  const n=names(),many=n.length>1,nm=joinNames(n),tonight=MAGIC.target-Date.now()<18*3600000;
-  if(EN()){
-    $('hello').textContent=n.length?'Hello, '+nm+'!':'Hello!';
-    $('story1').textContent='Did you know that Santa travels across the sky without anyone seeing him?';
-    $('story2').textContent=tonight?'But tonight, your camera has a very special magic power…':'But on '+occ().eve+', your camera will have a very special magic power…';
-    $('story3').textContent='Maybe you’ll get to see him!';
-    $('wQuote').textContent='“'+(n.length?nm+', s':'S')+'omething magical '+(tonight?'is happening tonight':'will happen soon')+'…”';
-    return;
-  }
-  $('hello').textContent=n.length?(many?'Γεια σας, ':'Γεια σου, ')+nm+'!':'Γεια σου!';
-  $('story1').textContent=(many?'Ξέρατε':'Ήξερες')+' ότι ο Άγιος Βασίλης ταξιδεύει στον ουρανό χωρίς να τον βλέπει κανείς;';
-  $('story2').textContent=(tonight?'Απόψε, όμως, η κάμερά '+(many?'σας':'σου')+' έχει αποκτήσει':'Την παραμονή '+occ().eve+', όμως, η κάμερά '+(many?'σας':'σου')+' θα αποκτήσει')+' μια ξεχωριστή μαγική δύναμη…';
-  $('story3').textContent=many?'Ίσως καταφέρετε να τον δείτε!':'Ίσως καταφέρεις να τον δεις!';
-  $('wQuote').textContent='«'+(n.length?nm+', κ':'Κ')+'άτι μαγικό '+(tonight?'συμβαίνει απόψε':'θα συμβεί σύντομα')+'…»';
+  const n=names(),tonight=MAGIC.target-Date.now()<18*3600000,f=X_().fill(n.length,n.length>1,joinNames(n),tonight);
+  $('hello').textContent=f.hello;$('story1').textContent=f.s1;$('story2').textContent=f.s2;$('story3').textContent=f.s3;$('wQuote').textContent=f.q;
 }
 async function askCamera(){
   /* asked while the parent is holding the phone, so that no question pops up at the magic moment */
@@ -1343,7 +1437,7 @@ async function startMagic(test){
   try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function')DeviceOrientationEvent.requestPermission().catch(()=>{});}catch(e){}
   if(!PERM_ASKED){
     PERM_ASKED=true;const ok=await askCamera();
-    if(!ok){const n=$('goNote');n.textContent='Η κάμερα δεν επιτράπηκε, οπότε ο Άγιος Βασίλης θα εμφανιστεί σε ζωγραφιστό ουρανό. Επίτρεψέ την από τις ρυθμίσεις του browser, ή πάτησε ξανά για να συνεχίσεις.';n.hidden=false;return;}
+    if(!ok){const n=$('goNote');n.dataset.t='p_camNo';n.textContent=X_().p_camNo;n.hidden=false;return;}
   }
   $('goNote').hidden=true;
   MAGIC={test:!!test,target:test?Date.now()+15000:times()[0],lastUI:0,rang:false,shown:false,lastSec:null};
@@ -1400,7 +1494,7 @@ function sparkles(){
 /* ---------- screens ---------- */
 function show(m){
   mode=m;['setup','intro','wait','sky'].forEach(id=>{$(id).hidden=m!==id;});
-  document.documentElement.lang=m==='setup'||!EN()?'el':'en';if(m!=='setup')applyLang();
+  applyLang();
   document.documentElement.style.overflow=m==='setup'?'':'hidden';
   if(m==='sky')sizeFx();
   if(m==='setup'){ticket();scrollTo(0,0);}
@@ -1451,7 +1545,7 @@ addEventListener('popstate',e=>{
 
 /* ---------- start ---------- */
 initGL();loadVideo();
-fill();ticket();sparkles();try{history.replaceState({s:'setup',d:0},'');}catch(e){}
+fill();applyLang();ticket();sparkles();try{history.replaceState({s:'setup',d:0},'');}catch(e){}
 $('form').addEventListener('input',readForm);$('form').addEventListener('change',readForm);$('form').addEventListener('submit',e=>e.preventDefault());
 $('go').addEventListener('click',()=>startMagic(false));
 $('test2').addEventListener('click',()=>startMagic(true));
@@ -1463,7 +1557,6 @@ longPress($('gear2'),1500,toParent);longPress($('gear3'),1500,toParent);longPres
 ['intro','wait','sky'].forEach(id=>$(id).addEventListener('click',()=>{if(mode===id)goFull();}));
 addEventListener('resize',()=>{if(mode==='sky')sizeFx();});
 setInterval(()=>{if(mode==='setup')ticket();},30000);
-try{if(document.fonts&&document.fonts.load){document.fonts.load('italic 700 40px Alegreya');document.fonts.load('800 20px Alegreya');}}catch(e){}
 let lastT=performance.now();
 function frame(now){
   requestAnimationFrame(frame);
