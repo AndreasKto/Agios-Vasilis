@@ -14,7 +14,7 @@
 <title>Ο Άγιος Βασίλης στον ουρανό</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,800;1,700&family=Manrope:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,800;1,600;1,700&family=Manrope:wght@300;500;700;800&display=swap">
 <style>
 /*
 VOICE: a bedtime story told by a little magic gadget: warm, festive, never loud.
@@ -28,25 +28,20 @@ LAYOUT: picture on top, one calm column for parents; the sky view is the full-sc
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#1c2d60 0%,#0b1433 55%,#070d22 100%) fixed,var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
 
-.hero{position:relative;height:clamp(260px,46vh,440px);background:#081130;overflow:hidden}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:36px;background:linear-gradient(to bottom,rgba(11,20,51,0),var(--bg))}
-.wrap{max-width:560px;margin:0 auto;padding:10px max(5vw,18px) calc(48px + env(safe-area-inset-bottom))}
+.wrap{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:max(22px,env(safe-area-inset-top)) max(5vw,18px) calc(48px + env(safe-area-inset-bottom))}
 h1{font:800 clamp(34px,9vw,48px)/1.05 var(--serif);margin:0 0 12px;text-wrap:balance}
 .lead{color:var(--muted);margin:0 0 20px}
-.ticket{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 16px;align-items:center;padding:14px 16px;margin:0 0 16px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
-.ticket .tm{grid-row:span 2;font:800 36px/1 var(--serif);white-space:nowrap}
-.ticket .d{font-weight:800}
-.ticket .r{color:var(--muted);font-size:14px}
+.ticket{margin:2px 0 14px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:15px;color:var(--muted);text-align:center}
+.ticket b{color:var(--ink)}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:12px 18px;border-radius:16px;border:0;font:800 17px/1.2 var(--sans);cursor:pointer;touch-action:manipulation;text-align:center}
-.primary{background:var(--red);color:#fff;box-shadow:0 12px 28px -10px rgba(215,38,61,.8)}
-.primary:active{transform:translateY(1px)}
+.primary,.btn.gold{background:linear-gradient(135deg,#f7e6b4 0%,#e4bb69 55%,#c79843 100%);color:#21180a;box-shadow:0 14px 30px -14px rgba(228,187,105,.85)}
+.primary:active,.btn.gold:active{transform:translateY(1px)}
 .ghost{background:transparent;border:1px solid var(--line)}
-details.prefs{margin-top:22px;border-top:1px solid var(--line)}
+details.prefs{margin-top:16px;border-top:1px solid var(--line)}
 details.prefs>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:58px;font-weight:800;font-size:17px;cursor:pointer}
 details.prefs>summary::-webkit-details-marker{display:none}
 details.prefs>summary::after{content:"";width:10px;height:10px;margin-right:6px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s}
@@ -77,7 +72,7 @@ input::placeholder{color:rgba(246,242,234,.45)}
 .tog input::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s}
 .tog input:checked{background:var(--red)}
 .tog input:checked::after{transform:translateX(20px)}
-.secrets{margin-top:28px;padding:18px 18px 6px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.secrets{margin-top:8px;padding:18px 18px 6px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
 .secrets h2{font:800 23px/1.15 var(--serif);margin:0 0 10px}
 .secrets ol{margin:0;padding-left:20px}
 .secrets li{margin:0 0 12px}
@@ -124,70 +119,147 @@ input::placeholder{color:rgba(246,242,234,.45)}
 .sheet img{display:block;width:100%;max-height:60vh;object-fit:contain;border-radius:14px;background:#000}
 .pager{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .pager button{min-width:48px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;font-size:24px;line-height:1;cursor:pointer}
-@media (prefers-reduced-motion:reduce){.sweep,.hint svg,.thumb.new,.big.tick{animation:none}}
+
+/* parent screen, child screens */
+.sparkles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.sparkles i{position:absolute;font-style:normal;color:#e7c77a;animation:tw 3.2s ease-in-out infinite}
+@keyframes tw{50%{opacity:.12;transform:scale(.75)}}
+.brand{display:grid;justify-items:center;text-align:center;gap:6px;margin:0 0 20px}
+.emblem{display:block;width:104px;height:104px}
+.emblem.lg{width:min(60vw,220px);height:min(60vw,220px)}
+.title{font:500 clamp(30px,8.4vw,40px)/1.12 var(--serif);color:#f3dfa6;margin:4px 0 0;text-wrap:balance}
+.title.sm{font-size:18px;margin:0;padding:0 40px}
+.tag{font:700 11px/1.5 var(--sans);letter-spacing:.16em;color:#d9b766;margin:0}
+.card{padding:20px 18px 18px;border-radius:22px;background:linear-gradient(180deg,rgba(34,52,100,.55),rgba(14,24,54,.62));border:1px solid rgba(255,255,255,.13);box-shadow:0 24px 44px -26px rgba(0,0,0,.85)}
+.card>h2{font:800 22px/1.2 var(--sans);margin:0 0 6px}
+.card>.help{margin:0 0 18px}
+.card .btn{font-size:16px}
+.kick{font:700 11px/1.4 var(--sans);letter-spacing:.18em;color:#d9b766;margin:0}
+.card>.kick{margin:0 0 8px}
+.lbl{font-weight:800;font-size:15px;margin:2px 0 10px}
+label.sub{font-weight:600;font-size:13px;color:var(--muted)}
+.center{text-align:center}
+.gold-note{color:#f3dfa6}
+.quote{font:italic 600 18px/1.45 var(--serif);color:#e7c77a;text-align:center;margin:22px 10px;text-wrap:balance}
+.screen{position:fixed;inset:0;z-index:1;overflow:auto;display:grid;justify-items:center;align-content:start;padding:max(16px,env(safe-area-inset-top)) 18px max(20px,env(safe-area-inset-bottom))}
+.col{width:min(100%,420px);display:grid;justify-items:center;text-align:center;gap:10px;padding-top:8px}
+.hello{font:500 clamp(32px,9.5vw,44px)/1.12 var(--serif);color:#f3dfa6;margin:2px 0 4px;text-wrap:balance}
+.story{font-size:17px;line-height:1.55;color:#dfe4f3;margin:0;max-width:340px;text-wrap:balance}
+.story.accent{font:italic 600 20px/1.4 var(--serif);color:#e7c77a;margin-top:4px}
+.col .btn{max-width:340px;margin-top:10px}
+.foot{font:700 11px var(--sans);letter-spacing:.2em;color:#7486bd;margin:8px 0 0}
+.radarbig{display:block;width:min(70vw,270px);height:min(70vw,270px);margin:2px 0}
+.count{font:300 clamp(60px,19vw,88px)/1 var(--sans);letter-spacing:.03em;color:#f3dfa6;font-variant-numeric:tabular-nums;margin-top:2px}
+.count small{display:block;font:500 16px var(--sans);letter-spacing:0;color:var(--muted);margin-top:6px}
+.energy{width:100%;padding:14px 16px;border-radius:18px;background:rgba(22,34,70,.62);border:1px solid rgba(255,255,255,.12);margin-top:6px}
+.erow{display:flex;justify-content:space-between;font:700 11px var(--sans);letter-spacing:.14em;color:#d9b766}
+.ebar{height:6px;margin:10px 0 12px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.ebar i{display:block;height:100%;width:2%;border-radius:inherit;background:linear-gradient(90deg,#c79843,#f7e6b4);transition:width .8s}
+#eTxt{margin:0;font-size:15px;line-height:1.4;color:#dfe4f3}
+.glow{animation:glow 1.3s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 7px rgba(247,230,180,.16),0 0 38px 8px rgba(228,187,105,.7)}}
+.gear.corner{width:36px;height:36px;position:fixed;z-index:3;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));opacity:.35}
+@media (prefers-reduced-motion:reduce){.sweep,.hint svg,.thumb.new,.big.tick,.sparkles i,.glow{animation:none}}
 </style>
 </head>
 <body>
 
-<main id="setup">
-  <div class="hero"><canvas id="hero" aria-hidden="true"></canvas></div>
-  <div class="wrap">
-    <h1>Ο Άγιος Βασίλης στον ουρανό σου</h1>
-    <p class="lead" id="lead">Την παραμονή των Χριστουγέννων, σηκώστε το κινητό στο παράθυρο. Το ραντάρ δείχνει πού βρίσκεται ο Άγιος Βασίλης και, την ώρα που ορίσατε, το έλκηθρό του περνάει μέσα από την κάμερα.</p>
-    <div class="ticket" id="ticket" aria-live="polite"></div>
-    <button class="btn primary" id="go" type="button">Άνοιξε τον ουρανό</button>
+<div class="sparkles" id="sparkles" aria-hidden="true"></div>
 
-    <details class="prefs" id="prefs">
-      <summary>Ρυθμίσεις γονέων</summary>
+<main id="setup">
+  <div class="wrap">
+    <header class="brand">
+      <canvas class="emblem" id="emb1" aria-hidden="true"></canvas>
+      <h1 class="title">Η Μαγική Κάμερα<br>του Αγίου Βασίλη</h1>
+      <p class="tag">ΔΕΣ ΤΗ ΜΑΓΕΙΑ · ΔΕΣ ΤΟΝ ΑΓΙΟ ΒΑΣΙΛΗ</p>
+    </header>
+
+    <section class="card">
+      <p class="kick">✦ ΡΥΘΜΙΣΕΙΣ ΓΟΝΕΑ</p>
+      <h2>Η μαγική συνάντηση</h2>
+      <p class="help">Ετοίμασε μια αξέχαστη χριστουγεννιάτικη έκπληξη για το παιδί σου.</p>
       <form id="form" autocomplete="off">
         <div class="f">
           <label for="names">Όνομα παιδιού</label>
-          <input type="text" id="names" maxlength="60" placeholder="π.χ. Μαρία" enterkeyhint="done">
-          <p class="help">Γράψτε το όπως θα το γράψει ο Άγιος Βασίλης με αστερόσκονη, π.χ. «Γιώργο», «Νίκο». Για περισσότερα παιδιά, χωρίστε με κόμμα.</p>
+          <input type="text" id="names" maxlength="60" placeholder="π.χ. Ναταλία" enterkeyhint="done">
+          <p class="help">Όπως θα το γράψει ο Άγιος Βασίλης με αστερόσκονη, π.χ. «Γιώργο», «Ναταλία». Για περισσότερα παιδιά, χώρισέ τα με κόμμα.</p>
         </div>
-        <div class="f"><label for="date">Ημερομηνία</label><input type="date" id="date"></div>
-        <div class="f"><label for="hh">Ώρα</label>
+        <p class="lbl">Πότε θα εμφανιστεί;</p>
+        <div class="f"><label class="sub" for="date">Ημερομηνία</label><input type="date" id="date"></div>
+        <div class="f"><label class="sub" for="hh">Ώρα</label>
           <div class="clock">
             <div class="spin" data-max="23"><button type="button" class="nb up" tabindex="-1" aria-hidden="true"></button><input id="hh" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Ώρα, 00 έως 23"><button type="button" class="nb dn" tabindex="-1" aria-hidden="true"></button></div>
             <b aria-hidden="true">:</b>
             <div class="spin" data-max="59"><button type="button" class="nb up" tabindex="-1" aria-hidden="true"></button><input id="mm" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Λεπτά, 00 έως 59"><button type="button" class="nb dn" tabindex="-1" aria-hidden="true"></button></div>
           </div>
-          <p class="help" style="margin-top:6px">Πατήστε στα νούμερα και γράψτε την ώρα, ή σύρετέ τα πάνω-κάτω.</p>
+          <p class="help" style="margin-top:6px">Γράψε την ώρα ή σύρε τα νούμερα πάνω-κάτω. Ισχύει η ώρα του κινητού.</p>
         </div>
-        <fieldset class="seg wish f">
+        <div class="ticket" id="ticket" aria-live="polite"></div>
+        <button class="btn gold" id="go" type="button">✦ Ενεργοποίηση μαγικής κάμερας</button>
+        <p class="help center gold-note" id="goNote" style="margin-top:10px" hidden></p>
+        <details class="prefs" id="prefs">
+          <summary>Περισσότερες ρυθμίσεις</summary>
+          <fieldset class="seg wish f">
           <legend>Ποια ευχή θα πει</legend>
           <label><input type="radio" name="wish" value="auto"><span>Από την<br>ημερομηνία</span></label>
           <label><input type="radio" name="wish" value="xmas"><span>Καλά<br>Χριστούγεννα</span></label>
           <label><input type="radio" name="wish" value="ny"><span>Καλή<br>Πρωτοχρονιά</span></label>
         </fieldset>
         <p class="help" id="wishHelp" style="margin:-8px 0 16px"></p>
-        <fieldset class="seg f">
-          <legend>Πόσες φορές θα περάσει</legend>
-          <label><input type="radio" name="passes" value="1"><span>1</span></label>
-          <label><input type="radio" name="passes" value="2"><span>2</span></label>
-          <label><input type="radio" name="passes" value="3"><span>3</span></label>
-        </fieldset>
-        <p class="help" style="margin:-8px 0 16px">Με περισσότερα περάσματα, ξαναπερνάει κάθε 10 λεπτά.</p>
-        <label class="tog"><span>Κουδουνάκια και μουσική</span><input type="checkbox" id="sound"></label>
+          <label class="tog"><span>Κουδουνάκια και μουσική</span><input type="checkbox" id="sound"></label>
         <label class="tog"><span>Το όνομα γράφεται στον ουρανό με αστερόσκονη</span><input type="checkbox" id="msg"></label>
         <label class="tog"><span>Ο Άγιος Βασίλης μιλάει στο παιδί: «Με ανακάλυψες; Χο χο χο!»</span><input type="checkbox" id="voice"></label>
-        <button class="btn ghost" id="test" type="button" style="margin-top:14px">Δοκιμαστικό πέρασμα τώρα</button>
+          <button class="btn ghost" id="test2" type="button" style="margin-top:14px">Δοκιμή όλης της σειράς (μέτρηση 15″)</button>
+          <button class="btn ghost" id="test" type="button" style="margin-top:10px">Δοκιμή: κατευθείαν στην κάμερα</button>
+        </details>
       </form>
-    </details>
+    </section>
+
+    <p class="quote">«Μερικά πράγματα μπορείς να τα δεις μόνο μέσα από τη μαγεία…»</p>
 
     <section class="secrets">
       <h2>Μυστικά για τους γονείς</h2>
       <ol>
-        <li><b>Να περάσει όποτε θέλετε:</b> κρατήστε πατημένη την κάρτα του ραντάρ, πάνω στην οθόνη, για ένα δευτερόλεπτο. Λίγο μετά ακούγονται τα κουδουνάκια και έρχεται.</li>
-        <li><b>Ρυθμίσεις:</b> κρατήστε πατημένο το μικρό κουμπί πάνω δεξιά για δύο δευτερόλεπτα.</li>
-        <li>Η σελίδα πρέπει να είναι ανοιχτή την ώρα του περάσματος, ή να την ανοίξετε μέσα στα επόμενα 20 λεπτά.</li>
-        <li>Σβήστε τα φώτα του δωματίου ή ανοίξτε το παράθυρο, για να μη φαίνονται αντανακλάσεις στο τζάμι. Δυναμώστε την ένταση.</li>
-        <li>Όταν περνάει, το ραντάρ τραβάει μόνο του φωτογραφίες. Θα τις βρείτε κάτω αριστερά.</li>
+        <li><b>Πώς παίζεται:</b> πάτησε «Ενεργοποίηση μαγικής κάμερας» και δώσε το κινητό στο παιδί. Θα δει έναν μαγικό ανιχνευτή με αντίστροφη μέτρηση. Την ώρα που όρισες πατάει «Άνοιξε τη μαγική κάμερα», σηκώνει το κινητό στον ουρανό, και έρχεται ο Άγιος Βασίλης.</li>
+        <li><b>Πίσω σε αυτή τη σελίδα:</b> κράτησε πατημένο το μικρό κουμπί πάνω δεξιά για δύο δευτερόλεπτα.</li>
+        <li><b>Να ξαναπεράσει:</b> στην κάμερα, κράτησε πατημένη την κάρτα του ραντάρ για ένα δευτερόλεπτο.</li>
+        <li>Σβήσε τα φώτα του δωματίου ή άνοιξε το παράθυρο, για να μη φαίνονται αντανακλάσεις στο τζάμι. Δυνάμωσε την ένταση.</li>
+        <li>Το κουμπί της κάμερας αποθηκεύει τις φωτογραφίες στο κινητό. Όσες τραβάει μόνη της η εφαρμογή είναι κάτω αριστερά.</li>
         <li>Το όνομα μένει μόνο σε αυτό το κινητό.</li>
       </ol>
     </section>
   </div>
 </main>
+
+<section class="screen" id="intro" hidden>
+  <div class="col">
+    <p class="title sm">Η Μαγική Κάμερα του Αγίου Βασίλη</p>
+    <canvas class="emblem lg" id="emb2" aria-hidden="true"></canvas>
+    <p class="kick">✦ ΕΝΑ ΜΑΓΙΚΟ ΜΥΣΤΙΚΟ ✦</p>
+    <h2 class="hello" id="hello">Γεια σου!</h2>
+    <p class="story" id="story1"></p>
+    <p class="story" id="story2"></p>
+    <p class="story accent" id="story3"></p>
+    <button class="btn gold" id="ready" type="button">✦ Πάμε!</button>
+    <p class="foot">✦ ΧΡΙΣΤΟΥΓΕΝΝΙΑΤΙΚΗ ΜΑΓΕΙΑ ✦</p>
+  </div>
+  <button class="gear corner" id="gear2" type="button" aria-label="Για γονείς, κράτησε πατημένο"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1"/></svg></button>
+</section>
+
+<section class="screen" id="wait" hidden>
+  <div class="col">
+    <p class="title sm">Η Μαγική Κάμερα του Αγίου Βασίλη</p>
+    <p class="kick">✦ ΜΑΓΙΚΟΣ ΑΝΙΧΝΕΥΤΗΣ ✦</p>
+    <canvas class="radarbig" id="radarCv" aria-hidden="true"></canvas>
+    <h2 class="hello" id="wHead">Η μαγεία πλησιάζει…</h2>
+    <div class="count" id="wCount" aria-live="off">00:00</div>
+    <p class="tag" id="wCap">ΜΕΧΡΙ ΤΗ ΜΑΓΙΚΗ ΣΥΝΑΝΤΗΣΗ</p>
+    <div class="energy"><div class="erow"><span>ΜΑΓΙΚΗ ΕΝΕΡΓΕΙΑ</span><span id="ePct">0%</span></div><div class="ebar"><i id="eBar"></i></div><p id="eTxt"></p></div>
+    <button class="btn gold glow" id="openCam" type="button" hidden>✦ Άνοιξε τη μαγική κάμερα</button>
+    <p class="quote" id="wQuote"></p>
+  </div>
+  <button class="gear corner" id="gear3" type="button" aria-label="Για γονείς, κράτησε πατημένο"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1"/></svg></button>
+</section>
 
 <video id="sv" muted playsinline preload="auto" aria-hidden="true" tabindex="-1" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none"></video>
 
@@ -301,7 +373,7 @@ document.querySelectorAll('.spin').forEach(sp=>{
 });
 function readForm(){
   S.names=F.names.value.trim();S.date=F.date.value||DEF.date;S.time=pad(+F.hh.dataset.ok||0)+':'+pad(+F.mm.dataset.ok||0);
-  const r=document.querySelector('input[name=passes]:checked');S.passes=r?+r.value:2;
+  S.passes=1;
   const w=document.querySelector('input[name=wish]:checked');S.wish=w?w.value:'auto';
   S.sound=F.sound.checked;S.voice=F.voice.checked;S.msg=F.msg.checked;
   try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
@@ -321,7 +393,7 @@ const GAP=10*60000, GRACE=20*60000, TRIP=180*60000, FAR=6100;
 function times(){
   const d=(S.date||DEF.date).split('-').map(Number), t=(S.time||DEF.time).split(':').map(Number);
   const base=new Date(d[0],(d[1]||12)-1,d[2]||31,t[0]||0,t[1]||0,0,0).getTime();
-  const n=clamp((S.passes|0)||1,1,3), out=[];
+  const n=1, out=[];
   for(let k=0;k<n;k++)out.push(base+k*GAP);
   return out;
 }
@@ -344,12 +416,11 @@ const km=x=>Math.round(x).toLocaleString('el-GR')+' χλμ';
 function ticket(){
   const T=times(),now=Date.now(),n=joinNames(names());
   let r;
-  if(now<T[0])r=rel(T[0]-now)+(T.length>1?' · '+T.length+' περάσματα':'');
-  else if(now<T[T.length-1]+GRACE)r='Είναι η ώρα του! Ανοίξτε τον ουρανό.';
-  else r='Αυτή η ώρα έχει περάσει. Αλλάξτε την ημερομηνία στις ρυθμίσεις.';
+  if(now<T[0])r=rel(T[0]-now);
+  else if(now<T[T.length-1]+GRACE)r='Είναι η ώρα του!';
+  else r='Αυτή η ώρα έχει περάσει. Άλλαξε την ημερομηνία ή την ώρα.';
   const wh=$('wishHelp');if(wh)wh.textContent=S.wish==='xmas'||S.wish==='ny'?'Θα πει «'+occ().wish+'!» όποια ημερομηνία κι αν βάλετε.':occ().ny?'Θα πει «Καλή Πρωτοχρονιά!», αφού η ημερομηνία είναι από 31/12 ως 6/1.':'Θα πει «Καλά Χριστούγεννα!». Από 31/12 ως 6/1 θα έλεγε «Καλή Πρωτοχρονιά!».';
-  const ld=$('lead');if(ld)ld.textContent='Την παραμονή '+occ().eve+', σηκώστε το κινητό στο παράθυρο. Το ραντάρ δείχνει πού βρίσκεται ο Άγιος Βασίλης και, την ώρα που ορίσατε, το έλκηθρό του έρχεται μέσα από την κάμερα και σας μιλάει.';
-  $('ticket').innerHTML='<div class="tm">'+hhmm(T[0])+'</div><div class="d">'+esc(dayName(T[0]))+'</div><div class="r">'+esc(r)+(n?' · '+esc(n):'')+'</div>';
+  $('ticket').innerHTML='Θα εμφανιστεί <b>'+esc(dayName(T[0]))+', '+hhmm(T[0])+'</b><br>'+esc(r);
 }
 
 /* ---------- audio ---------- */
@@ -1058,11 +1129,11 @@ async function startCam(){
   SKY.ppd=calcPPD();
 }
 function stopCam(){try{if(stream)stream.getTracks().forEach(t=>t.stop());}catch(e){}stream=null;camOK=false;cam.srcObject=null;}
-async function wake(){try{if('wakeLock' in navigator&&mode==='sky')WL=await navigator.wakeLock.request('screen');}catch(e){WL=null;}}
+async function wake(){try{if('wakeLock' in navigator&&mode!=='setup'&&!(WL&&!WL.released))WL=await navigator.wakeLock.request('screen');}catch(e){WL=null;}}
 document.addEventListener('visibilitychange',()=>{
-  if(document.visibilityState==='visible'&&mode==='sky'){
+  if(document.visibilityState==='visible'&&mode!=='setup'){
     wake();
-    if(stream&&stream.getVideoTracks().every(t=>t.readyState==='ended'))startCam();
+    if(mode==='sky'&&stream&&stream.getVideoTracks().every(t=>t.readyState==='ended'))startCam();
   }
 });
 
@@ -1118,50 +1189,158 @@ function longPress(el,ms,fn){
 longPress($('radar'),1100,()=>requestPass(1500));
 longPress($('gear'),1500,()=>{
   const T=times();
-  $('pinfo').textContent='Περάσματα: '+T.map(hhmm).join(', ')+' · '+dayName(T[0])+'. Πατήστε «Να περάσει τώρα» και δώστε το κινητό στα παιδιά.';
+  $('pinfo').textContent='Ώρα: '+hhmm(T[0])+' · '+dayName(T[0])+'. Το «Να περάσει τώρα» φέρνει τον Άγιο Βασίλη αμέσως.';
   $('parent').hidden=false;
 });
 $('pNow').addEventListener('click',()=>{$('parent').hidden=true;requestPass(2500);});
 $('pSet').addEventListener('click',()=>{$('parent').hidden=true;exitSky();});
 $('pClose').addEventListener('click',()=>{$('parent').hidden=true;});
 
-/* ---------- hero picture ---------- */
-const heroCv=$('hero'),hctx=heroCv.getContext('2d'),HV={c:hctx,W:0,H:0,ppd:10,h:0,e:10};
-let HFLY=null,HTRAIL=[];
-function sizeHero(){const r=heroCv.getBoundingClientRect();if(!r.width)return;HV.W=r.width;HV.H=r.height;heroCv.width=Math.round(r.width*DPR);heroCv.height=Math.round(r.height*DPR);HV.ppd=r.height/40;HFLY=null;}
-function drawHero(now,dt){
-  if(!HV.W)sizeHero();if(!HV.W)return;
-  hctx.setTransform(DPR,0,0,DPR,0,0);backdrop(HV,now);
-  if(vidReady()){
-    /* the approach, then straight on to the departure: what he says stays a surprise */
-    const vt=SV.currentTime;
-    if(RM){if(SV.paused&&Math.abs(vt-V_IN)>.1){try{SV.currentTime=V_IN;}catch(e){}}}
-    else if(SV.paused||SV.ended){if(now>heroNext){heroCut=false;heroNext=now+1e9;vidPlay(0);}}
-    else{
-      if(!heroCut&&vt>=V_IN){heroCut=true;try{SV.currentTime=V_OUT+.02;}catch(e){}}
-      if(vt>=VLEN-.15){try{SV.pause();}catch(e){}heroNext=now+1400;}
-    }
-    const s=Math.min(HV.W*.98/VW,HV.H*.62/VH),ox=(HV.W-VW*s)/2,oy=HV.H*.42-VH*s/2;
-    if(!RM)drawTrail(HTRAIL,HV,dt);
-    if(glFrame()||lastVT>=0){hctx.save();hctx.globalAlpha=RM?1:vidAlpha(SV.currentTime);hctx.drawImage(glc,ox,oy,VW*s,VH*s);hctx.restore();}
-    if(!RM&&!SV.paused&&vt>.2&&vt<38.9){const T=track(vt);emitTrail(HTRAIL,HV,ox+(T[0]+.02*(T[2]-T[0]))*s,oy+T[4]*s,1,clamp((T[2]-T[0])*s/420,.3,.9),1);}
-    return;
+/* ---------- the emblem: a gold sleigh on a night disc ---------- */
+let SIL=null;
+function silhouette(){
+  if(SIL)return SIL;
+  const k=1.4,w=Math.ceil(TL*k)+4,h=Math.ceil((TB.y1-TB.y0)*k)+4,cv=document.createElement('canvas');cv.width=w;cv.height=h;
+  const x=cv.getContext('2d');x.setTransform(k,0,0,k,-TB.x0*k+2,-TB.y0*k+2);SPRITE_GLOW=false;team(x,0);SPRITE_GLOW=true;
+  x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-in';
+  const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#fff1c9');g.addColorStop(.5,'#e8c16e');g.addColorStop(1,'#b68737');
+  x.fillStyle=g;x.fillRect(0,0,w,h);SIL={cv,w,h};return SIL;
+}
+const EST=[];for(let i=0;i<26;i++){const a=rnd(0,TAU),r=Math.sqrt(rnd(.04,.86));EST.push([Math.cos(a)*r,Math.sin(a)*r*.8-.2,rnd(.6,1.6),rnd(0,TAU)]);}
+function fitCv(cv){const cs=cv.clientWidth;if(!cs)return 0;const d=Math.min(DPR,2),px=Math.round(cs*d);if(cv.width!==px){cv.width=px;cv.height=px;}cv.getContext('2d').setTransform(d,0,0,d,0,0);return cs;}
+function goldGrad(c,cs){const g=c.createLinearGradient(0,0,cs,cs);g.addColorStop(0,'#fff1c9');g.addColorStop(.45,'#ddb15c');g.addColorStop(1,'#93692a');return g;}
+function dottedRing(c,R,r,n,col){c.fillStyle=col;for(let i=0;i<n;i++){const a=i/n*TAU;c.beginPath();c.arc(R+Math.cos(a)*r,R+Math.sin(a)*r,Math.max(.6,R*.008),0,TAU);c.fill();}}
+function drawEmblem(cv,now){
+  const cs=fitCv(cv);if(!cs)return;const c=cv.getContext('2d'),R=cs/2,r1=R*.82;c.clearRect(0,0,cs,cs);
+  const halo=c.createRadialGradient(R,R,r1*.7,R,R,R);halo.addColorStop(0,'rgba(228,187,105,.22)');halo.addColorStop(1,'rgba(228,187,105,0)');c.fillStyle=halo;c.fillRect(0,0,cs,cs);
+  dottedRing(c,R,R*.95,64,'rgba(231,199,122,.5)');
+  const dg=c.createRadialGradient(R,R*.75,r1*.1,R,R,r1);dg.addColorStop(0,'#24407e');dg.addColorStop(1,'#0a1533');
+  c.fillStyle=dg;c.beginPath();c.arc(R,R,r1,0,TAU);c.fill();
+  c.save();c.beginPath();c.arc(R,R,r1*.92,0,TAU);c.clip();
+  for(const st of EST){c.globalAlpha=.35+.65*(.5+.5*Math.sin(now*.0022+st[3]));c.fillStyle='#f6e7bd';c.beginPath();c.arc(R+st[0]*r1,R+st[1]*r1,st[2]*R*.012+.4,0,TAU);c.fill();}
+  c.globalAlpha=1;
+  const mx=R+r1*.46,my=R-r1*.44,mr=r1*.12,mg=c.createRadialGradient(mx,my,mr*.6,mx,my,mr*3);mg.addColorStop(0,'rgba(255,236,180,.35)');mg.addColorStop(1,'rgba(255,236,180,0)');
+  c.fillStyle=mg;c.fillRect(mx-mr*3,my-mr*3,mr*6,mr*6);c.fillStyle='#f6e4ad';c.beginPath();c.arc(mx,my,mr,0,TAU);c.fill();
+  c.fillStyle='rgba(15,28,64,.95)';c.beginPath();c.moveTo(R-r1,R+r1*.62);c.lineTo(R-r1*.45,R+r1*.3);c.lineTo(R-r1*.1,R+r1*.5);c.lineTo(R+r1*.32,R+r1*.22);c.lineTo(R+r1,R+r1*.6);c.lineTo(R+r1,R+r1);c.lineTo(R-r1,R+r1);c.fill();
+  const S2=silhouette(),tw=r1*1.55,th=tw*S2.h/S2.w,bob=RM?0:Math.sin(now*.0019)*r1*.035;
+  c.shadowColor='rgba(255,214,140,.6)';c.shadowBlur=R*.06;c.drawImage(S2.cv,R-tw*.47,R-th*.62+bob,tw,th);c.shadowBlur=0;
+  c.restore();
+  c.strokeStyle=goldGrad(c,cs);c.lineWidth=Math.max(2,R*.055);c.beginPath();c.arc(R,R,r1,0,TAU);c.stroke();
+  c.lineWidth=Math.max(.8,R*.012);c.globalAlpha=.8;c.beginPath();c.arc(R,R,r1*.9,0,TAU);c.stroke();c.globalAlpha=1;
+}
+
+/* ---------- the magic detector: radar and countdown ---------- */
+const RBL=[];for(let i=0;i<7;i++)RBL.push([rnd(0,TAU),rnd(.25,.85)]);
+function drawRadar(cv,now,f,done){
+  const cs=fitCv(cv);if(!cs)return;const c=cv.getContext('2d'),R=cs/2,r1=R*.8;c.clearRect(0,0,cs,cs);
+  const halo=c.createRadialGradient(R,R,r1*.8,R,R,R);halo.addColorStop(0,'rgba(228,187,105,.16)');halo.addColorStop(1,'rgba(228,187,105,0)');c.fillStyle=halo;c.fillRect(0,0,cs,cs);
+  dottedRing(c,R,R*.9,90,'rgba(231,199,122,.35)');
+  c.fillStyle='rgba(231,199,122,.75)';c.font='700 '+Math.round(R*.085)+'px Manrope, system-ui, sans-serif';c.textAlign='center';c.textBaseline='middle';
+  [['Β',0],['Α',90],['Ν',180],['Δ',270]].forEach(q=>{const a=(q[1]-90)*D2R;c.fillText(q[0],R+Math.cos(a)*R*.965,R+Math.sin(a)*R*.965);});
+  const dg=c.createRadialGradient(R,R,0,R,R,r1);dg.addColorStop(0,'#183062');dg.addColorStop(1,'#0a1533');c.fillStyle=dg;c.beginPath();c.arc(R,R,r1,0,TAU);c.fill();
+  c.save();c.beginPath();c.arc(R,R,r1,0,TAU);c.clip();
+  c.strokeStyle='rgba(231,199,122,.22)';c.lineWidth=1;c.setLineDash([3,4]);
+  [.33,.66].forEach(k=>{c.beginPath();c.arc(R,R,r1*k,0,TAU);c.stroke();});
+  c.beginPath();c.moveTo(R-r1,R);c.lineTo(R+r1,R);c.moveTo(R,R-r1);c.lineTo(R,R+r1);c.stroke();c.setLineDash([]);
+  const sw=RM?-1.2:now*.0024%TAU;
+  for(let i=0;i<28;i++){const a0=sw-(i+1)*.05,a1=sw-i*.05;c.fillStyle='rgba(240,205,130,'+(.32*(1-i/28)).toFixed(3)+')';c.beginPath();c.moveTo(R,R);c.arc(R,R,r1,a0-Math.PI/2,a1-Math.PI/2);c.closePath();c.fill();}
+  c.strokeStyle='rgba(255,236,186,.9)';c.lineWidth=2;c.beginPath();c.moveTo(R,R);c.lineTo(R+Math.cos(sw-Math.PI/2)*r1,R+Math.sin(sw-Math.PI/2)*r1);c.stroke();
+  const hit=a=>{const d=((sw-a)%TAU+TAU)%TAU;return Math.max(0,1-d/1.2);};
+  for(const b of RBL){c.fillStyle='rgba(231,199,122,'+(.25+.6*hit(b[0])).toFixed(2)+')';c.beginPath();c.arc(R+Math.sin(b[0])*r1*b[1],R-Math.cos(b[0])*r1*b[1],1.6,0,TAU);c.fill();}
+  const ba=-.75+.25*Math.sin(now*.0004),br=r1*.9*clamp(f,0,1),bx=R+Math.sin(ba)*br,by=R-Math.cos(ba)*br;
+  const pulse=done?1+.25*Math.sin(now*.008):1,lum=done?1:.55+.45*hit(ba),gr=R*.16*pulse;
+  const bg=c.createRadialGradient(bx,by,0,bx,by,gr);bg.addColorStop(0,'rgba(255,246,214,'+lum+')');bg.addColorStop(.35,'rgba(244,206,128,'+(lum*.7).toFixed(2)+')');bg.addColorStop(1,'rgba(244,206,128,0)');
+  c.fillStyle=bg;c.beginPath();c.arc(bx,by,gr,0,TAU);c.fill();
+  if(done&&!RM){for(let k=0;k<2;k++){const ph=((now/1300)+k*.5)%1;c.strokeStyle='rgba(255,236,186,'+(.6*(1-ph)).toFixed(2)+')';c.lineWidth=2;c.beginPath();c.arc(R,R,r1*ph,0,TAU);c.stroke();}}
+  c.fillStyle='#f6e7bd';c.beginPath();c.arc(R,R,3,0,TAU);c.fill();
+  c.restore();
+  c.strokeStyle=goldGrad(c,cs);c.lineWidth=Math.max(2,R*.04);c.beginPath();c.arc(R,R,r1,0,TAU);c.stroke();
+}
+function cdParts(ms){
+  const s=Math.max(0,Math.ceil(ms/1000)),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60;
+  if(d>=1)return {big:d+(d===1?' μέρα':' μέρες'),sub:h?'και '+plural(h,'ώρα','ώρες'):''};
+  if(h>=1)return {big:h+':'+pad(m)+':'+pad(x),sub:''};
+  return {big:pad(m)+':'+pad(x),sub:''};
+}
+
+/* ---------- the child's path: welcome, countdown, magic camera ---------- */
+let MAGIC=null,PERM_ASKED=false;
+function fillChild(){
+  const n=names(),many=n.length>1,nm=joinNames(n),tonight=MAGIC.target-Date.now()<18*3600000;
+  $('hello').textContent=n.length?(many?'Γεια σας, ':'Γεια σου, ')+nm+'!':'Γεια σου!';
+  $('story1').textContent=(many?'Ξέρατε':'Ήξερες')+' ότι ο Άγιος Βασίλης ταξιδεύει στον ουρανό χωρίς να τον βλέπει κανείς;';
+  $('story2').textContent=(tonight?'Απόψε, όμως, η κάμερά '+(many?'σας':'σου')+' έχει αποκτήσει':'Την παραμονή '+occ().eve+', όμως, η κάμερά '+(many?'σας':'σου')+' θα αποκτήσει')+' μια ξεχωριστή μαγική δύναμη…';
+  $('story3').textContent=many?'Ίσως καταφέρετε να τον δείτε!':'Ίσως καταφέρεις να τον δεις!';
+  $('wQuote').textContent='«'+(n.length?nm+', κ':'Κ')+'άτι μαγικό '+(tonight?'συμβαίνει απόψε':'θα συμβεί σύντομα')+'…»';
+}
+async function askCamera(){
+  /* asked while the parent is holding the phone, so that no question pops up at the magic moment */
+  if(FRAMED||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return true;
+  try{const st=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'}}});st.getTracks().forEach(t=>t.stop());return true;}
+  catch(e){return false;}
+}
+async function startMagic(test){
+  readForm();initAudio();goFull();
+  try{if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function')DeviceOrientationEvent.requestPermission().catch(()=>{});}catch(e){}
+  if(!PERM_ASKED){
+    PERM_ASKED=true;const ok=await askCamera();
+    if(!ok){const n=$('goNote');n.textContent='Η κάμερα δεν επιτράπηκε, οπότε ο Άγιος Βασίλης θα εμφανιστεί σε ζωγραφιστό ουρανό. Επίτρεψέ την από τις ρυθμίσεις του browser, ή πάτησε ξανά για να συνεχίσεις.';n.hidden=false;return;}
   }
-  if(GL&&!VIDEO_BAD)return;   /* the film is still loading: just the night sky */
-  if(!HFLY&&(RM||now>heroNext))HFLY=newFly(HV,1,{lead:4,lift:3,arc:2.5,secs:11});
-  if(!HFLY)return;
-  if(RM){drawTeam(HV,flyPos(HFLY,now,.56),1,now);return;}
-  drawTrail(HTRAIL,HV,dt);
-  const pos=flyPos(HFLY,now),r=drawTeam(HV,pos,1,now);
-  if(pos.p<1){const em=local2screen(r[0],r[1],r[2],1,pos.rot,-82,42);emitTrail(HTRAIL,HV,em[0],em[1],1,r[2],2);}
-  else{HFLY=null;heroNext=now+900;}
+  $('goNote').hidden=true;
+  MAGIC={test:!!test,target:test?Date.now()+15000:times()[0],lastUI:0,rang:false,shown:false,lastSec:null};
+  fillChild();show('intro');wake();loadVoice();
+}
+function startCountdown(){
+  if(!MAGIC)return;initAudio();goFull();
+  const now=Date.now();if(MAGIC.test)MAGIC.target=now+15000;
+  MAGIC.start=now;MAGIC.span=Math.max(1000,MAGIC.target-now);
+  $('openCam').hidden=true;show('wait');wake();drawWait(performance.now(),true);
+}
+function drawWait(nowP,force){
+  if(!MAGIC)return;
+  const now=Date.now(),rem=MAGIC.target-now,done=rem<=0,win=Math.min(MAGIC.span||1,15*60000),f=done?0:clamp(rem/win,0,1),E=done?1:clamp(1-rem/win,0,1);
+  drawRadar($('radarCv'),nowP,f,done);
+  const sec=Math.ceil(Math.max(0,rem)/1000);
+  if(!done){
+    if(rem<10000)bells(.08+.5*(1-rem/10000),0);
+    if(sec<=5&&sec!==MAGIC.lastSec&&MAGIC.lastSec!=null)ding();
+  }else{
+    if(!MAGIC.rang){MAGIC.rang=true;chime();try{navigator.vibrate&&navigator.vibrate([120,60,120]);}catch(e){}}
+    bells(.22,0);
+  }
+  MAGIC.lastSec=sec;
+  if(!force&&nowP-MAGIC.lastUI<200)return;MAGIC.lastUI=nowP;
+  const cp=cdParts(rem),cEl=$('wCount'),html=esc(cp.big)+(cp.sub?'<small>'+esc(cp.sub)+'</small>':'');
+  if(cEl.innerHTML!==html)cEl.innerHTML=html;
+  setT($('wHead'),done?'Η μαγεία είναι εδώ!':'Η μαγεία πλησιάζει…');
+  setT($('wCap'),done?'Η ΜΑΓΙΚΗ ΣΥΝΑΝΤΗΣΗ ΕΙΝΑΙ ΤΩΡΑ':'ΜΕΧΡΙ ΤΗ ΜΑΓΙΚΗ ΣΥΝΑΝΤΗΣΗ');
+  const pct=Math.max(2,Math.round(E*100));setT($('ePct'),pct+'%');$('eBar').style.width=pct+'%';
+  let tx;
+  if(done)tx='Η μαγική ενέργεια έφτασε στο μέγιστο!';
+  else{
+    /* the journey from the North Pole, spread over the last three hours (or over a short test) */
+    const m=(MAGIC.span<TRIP?rem/MAGIC.span*TRIP:rem)/60000;
+    if(m>180)tx=E<.01?'Ο ανιχνευτής ψάχνει στον ουρανό…':'Ανιχνεύεται χριστουγεννιάτικη μαγεία στον ουρανό…';
+    else{tx=ROUTE[0][1];for(const q of ROUTE)if(m<=q[0])tx=q[1];tx+='…';}
+  }
+  setT($('eTxt'),tx);
+  if(done&&$('openCam').hidden){$('openCam').hidden=false;}
+}
+function toParent(){
+  MAGIC=null;try{if(WL)WL.release();}catch(e){}WL=null;leaveFull();show('setup');
+}
+function sparkles(){
+  const box=$('sparkles');if(!box||box.childElementCount)return;
+  const P=[[6,8,14],[88,6,11],[94,24,9],[4,38,10],[92,52,13],[8,70,9],[90,82,12],[14,92,10],[50,3,8],[70,96,9],[28,20,7],[74,40,7]];
+  P.forEach((q,i)=>{const e=document.createElement('i');e.textContent='✦';e.style.cssText='left:'+q[0]+'%;top:'+q[1]+'%;font-size:'+q[2]+'px;opacity:.55;animation-delay:'+(i*.37).toFixed(2)+'s';box.appendChild(e);});
 }
 
 /* ---------- screens ---------- */
 function show(m){
-  mode=m;$('setup').hidden=m!=='setup';$('sky').hidden=m!=='sky';
-  document.documentElement.style.overflow=m==='sky'?'hidden':'';
-  if(m==='sky')sizeFx();else{ticket();sizeHero();}
+  mode=m;['setup','intro','wait','sky'].forEach(id=>{$(id).hidden=m!==id;});
+  document.documentElement.style.overflow=m==='setup'?'':'hidden';
+  if(m==='sky')sizeFx();
+  if(m==='setup'){ticket();scrollTo(0,0);}
 }
 function goFull(){
   const d=document.documentElement,rq=d.requestFullscreen||d.webkitRequestFullscreen;
@@ -1171,40 +1350,49 @@ function goFull(){
 function leaveFull(){
   try{if(document.fullscreenElement&&document.exitFullscreen){const p=document.exitFullscreen();if(p&&p.catch)p.catch(()=>{});}else if(document.webkitFullscreenElement&&document.webkitExitFullscreen)document.webkitExitFullscreen();}catch(e){}
 }
-async function enterSky(test){
-  readForm();
-  initAudio();
+async function enterSky(kind){
+  if(kind==='test')readForm();
+  initAudio();times().forEach(t=>doneT.add(t));
   try{SV.muted=true;const pv=SV.play();if(pv&&pv.then)pv.then(()=>{if(!FLY||!FLY.vid||!FLY.started)SV.pause();}).catch(()=>{});}catch(e){}
   const pO=startOri(),pC=startCam();
   goFull();
   show('sky');wake();hud(performance.now());
   await Promise.allSettled([pO,pC]);
   SKY.ppd=calcPPD();
-  if(test)requestPass(2200);
+  requestPass(kind==='test'?2200:2500);
 }
 function exitSky(){
-  stopCam();try{SV.pause();}catch(e){}voiceStop();dimRadar(false);heroNext=0;heroCut=false;
+  stopCam();try{SV.pause();}catch(e){}voiceStop();dimRadar(false);heroNext=0;heroCut=false;MAGIC=null;
   FLY=null;PENDING=null;MSG=null;TRAIL.length=0;
   try{if(WL)WL.release();}catch(e){}WL=null;
-  leaveFull();show('setup');$('prefs').open=true;
+  leaveFull();show('setup');
 }
 
 /* ---------- start ---------- */
 initGL();loadVideo();
-fill();ticket();if(!hadSaved)$('prefs').open=true;
+fill();ticket();sparkles();
 $('form').addEventListener('input',readForm);$('form').addEventListener('change',readForm);$('form').addEventListener('submit',e=>e.preventDefault());
-$('go').addEventListener('click',()=>enterSky(false));
-$('test').addEventListener('click',()=>enterSky(true));
-/* if fullscreen was left (back button, swipe), a tap on the sky brings it back */
-$('sky').addEventListener('click',()=>{if(mode==='sky')goFull();});
-addEventListener('resize',()=>{if(mode==='sky')sizeFx();else sizeHero();});
+$('go').addEventListener('click',()=>startMagic(false));
+$('test2').addEventListener('click',()=>startMagic(true));
+$('test').addEventListener('click',()=>enterSky('test'));
+$('ready').addEventListener('click',startCountdown);
+$('openCam').addEventListener('click',()=>{MAGIC=null;enterSky('magic');});
+longPress($('gear2'),1500,toParent);longPress($('gear3'),1500,toParent);
+/* if fullscreen was left (back button, swipe), a tap brings it back */
+['intro','wait','sky'].forEach(id=>$(id).addEventListener('click',()=>{if(mode===id)goFull();}));
+addEventListener('resize',()=>{if(mode==='sky')sizeFx();});
 setInterval(()=>{if(mode==='setup')ticket();},30000);
 try{if(document.fonts&&document.fonts.load){document.fonts.load('italic 700 40px Alegreya');document.fonts.load('800 20px Alegreya');}}catch(e){}
 let lastT=performance.now();
 function frame(now){
   requestAnimationFrame(frame);
   const dt=Math.min(.05,Math.max(0,(now-lastT)/1000));lastT=now;
-  try{if(mode==='sky')drawSky(now,dt);else drawHero(now,dt);}catch(e){console.error(e);}
+  try{
+    if(mode==='sky')drawSky(now,dt);
+    else if(mode==='wait')drawWait(now);
+    else if(mode==='intro')drawEmblem($('emb2'),now);
+    else drawEmblem($('emb1'),now);
+  }catch(e){console.error(e);}
 }
 requestAnimationFrame(frame);
 }
