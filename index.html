@@ -57,9 +57,12 @@ label,legend{font-weight:700;font-size:15px}
 input[type=text],input[type=date],input[type=time]{display:block;width:100%;min-height:50px;padding:10px 14px;font:16px var(--sans);color:var(--ink);text-align:left;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:12px;-webkit-appearance:none;appearance:none}
 input::-webkit-date-and-time-value{text-align:left}
 input::placeholder{color:rgba(246,242,234,.45)}
-.hm{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:4px}
-.hm b{font-weight:800}
-.hm select{display:block;width:100%;min-height:50px;padding:10px 6px;font:16px var(--sans);color:var(--ink);text-align:center;text-align-last:center;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:12px;-webkit-appearance:none;appearance:none}
+.clock{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;padding:4px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04)}
+.clock>b{font:800 30px var(--sans);color:var(--ink)}
+.spin{display:grid;grid-template-rows:28px 56px 28px;justify-items:center;touch-action:none;-webkit-user-select:none;user-select:none}
+.spin .nb{width:100%;height:28px;padding:0;background:none;border:0;color:var(--muted);opacity:.55;font:600 18px var(--sans);cursor:pointer}
+.spin input[type=text]{width:100%;max-width:130px;min-height:0;height:56px;padding:0;text-align:center;font:800 32px var(--sans);color:var(--ink);background:rgba(255,255,255,.09);border:1px solid var(--line);border-radius:12px;caret-color:var(--gold)}
+.spin input[type=text]:focus{outline:2px solid var(--gold);outline-offset:1px}
 .row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border:0;padding:0}
 .seg legend{padding:0;margin-bottom:6px}
@@ -142,9 +145,14 @@ input::placeholder{color:rgba(246,242,234,.45)}
           <input type="text" id="names" maxlength="60" placeholder="π.χ. Μαρία" enterkeyhint="done">
           <p class="help">Γράψτε το όπως θα το γράψει ο Άγιος Βασίλης με αστερόσκονη, π.χ. «Γιώργο», «Νίκο». Για περισσότερα παιδιά, χωρίστε με κόμμα.</p>
         </div>
-        <div class="row f">
-          <div class="f" style="margin:0"><label for="date">Ημερομηνία</label><input type="date" id="date"></div>
-          <div class="f" style="margin:0"><label for="hh">Ώρα</label><div class="hm"><select id="hh" aria-label="Ώρα"></select><b>:</b><select id="mm" aria-label="Λεπτά"></select></div></div>
+        <div class="f"><label for="date">Ημερομηνία</label><input type="date" id="date"></div>
+        <div class="f"><label for="hh">Ώρα</label>
+          <div class="clock">
+            <div class="spin" data-max="23"><button type="button" class="nb up" tabindex="-1" aria-hidden="true"></button><input id="hh" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Ώρα, 00 έως 23"><button type="button" class="nb dn" tabindex="-1" aria-hidden="true"></button></div>
+            <b aria-hidden="true">:</b>
+            <div class="spin" data-max="59"><button type="button" class="nb up" tabindex="-1" aria-hidden="true"></button><input id="mm" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Λεπτά, 00 έως 59"><button type="button" class="nb dn" tabindex="-1" aria-hidden="true"></button></div>
+          </div>
+          <p class="help" style="margin-top:6px">Πατήστε στα νούμερα και γράψτε την ώρα, ή σύρετέ τα πάνω-κάτω.</p>
         </div>
         <fieldset class="seg wish f">
           <legend>Ποια ευχή θα πει</legend>
@@ -252,18 +260,47 @@ try{
   else if(old){const o=JSON.parse(old);S=Object.assign({},DEF,{names:o.names||'',date:o.date||DEF.date,time:o.time||DEF.time,passes:o.passes||2,sound:o.sound!==false,msg:o.msg!==false});hadSaved=true;}
 }catch(e){}
 const F={names:$('names'),date:$('date'),hh:$('hh'),mm:$('mm'),sound:$('sound'),voice:$('voice'),msg:$('msg')};
-for(let h=0;h<24;h++)F.hh.add(new Option(pad(h),pad(h)));
-for(let m=0;m<60;m+=5)F.mm.add(new Option(pad(m),pad(m)));
 function fill(){
   F.names.value=S.names;F.date.value=S.date;
-  const tp=(S.time||DEF.time).split(':');F.hh.value=pad(+tp[0]||0);
-  if(![...F.mm.options].some(o=>o.value===pad(+tp[1]||0)))F.mm.add(new Option(pad(+tp[1]||0),pad(+tp[1]||0)));
-  F.mm.value=pad(+tp[1]||0);F.sound.checked=!!S.sound;F.voice.checked=!!S.voice;F.msg.checked=S.msg!==false;
+  const tp=(S.time||DEF.time).split(':');setSpin(F.hh,+tp[0]||0);setSpin(F.mm,+tp[1]||0);F.sound.checked=!!S.sound;F.voice.checked=!!S.voice;F.msg.checked=S.msg!==false;
   const r=document.querySelector('input[name=passes][value="'+S.passes+'"]');if(r)r.checked=true;
   const w=document.querySelector('input[name=wish][value="'+S.wish+'"]')||document.querySelector('input[name=wish][value=auto]');if(w)w.checked=true;
 }
+/* time: type it, or move the numbers up and down like the phone's own clock */
+function setSpin(inp,v){
+  const sp=inp.closest('.spin'),n=+sp.dataset.max+1;v=((Math.round(v)%n)+n)%n;
+  inp.value=pad(v);inp.dataset.ok=v;sp.querySelector('.up').textContent=pad((v-1+n)%n);sp.querySelector('.dn').textContent=pad((v+1)%n);
+}
+document.querySelectorAll('.spin').forEach(sp=>{
+  const inp=sp.querySelector('input'),max=+sp.dataset.max,cur=()=>+inp.dataset.ok||0,commit=()=>readForm();
+  sp.querySelector('.up').addEventListener('click',()=>{setSpin(inp,cur()-1);commit();});
+  sp.querySelector('.dn').addEventListener('click',()=>{setSpin(inp,cur()+1);commit();});
+  let y0=null,v0=0,drag=false;
+  sp.addEventListener('pointerdown',e=>{y0=e.clientY;v0=cur();drag=false;});
+  sp.addEventListener('pointermove',e=>{
+    if(y0===null)return;const dy=y0-e.clientY;
+    if(!drag&&Math.abs(dy)>8){drag=true;inp.blur();try{sp.setPointerCapture(e.pointerId);}catch(x){}}
+    if(drag)setSpin(inp,v0+Math.sign(dy)*Math.round(Math.abs(dy)/22*(1+Math.abs(dy)/300)));
+  });
+  const end=()=>{if(y0===null)return;y0=null;if(drag){commit();setTimeout(()=>{drag=false;},0);}};
+  sp.addEventListener('pointerup',end);sp.addEventListener('pointercancel',end);
+  sp.addEventListener('click',e=>{if(drag){e.preventDefault();e.stopPropagation();}},true);
+  sp.addEventListener('wheel',e=>{e.preventDefault();setSpin(inp,cur()+(e.deltaY>0?1:-1));commit();},{passive:false});
+  inp.addEventListener('focus',()=>{const v=inp.value;try{inp.select();}catch(x){}setTimeout(()=>{if(inp.value===v){try{inp.select();}catch(x){}}},0);});
+  inp.addEventListener('keydown',e=>{
+    if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();setSpin(inp,cur()+(e.key==='ArrowUp'?1:-1));commit();}
+    else if(e.key==='Enter'){e.preventDefault();inp.blur();}
+  });
+  inp.addEventListener('input',e=>{
+    /* a digit typed into a full box starts the number again */
+    let d=inp.value.replace(/\D/g,'');if(d.length>2)d=(e.data||'').replace(/\D/g,'').slice(-2)||d.slice(-1);
+    if(d!==inp.value)inp.value=d;
+    if(d.length===2||(d.length===1&&+d>(max===23?2:5))){setSpin(inp,Math.min(+d,max));commit();if(inp===F.hh){F.mm.focus();try{F.mm.select();}catch(x){}}else inp.blur();}
+  });
+  inp.addEventListener('blur',()=>{const d=inp.value.replace(/\D/g,'');setSpin(inp,d===''?cur():Math.min(+d,max));commit();});
+});
 function readForm(){
-  S.names=F.names.value.trim();S.date=F.date.value||DEF.date;S.time=(F.hh.value||'20')+':'+(F.mm.value||'00');
+  S.names=F.names.value.trim();S.date=F.date.value||DEF.date;S.time=pad(+F.hh.dataset.ok||0)+':'+pad(+F.mm.dataset.ok||0);
   const r=document.querySelector('input[name=passes]:checked');S.passes=r?+r.value:2;
   const w=document.querySelector('input[name=wish]:checked');S.wish=w?w.value:'auto';
   S.sound=F.sound.checked;S.voice=F.voice.checked;S.msg=F.msg.checked;
