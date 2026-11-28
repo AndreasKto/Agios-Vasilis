@@ -1172,12 +1172,12 @@ function snap(manual){
 function renderPhoto(){const p=PHOTOS[PI];if(!p)return;$('photoImg').src=p.url;$('pcount').textContent=(PI+1)+' από '+PHOTOS.length;$('pager').hidden=PHOTOS.length<2;}
 function openPhotos(){if(!PHOTOS.length)return;PI=PHOTOS.length-1;renderPhoto();
   $('saveHelp').textContent=IOS?'Πατήστε «Αποθήκευση» και μετά «Αποθήκευση εικόνας». Ή πατήστε παρατεταμένα πάνω στη φωτογραφία.':'Η «Αποθήκευση» τη βάζει στις «Λήψεις» του κινητού. Θα τη βρείτε και στη Συλλογή.';
-  $('photoModal').hidden=false;}
+  $('photoModal').hidden=false;pushModal();}
 $('shot').addEventListener('click',()=>snap(true));
 $('thumb').addEventListener('click',openPhotos);
 $('prev').addEventListener('click',()=>{PI=(PI-1+PHOTOS.length)%PHOTOS.length;renderPhoto();});
 $('next').addEventListener('click',()=>{PI=(PI+1)%PHOTOS.length;renderPhoto();});
-$('closeP').addEventListener('click',()=>{$('photoModal').hidden=true;});
+$('closeP').addEventListener('click',closeModal);
 $('save').addEventListener('click',()=>savePhoto(PHOTOS[PI]));
 
 /* ---------- secret long presses ---------- */
@@ -1191,11 +1191,11 @@ longPress($('radar'),1100,()=>requestPass(1500));
 longPress($('gear'),1500,()=>{
   const T=times();
   $('pinfo').textContent='Ώρα: '+hhmm(T[0])+' · '+dayName(T[0])+'. Το «Να περάσει τώρα» φέρνει τον Άγιο Βασίλη αμέσως.';
-  $('parent').hidden=false;
+  $('parent').hidden=false;pushModal();
 });
-$('pNow').addEventListener('click',()=>{$('parent').hidden=true;requestPass(2500);});
+$('pNow').addEventListener('click',()=>{closeModal();requestPass(2500);});
 $('pSet').addEventListener('click',()=>{$('parent').hidden=true;exitSky();});
-$('pClose').addEventListener('click',()=>{$('parent').hidden=true;});
+$('pClose').addEventListener('click',closeModal);
 
 /* ---------- the emblem: a gold sleigh on a night disc ---------- */
 let SIL=null;
@@ -1289,13 +1289,13 @@ async function startMagic(test){
   }
   $('goNote').hidden=true;
   MAGIC={test:!!test,target:test?Date.now()+15000:times()[0],lastUI:0,rang:false,shown:false,lastSec:null};
-  fillChild();show('intro');wake();loadVoice();
+  fillChild();show('intro');pushScreen('intro');wake();loadVoice();
 }
 function startCountdown(){
   if(!MAGIC)return;initAudio();goFull();
   const now=Date.now();if(MAGIC.test)MAGIC.target=now+15000;
   MAGIC.start=now;MAGIC.span=Math.max(1000,MAGIC.target-now);
-  $('openCam').hidden=true;show('wait');wake();drawWait(performance.now(),true);
+  $('openCam').hidden=true;show('wait');pushScreen('wait');wake();drawWait(performance.now(),true);
 }
 function drawWait(nowP,force){
   if(!MAGIC)return;
@@ -1332,9 +1332,7 @@ function skipCountdown(){
   if(!MAGIC||mode!=='wait')return;
   const now=Date.now();if(MAGIC.target-now>10500){MAGIC.target=now+10000;MAGIC.lastSec=null;drawWait(performance.now(),true);}
 }
-function toParent(){
-  MAGIC=null;try{if(WL)WL.release();}catch(e){}WL=null;leaveFull();show('setup');
-}
+function toParent(){backToParent();}
 function sparkles(){
   const box=$('sparkles');if(!box||box.childElementCount)return;
   const P=[[6,8,14],[88,6,11],[94,24,9],[4,38,10],[92,52,13],[8,70,9],[90,82,12],[14,92,10],[50,3,8],[70,96,9],[28,20,7],[74,40,7]];
@@ -1362,27 +1360,45 @@ async function enterSky(kind){
   try{SV.muted=true;const pv=SV.play();if(pv&&pv.then)pv.then(()=>{if(!FLY||!FLY.vid||!FLY.started)SV.pause();}).catch(()=>{});}catch(e){}
   const pO=startOri(),pC=startCam();
   goFull();
-  show('sky');wake();hud(performance.now());
+  show('sky');pushScreen('sky');wake();hud(performance.now());
   await Promise.allSettled([pO,pC]);
   SKY.ppd=calcPPD();
   requestPass(kind==='test'?2200:2500);
 }
-function exitSky(){
-  stopCam();try{SV.pause();}catch(e){}voiceStop();dimRadar(false);heroNext=0;heroCut=false;MAGIC=null;
-  FLY=null;PENDING=null;MSG=null;TRAIL.length=0;
-  try{if(WL)WL.release();}catch(e){}WL=null;
-  leaveFull();show('setup');
+function exitSky(){backToParent();}
+
+/* ---------- the back button: every screen, and an open window, is one step back ---------- */
+let DEPTH=0,MODAL=false;
+function pushScreen(m){DEPTH++;MODAL=false;try{history.pushState({s:m,d:DEPTH},'');}catch(e){}}
+function pushModal(){if(MODAL)return;MODAL=true;try{history.pushState({s:mode,d:DEPTH,m:1},'');}catch(e){}}
+function closeModal(){$('photoModal').hidden=true;$('parent').hidden=true;if(MODAL){MODAL=false;try{history.back();}catch(e){}}}
+function backToParent(){const n=DEPTH+(MODAL?1:0);if(n>0){try{history.go(-n);return;}catch(e){}}goScreen('setup');}
+function goScreen(m){
+  if(mode==='sky'&&m!=='sky'){stopCam();try{SV.pause();}catch(e){}voiceStop();dimRadar(false);FLY=null;PENDING=null;MSG=null;TRAIL.length=0;}
+  if(m==='sky')m='wait';                       /* the camera opens only with a tap */
+  if((m==='intro'||m==='wait')&&!MAGIC)m='setup';
+  if(m==='setup'){MAGIC=null;DEPTH=0;try{if(WL)WL.release();}catch(e){}WL=null;leaveFull();show('setup');return;}
+  show(m);wake();
 }
+addEventListener('popstate',e=>{
+  const st=e.state||{s:'setup',d:0},hadWin=!$('photoModal').hidden||!$('parent').hidden;
+  $('photoModal').hidden=true;$('parent').hidden=true;MODAL=!!st.m;
+  if(st.m){try{history.back();}catch(x){}return;}   /* never land on a closed window */
+  DEPTH=st.d||0;
+  if(hadWin&&st.s===mode)return;                   /* back just closed the window */
+  if(st.s!==mode)goScreen(st.s);
+  if(mode!==st.s){try{history.replaceState({s:mode,d:mode==='setup'?0:DEPTH},'');}catch(x){}}
+});
 
 /* ---------- start ---------- */
 initGL();loadVideo();
-fill();ticket();sparkles();
+fill();ticket();sparkles();try{history.replaceState({s:'setup',d:0},'');}catch(e){}
 $('form').addEventListener('input',readForm);$('form').addEventListener('change',readForm);$('form').addEventListener('submit',e=>e.preventDefault());
 $('go').addEventListener('click',()=>startMagic(false));
 $('test2').addEventListener('click',()=>startMagic(true));
 $('test').addEventListener('click',()=>enterSky('test'));
 $('ready').addEventListener('click',startCountdown);
-$('openCam').addEventListener('click',()=>{MAGIC=null;enterSky('magic');});
+$('openCam').addEventListener('click',()=>enterSky('magic'));
 longPress($('gear2'),1500,toParent);longPress($('gear3'),1500,toParent);longPress($('radarCv'),1500,skipCountdown);
 /* if fullscreen was left (back button, swipe), a tap brings it back */
 ['intro','wait','sky'].forEach(id=>$(id).addEventListener('click',()=>{if(mode===id)goFull();}));
