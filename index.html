@@ -57,6 +57,9 @@ label,legend{font-weight:700;font-size:15px}
 input[type=text],input[type=date],input[type=time]{display:block;width:100%;min-height:50px;padding:10px 14px;font:16px var(--sans);color:var(--ink);text-align:left;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:12px;-webkit-appearance:none;appearance:none}
 input::-webkit-date-and-time-value{text-align:left}
 input::placeholder{color:rgba(246,242,234,.45)}
+.hm{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:4px}
+.hm b{font-weight:800}
+.hm select{display:block;width:100%;min-height:50px;padding:10px 6px;font:16px var(--sans);color:var(--ink);text-align:center;text-align-last:center;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:12px;-webkit-appearance:none;appearance:none}
 .row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border:0;padding:0}
 .seg legend{padding:0;margin-bottom:6px}
@@ -141,7 +144,7 @@ input::placeholder{color:rgba(246,242,234,.45)}
         </div>
         <div class="row f">
           <div class="f" style="margin:0"><label for="date">Ημερομηνία</label><input type="date" id="date"></div>
-          <div class="f" style="margin:0"><label for="time">Ώρα</label><input type="time" id="time" step="60"></div>
+          <div class="f" style="margin:0"><label for="hh">Ώρα</label><div class="hm"><select id="hh" aria-label="Ώρα"></select><b>:</b><select id="mm" aria-label="Λεπτά"></select></div></div>
         </div>
         <fieldset class="seg wish f">
           <legend>Ποια ευχή θα πει</legend>
@@ -205,7 +208,7 @@ input::placeholder{color:rgba(246,242,234,.45)}
   <div class="sheet">
     <img id="photoImg" alt="Φωτογραφία με τον Άγιο Βασίλη στον ουρανό">
     <div class="pager" id="pager"><button type="button" id="prev" aria-label="Προηγούμενη">‹</button><span class="help" id="pcount"></span><button type="button" id="next" aria-label="Επόμενη">›</button></div>
-    <p class="help">Για να την κρατήσετε: «Αποθήκευση», ή πατήστε παρατεταμένα πάνω στη φωτογραφία.</p>
+    <p class="help" id="saveHelp">Για να την κρατήσετε: «Αποθήκευση», ή πατήστε παρατεταμένα πάνω στη φωτογραφία.</p>
     <button class="btn primary" id="save" type="button">Αποθήκευση</button>
     <button class="btn ghost" id="closeP" type="button">Πίσω στον ουρανό</button>
   </div>
@@ -248,14 +251,19 @@ try{
   if(raw){S=Object.assign({},DEF,JSON.parse(raw));hadSaved=true;}
   else if(old){const o=JSON.parse(old);S=Object.assign({},DEF,{names:o.names||'',date:o.date||DEF.date,time:o.time||DEF.time,passes:o.passes||2,sound:o.sound!==false,msg:o.msg!==false});hadSaved=true;}
 }catch(e){}
-const F={names:$('names'),date:$('date'),time:$('time'),sound:$('sound'),voice:$('voice'),msg:$('msg')};
+const F={names:$('names'),date:$('date'),hh:$('hh'),mm:$('mm'),sound:$('sound'),voice:$('voice'),msg:$('msg')};
+for(let h=0;h<24;h++)F.hh.add(new Option(pad(h),pad(h)));
+for(let m=0;m<60;m+=5)F.mm.add(new Option(pad(m),pad(m)));
 function fill(){
-  F.names.value=S.names;F.date.value=S.date;F.time.value=S.time;F.sound.checked=!!S.sound;F.voice.checked=!!S.voice;F.msg.checked=S.msg!==false;
+  F.names.value=S.names;F.date.value=S.date;
+  const tp=(S.time||DEF.time).split(':');F.hh.value=pad(+tp[0]||0);
+  if(![...F.mm.options].some(o=>o.value===pad(+tp[1]||0)))F.mm.add(new Option(pad(+tp[1]||0),pad(+tp[1]||0)));
+  F.mm.value=pad(+tp[1]||0);F.sound.checked=!!S.sound;F.voice.checked=!!S.voice;F.msg.checked=S.msg!==false;
   const r=document.querySelector('input[name=passes][value="'+S.passes+'"]');if(r)r.checked=true;
   const w=document.querySelector('input[name=wish][value="'+S.wish+'"]')||document.querySelector('input[name=wish][value=auto]');if(w)w.checked=true;
 }
 function readForm(){
-  S.names=F.names.value.trim();S.date=F.date.value||DEF.date;S.time=F.time.value||DEF.time;
+  S.names=F.names.value.trim();S.date=F.date.value||DEF.date;S.time=(F.hh.value||'20')+':'+(F.mm.value||'00');
   const r=document.querySelector('input[name=passes]:checked');S.passes=r?+r.value:2;
   const w=document.querySelector('input[name=wish]:checked');S.wish=w?w.value:'auto';
   S.sound=F.sound.checked;S.voice=F.voice.checked;S.msg=F.msg.checked;
@@ -990,7 +998,7 @@ function hud(nowP){
 
 /* ---------- camera, wake lock ---------- */
 let WL=null;
-function note(t){const n=$('note');clearTimeout(note.tm);if(!t){n.hidden=true;return;}n.textContent=t;n.hidden=false;note.tm=setTimeout(()=>{n.hidden=true;},10000);}
+function note(t,ms){const n=$('note');clearTimeout(note.tm);if(!t){n.hidden=true;return;}n.textContent=t;n.hidden=false;note.tm=setTimeout(()=>{n.hidden=true;},ms||10000);}
 $('note').addEventListener('click',()=>{$('note').hidden=true;});
 async function startCam(){
   camOK=false;
@@ -1023,6 +1031,19 @@ document.addEventListener('visibilitychange',()=>{
 
 /* ---------- photos ---------- */
 let PI=0;
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let FRAMED=false;try{FRAMED=window.self!==window.top;}catch(e){FRAMED=true;}
+function photoName(p){const d=new Date(p.t);return 'agios-vasilis-'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'-'+pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds())+'.jpg';}
+function downloadPhoto(p){const a=document.createElement('a');a.href=p.url;a.download=photoName(p);a.rel='noopener';document.body.appendChild(a);a.click();setTimeout(()=>a.remove(),200);p.saved=true;}
+async function savePhoto(p){
+  if(!p)return;
+  if(FRAMED){note('Στην προεπισκόπηση δεν γίνεται αποθήκευση. Ανοίξτε τη σελίδα από το link του GitHub.',5000);return;}
+  if(IOS){
+    const file=new File([p.b],photoName(p),{type:'image/jpeg'});
+    try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});p.saved=true;return;}}catch(e){if(e&&e.name==='AbortError')return;}
+  }
+  downloadPhoto(p);note('Αποθηκεύτηκε στο κινητό, στις «Λήψεις». Θα τη βρείτε και στη Συλλογή.',4000);
+}
 function snap(manual){
   const W=SKY.W,H=SKY.H,k=Math.min(DPR,1600/Math.max(W,H)),c=document.createElement('canvas');
   c.width=Math.round(W*k);c.height=Math.round(H*k);const x=c.getContext('2d');
@@ -1032,25 +1053,23 @@ function snap(manual){
   x.setTransform(k,0,0,k,0,0);x.font='700 14px Manrope, system-ui, sans-serif';x.textAlign='center';x.fillStyle='rgba(255,255,255,.92)';x.shadowColor='rgba(0,0,0,.75)';x.shadowBlur=8;
   x.fillText('Ο Άγιος Βασίλης πάνω από το σπίτι μας · '+new Date().toLocaleDateString('el-GR'),W/2,H-26);
   c.toBlob(b=>{
-    if(!b)return;const url=URL.createObjectURL(b);PHOTOS.push({b,url});
-    if(PHOTOS.length>12){URL.revokeObjectURL(PHOTOS[0].url);PHOTOS.shift();}
+    if(!b)return;const url=URL.createObjectURL(b),p={b,url,t:Date.now()};PHOTOS.push(p);
+    if(PHOTOS.length>30){URL.revokeObjectURL(PHOTOS[0].url);PHOTOS.shift();}
     $('thumbImg').src=url;const th=$('thumb');th.hidden=false;th.classList.remove('new');void th.offsetWidth;th.classList.add('new');
+    if(manual){if(IOS||FRAMED)note('Η φωτογραφία κρατήθηκε. Πατήστε τη μικρή φωτογραφία κάτω αριστερά για να την αποθηκεύσετε.',4000);else savePhoto(p);}
   },'image/jpeg',.9);
   if(manual){const f=$('flash');f.classList.add('on');requestAnimationFrame(()=>requestAnimationFrame(()=>f.classList.remove('on')));click();}
 }
 function renderPhoto(){const p=PHOTOS[PI];if(!p)return;$('photoImg').src=p.url;$('pcount').textContent=(PI+1)+' από '+PHOTOS.length;$('pager').hidden=PHOTOS.length<2;}
-function openPhotos(){if(!PHOTOS.length)return;PI=PHOTOS.length-1;renderPhoto();$('photoModal').hidden=false;}
+function openPhotos(){if(!PHOTOS.length)return;PI=PHOTOS.length-1;renderPhoto();
+  $('saveHelp').textContent=IOS?'Πατήστε «Αποθήκευση» και μετά «Αποθήκευση εικόνας». Ή πατήστε παρατεταμένα πάνω στη φωτογραφία.':'Η «Αποθήκευση» τη βάζει στις «Λήψεις» του κινητού. Θα τη βρείτε και στη Συλλογή.';
+  $('photoModal').hidden=false;}
 $('shot').addEventListener('click',()=>snap(true));
 $('thumb').addEventListener('click',openPhotos);
 $('prev').addEventListener('click',()=>{PI=(PI-1+PHOTOS.length)%PHOTOS.length;renderPhoto();});
 $('next').addEventListener('click',()=>{PI=(PI+1)%PHOTOS.length;renderPhoto();});
 $('closeP').addEventListener('click',()=>{$('photoModal').hidden=true;});
-$('save').addEventListener('click',async()=>{
-  const p=PHOTOS[PI];if(!p)return;
-  const file=new File([p.b],'agios-vasilis-'+(PI+1)+'.jpg',{type:'image/jpeg'});
-  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Ο Άγιος Βασίλης στον ουρανό μας'});return;}}catch(e){if(e&&e.name==='AbortError')return;}
-  try{const a=document.createElement('a');a.href=p.url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();}catch(e){}
-});
+$('save').addEventListener('click',()=>savePhoto(PHOTOS[PI]));
 
 /* ---------- secret long presses ---------- */
 function longPress(el,ms,fn){
