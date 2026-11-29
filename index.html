@@ -669,7 +669,7 @@ function click(){
 /* the sound in each language: the closing wish is Christmas or New Year, by the date or the parent's choice.
    With more than one child Santa speaks to all of them (…-pl.mp3), once those recordings are listed in VPL. */
 let VBUF=null,VFOR='',VLOAD='',VBAD={},VSRC=null,VRESTART=0;
-const VPL=new Set([]);
+const VPL=new Set(['santa-final-pl.mp3','santa-final-ny-pl.mp3','santa-final-en-pl.mp3','santa-final-en-ny-pl.mp3','santa-final-ru-pl.mp3','santa-final-ru-ny-pl.mp3']);
 function voiceFile(){
   const L=LG(),ny=occ().ny,c=[],pl=(L==='el'?'santa-final':'santa-final-'+L)+(ny?'-ny':'')+'-pl.mp3';
   if(MANY()&&VPL.has(pl))c.push(pl);
