@@ -106,8 +106,16 @@ input::placeholder{color:rgba(246,242,234,.45)}
 .rt small{font-size:13px;font-weight:700;color:rgba(255,255,255,.7)}
 .rt strong{font:800 17px/1.2 var(--sans);color:#fff}
 .rt span{font-size:14px;color:rgba(255,255,255,.85);font-variant-numeric:tabular-nums}
-.gear{flex:none;margin-left:auto;width:44px;height:44px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(7,12,32,.35);opacity:.5;-webkit-touch-callout:none}
-.gear svg{width:20px;height:20px}
+/* the parent's button: hold it until the ring fills */
+.gear{position:relative;flex:none;margin-left:auto;width:44px;height:44px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(7,12,32,.35);opacity:.5;-webkit-touch-callout:none}
+.gear .ico{width:28px;height:28px}
+.gear.corner .ico{width:26px;height:26px}
+.gear .hold{position:absolute;left:-3px;top:-3px;width:calc(100% + 6px);height:calc(100% + 6px);transform:rotate(-90deg);pointer-events:none}
+.gear .hold circle{fill:none;stroke:var(--gold);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:113.1;stroke-dashoffset:113.1;opacity:0}
+.gear.holding .hold circle{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset var(--hold,1.5s) linear}
+.holdtip{position:fixed;z-index:20;max-width:72vw;padding:7px 12px;border-radius:12px;background:rgba(7,12,32,.9);border:1px solid var(--line);color:var(--ink);font:600 13px/1.3 var(--sans);pointer-events:none}
+.ico-t{display:inline-block;width:1.5em;height:1.5em;vertical-align:-.45em;margin:0 .1em;padding:1px;border-radius:50%;background:rgba(255,255,255,.1);color:var(--ink)}
+.backhint{margin:10px 4px 0;text-align:center}
 .bottom{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 max(18px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
 .shutter{width:78px;height:78px;padding:0;border-radius:50%;border:4px solid #fff;background:rgba(255,255,255,.16);display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.45);touch-action:manipulation}
 .shutter i{display:block;width:58px;height:58px;border-radius:50%;background:#fff;transition:transform .12s}
@@ -185,6 +193,7 @@ label.sub{font-weight:600;font-size:13px;color:var(--muted)}
 .glow{animation:glow 1.3s ease-in-out infinite}
 @keyframes glow{50%{box-shadow:0 0 0 7px rgba(247,230,180,.16),0 0 38px 8px rgba(228,187,105,.7)}}
 .gear.corner{width:36px;height:36px;position:fixed;z-index:3;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));opacity:.35}
+.gear.holding,.gear.corner.holding{opacity:1}
 @media (prefers-reduced-motion:reduce){.sweep,.hint svg,.thumb.new,.big.tick,.sparkles i,.glow{animation:none}}
 </style>
 </head>
@@ -225,6 +234,7 @@ label.sub{font-weight:600;font-size:13px;color:var(--muted)}
         <div class="ticket" id="ticket" aria-live="polite"></div>
         <button class="btn gold" id="go" type="button" data-t="p_go">✦ Ενεργοποίηση μαγικής κάμερας</button>
         <p class="help center gold-note" id="goNote" style="margin-top:10px" hidden></p>
+        <p class="help backhint" data-th="p_back">Για να γυρίσεις εδώ, κράτησε πατημένο το <svg class="ico-t" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(-1.2 .8)"><circle cx="16.5" cy="11" r="2.4"/><path d="M16.5 4v2.4M16.5 15.6V18M9.5 11h2.4M21.1 11h2.4M11.55 6.05l1.7 1.7M19.75 14.25l1.7 1.7M11.55 15.95l1.7-1.7M19.75 7.75l1.7-1.7"/><path d="M26.5 12v6.5a4.5 4.5 0 0 1-4.5 4.5H8M11.5 19.5L8 23l3.5 3.5"/></g></svg> πάνω δεξιά, μέχρι να γεμίσει ο κύκλος.</p>
         <details class="prefs" id="prefs">
           <summary data-t="p_more">Περισσότερες ρυθμίσεις</summary>
           <fieldset class="seg wish f">
@@ -250,7 +260,7 @@ label.sub{font-weight:600;font-size:13px;color:var(--muted)}
       <ol>
         <li data-th="p_s1"><b>Πώς παίζεται:</b> πάτησε «Ενεργοποίηση μαγικής κάμερας» και δώσε το κινητό στο παιδί. Θα δει έναν μαγικό ανιχνευτή με αντίστροφη μέτρηση. Την ώρα που όρισες πατάει «Άνοιξε τη μαγική κάμερα», σηκώνει το κινητό στον ουρανό, και έρχεται ο Άγιος Βασίλης.</li>
         <li data-th="p_s2"><b>Για να μην περιμένετε:</b> στον μαγικό ανιχνευτή, κράτησε πατημένο το ραντάρ για ενάμισι δευτερόλεπτο. Η μέτρηση πηγαίνει στα τελευταία 10 δευτερόλεπτα.</li>
-        <li data-th="p_s3"><b>Πίσω σε αυτή τη σελίδα:</b> κράτησε πατημένο το μικρό κουμπί πάνω δεξιά για δύο δευτερόλεπτα.</li>
+        <li data-th="p_s3"><b>Πίσω σε αυτή τη σελίδα:</b> κράτησε πατημένο το <svg class="ico-t" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(-1.2 .8)"><circle cx="16.5" cy="11" r="2.4"/><path d="M16.5 4v2.4M16.5 15.6V18M9.5 11h2.4M21.1 11h2.4M11.55 6.05l1.7 1.7M19.75 14.25l1.7 1.7M11.55 15.95l1.7-1.7M19.75 7.75l1.7-1.7"/><path d="M26.5 12v6.5a4.5 4.5 0 0 1-4.5 4.5H8M11.5 19.5L8 23l3.5 3.5"/></g></svg> πάνω δεξιά, μέχρι να γεμίσει ο κύκλος. Μέσα στην κάμερα ανοίγει πρώτα το «Για τους γονείς».</li>
         <li data-th="p_s4"><b>Να ξαναπεράσει:</b> στην κάμερα, κράτησε πατημένη την κάρτα του ραντάρ για ένα δευτερόλεπτο.</li>
         <li data-th="p_s5">Σβήσε τα φώτα του δωματίου ή άνοιξε το παράθυρο, για να μη φαίνονται αντανακλάσεις στο τζάμι. Δυνάμωσε την ένταση.</li>
         <li data-th="p_s6">Το κουμπί της κάμερας αποθηκεύει τις φωτογραφίες στο κινητό. Όσες τραβάει μόνη της η εφαρμογή είναι κάτω αριστερά.</li>
@@ -272,7 +282,7 @@ label.sub{font-weight:600;font-size:13px;color:var(--muted)}
     <button class="btn gold" id="ready" type="button" data-t="ready">✦ Πάμε!</button>
     <p class="foot" data-t="foot">✦ ΧΡΙΣΤΟΥΓΕΝΝΙΑΤΙΚΗ ΜΑΓΕΙΑ ✦</p>
   </div>
-  <button class="gear corner" id="gear2" type="button" aria-label="Για γονείς, κράτησε πατημένο" data-ta="gear"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1"/></svg></button>
+  <button class="gear corner" id="gear2" type="button" aria-label="Για γονείς, κράτησε πατημένο" data-ta="gear"><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(-1.2 .8)"><circle cx="16.5" cy="11" r="2.4"/><path d="M16.5 4v2.4M16.5 15.6V18M9.5 11h2.4M21.1 11h2.4M11.55 6.05l1.7 1.7M19.75 14.25l1.7 1.7M11.55 15.95l1.7-1.7M19.75 7.75l1.7-1.7"/><path d="M26.5 12v6.5a4.5 4.5 0 0 1-4.5 4.5H8M11.5 19.5L8 23l3.5 3.5"/></g></svg><svg class="hold" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/></svg></button>
 </section>
 
 <section class="screen" id="wait" hidden>
@@ -287,7 +297,7 @@ label.sub{font-weight:600;font-size:13px;color:var(--muted)}
     <button class="btn gold glow" id="openCam" type="button" hidden data-t="openCam">✦ Άνοιξε τη μαγική κάμερα</button>
     <p class="quote" id="wQuote"></p>
   </div>
-  <button class="gear corner" id="gear3" type="button" aria-label="Για γονείς, κράτησε πατημένο" data-ta="gear"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1"/></svg></button>
+  <button class="gear corner" id="gear3" type="button" aria-label="Για γονείς, κράτησε πατημένο" data-ta="gear"><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(-1.2 .8)"><circle cx="16.5" cy="11" r="2.4"/><path d="M16.5 4v2.4M16.5 15.6V18M9.5 11h2.4M21.1 11h2.4M11.55 6.05l1.7 1.7M19.75 14.25l1.7 1.7M11.55 15.95l1.7-1.7M19.75 7.75l1.7-1.7"/><path d="M26.5 12v6.5a4.5 4.5 0 0 1-4.5 4.5H8M11.5 19.5L8 23l3.5 3.5"/></g></svg><svg class="hold" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/></svg></button>
 </section>
 
 <video id="sv" muted playsinline preload="auto" aria-hidden="true" tabindex="-1" style="position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;pointer-events:none"></video>
@@ -300,7 +310,7 @@ label.sub{font-weight:600;font-size:13px;color:var(--muted)}
       <div class="scope" aria-hidden="true"><i class="sweep"></i><i class="home"></i><b id="blip"></b></div>
       <div class="rt" aria-live="polite"><small data-t="radar">Ραντάρ Αγίου Βασίλη</small><strong id="st1" data-t="looking">Ψάχνω τον Άγιο Βασίλη</strong><span id="st2"></span></div>
     </div>
-    <button class="gear" id="gear" type="button" aria-label="Για γονείς, κράτησε πατημένο" data-ta="gear"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1"/></svg></button>
+    <button class="gear" id="gear" type="button" aria-label="Για γονείς, κράτησε πατημένο" data-ta="gear"><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(-1.2 .8)"><circle cx="16.5" cy="11" r="2.4"/><path d="M16.5 4v2.4M16.5 15.6V18M9.5 11h2.4M21.1 11h2.4M11.55 6.05l1.7 1.7M19.75 14.25l1.7 1.7M11.55 15.95l1.7-1.7M19.75 7.75l1.7-1.7"/><path d="M26.5 12v6.5a4.5 4.5 0 0 1-4.5 4.5H8M11.5 19.5L8 23l3.5 3.5"/></g></svg><svg class="hold" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/></svg></button>
   </div>
   <div class="hint" id="hint" hidden><svg viewBox="0 0 24 24" fill="none" stroke="#f2c14e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg><span data-t="hint">Στρέψε το κινητό στον ουρανό</span></div>
   <div class="big" id="big" hidden></div>
@@ -323,6 +333,7 @@ label.sub{font-weight:600;font-size:13px;color:var(--muted)}
   </div>
 </div>
 
+<div class="holdtip" id="holdTip" role="status" hidden></div>
 <div class="modal" id="langSheet" hidden role="dialog" aria-modal="true" aria-labelledby="lsT">
   <div class="sheet">
     <h2 id="lsT"><span aria-hidden="true">🌐 </span><span data-t="p_langT">Γλώσσα</span></h2>
@@ -543,7 +554,7 @@ const TX={
     p_quote:'“Some things can only be seen through magic…”',p_secrets:'Secrets for parents',
     p_s1:'<b>How it works:</b> tap “Activate the magic camera” and give the phone to your child. They’ll see a magic detector with a countdown. At the time you set, they tap “Open the magic camera”, hold the phone up to the sky, and Santa comes.',
     p_s2:'<b>To skip the wait:</b> on the magic detector, press and hold the radar for a second and a half. The countdown jumps to the last 10 seconds.',
-    p_s3:'<b>Back to this page:</b> press and hold the small button at the top right for two seconds.',
+    p_s3:'<b>Back to this page:</b> press and hold the {icon} at the top right until the circle fills. In the camera it first opens “For parents”.',p_back:'To come back here, press and hold the {icon} at the top right until the circle fills.',
     p_s4:'<b>To fly by again:</b> in the camera, press and hold the radar card for one second.',
     p_s5:'Turn off the room lights or open the window, so there are no reflections in the glass. Turn the volume up.',
     p_s6:'The camera button saves the photos to the phone. The ones the app takes by itself are at the bottom left.',
@@ -592,7 +603,7 @@ const TX={
     p_quote:'«Некоторые вещи можно увидеть только с помощью волшебства…»',p_secrets:'Секреты для родителей',
     p_s1:'<b>Как это работает:</b> нажмите «Включить волшебную камеру» и дайте телефон ребёнку. Он увидит волшебный детектор с обратным отсчётом. В назначенное время ребёнок нажимает «Открой волшебную камеру», поднимает телефон к небу — и прилетает Санта.',
     p_s2:'<b>Чтобы не ждать:</b> на волшебном детекторе нажмите на радар и подержите полторы секунды. Отсчёт перескочит на последние 10 секунд.',
-    p_s3:'<b>Вернуться на эту страницу:</b> нажмите на маленькую кнопку вверху справа и подержите две секунды.',
+    p_s3:'<b>Вернуться на эту страницу:</b> нажмите на {icon} вверху справа и держите, пока не заполнится круг. В камере сначала откроется окно «Для родителей».',p_back:'Чтобы вернуться сюда, нажмите на {icon} вверху справа и держите, пока не заполнится круг.',
     p_s4:'<b>Чтобы он пролетел ещё раз:</b> в камере нажмите на карточку радара и подержите одну секунду.',
     p_s5:'Выключите свет в комнате или откройте окно, чтобы в стекле не было отражений. Сделайте звук погромче.',
     p_s6:'Кнопка камеры сохраняет фото в телефон. Снимки, которые приложение делает само, — внизу слева.',
@@ -610,11 +621,12 @@ const X_=()=>{const L=LG(),m=MANY(),k=L+(m?'+':'');if(XC.k!==k){const b=TX[L];XC
 /* the Greek words of the page are the page itself: keep them before another language is shown */
 [['t',e=>e.textContent],['th',e=>e.innerHTML],['ta',e=>e.getAttribute('aria-label')],['tph',e=>e.getAttribute('placeholder')],['talt',e=>e.getAttribute('alt')]].forEach(([k,get])=>
   document.querySelectorAll('[data-'+k+']').forEach(e=>{const key=e.dataset[k];if(TX.el[key]==null)TX.el[key]=get(e);}));
+const ICO='<svg class="ico-t" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(-1.2 .8)"><circle cx="16.5" cy="11" r="2.4"/><path d="M16.5 4v2.4M16.5 15.6V18M9.5 11h2.4M21.1 11h2.4M11.55 6.05l1.7 1.7M19.75 14.25l1.7 1.7M11.55 15.95l1.7-1.7M19.75 7.75l1.7-1.7"/><path d="M26.5 12v6.5a4.5 4.5 0 0 1-4.5 4.5H8M11.5 19.5L8 23l3.5 3.5"/></g></svg>';
 let FONTK='';
 function applyLang(){
   const X=X_(),put=(k,set)=>document.querySelectorAll('[data-'+k+']').forEach(e=>{const v=X[e.dataset[k]];if(typeof v==='string')set(e,v);});
   put('t',(e,v)=>{if(e.textContent!==v)e.textContent=v;});
-  put('th',(e,v)=>{if(e.innerHTML!==v)e.innerHTML=v;});
+  put('th',(e,v)=>{v=v.replace(/\{icon\}/g,ICO);if(e.innerHTML!==v)e.innerHTML=v;});
   put('ta',(e,v)=>e.setAttribute('aria-label',v));put('talt',(e,v)=>e.setAttribute('alt',v));put('tph',(e,v)=>e.setAttribute('placeholder',v));
   document.documentElement.lang=LG();if(document.title!==X.title)document.title=X.title;
   /* the stardust is drawn on a canvas, so its letters (Greek, Cyrillic) are loaded ahead */
@@ -1425,18 +1437,29 @@ $('closeP').addEventListener('click',closeModal);
 $('save').addEventListener('click',()=>savePhoto(PHOTOS[PI]));
 
 /* ---------- secret long presses ---------- */
-function longPress(el,ms,fn){
+function longPress(el,ms,fn,shown){
+  /* shown (the parent's button): a ring fills while held, and a short tap says what the button is for.
+     The secret presses on the radar show nothing. */
   let tm=null;
-  el.addEventListener('pointerdown',()=>{clearTimeout(tm);tm=setTimeout(()=>{tm=null;try{navigator.vibrate&&navigator.vibrate(30);}catch(e){}fn();},ms);});
-  ['pointerup','pointerleave','pointercancel'].forEach(t=>el.addEventListener(t,()=>{clearTimeout(tm);tm=null;}));
+  el.addEventListener('pointerdown',()=>{clearTimeout(tm);
+    if(shown){el.style.setProperty('--hold',ms+'ms');el.classList.add('holding');}
+    tm=setTimeout(()=>{tm=null;el.classList.remove('holding');try{navigator.vibrate&&navigator.vibrate(30);}catch(e){}fn();},ms);});
+  ['pointerup','pointerleave','pointercancel'].forEach(t=>el.addEventListener(t,()=>{
+    if(!tm)return;clearTimeout(tm);tm=null;el.classList.remove('holding');if(shown&&t==='pointerup')holdTip(el);}));
   el.addEventListener('contextmenu',e=>e.preventDefault());
 }
+let TIPT=null;
+function holdTip(el){
+  const t=$('holdTip'),r=el.getBoundingClientRect();
+  t.textContent=X_().gear;t.style.top=Math.round(r.bottom+8)+'px';t.style.right=Math.max(8,Math.round(innerWidth-r.right))+'px';t.hidden=false;
+  clearTimeout(TIPT);TIPT=setTimeout(()=>{t.hidden=true;},2200);
+}
 longPress($('radar'),1100,()=>requestPass(1500));
-longPress($('gear'),1500,()=>{
+longPress($('gear'),1500,()=>{$('holdTip').hidden=true;
   const T=times();
   $('pinfo').textContent=X_().pinfo(hhmm(T[0]),dayName(T[0]));
   $('parent').hidden=false;pushModal();
-});
+},true);
 $('pNow').addEventListener('click',()=>{closeModal();requestPass(2500);});
 $('pSet').addEventListener('click',()=>{$('parent').hidden=true;exitSky();});
 $('pClose').addEventListener('click',closeModal);
@@ -1642,7 +1665,7 @@ $('test2').addEventListener('click',()=>startMagic(true));
 $('test').addEventListener('click',()=>enterSky('test'));
 $('ready').addEventListener('click',startCountdown);
 $('openCam').addEventListener('click',()=>enterSky('magic'));
-longPress($('gear2'),1500,toParent);longPress($('gear3'),1500,toParent);longPress($('radarCv'),1500,skipCountdown);
+longPress($('gear2'),1500,()=>{$('holdTip').hidden=true;toParent();},true);longPress($('gear3'),1500,()=>{$('holdTip').hidden=true;toParent();},true);longPress($('radarCv'),1500,skipCountdown);
 /* if fullscreen was left (back button, swipe), a tap brings it back */
 ['intro','wait','sky'].forEach(id=>$(id).addEventListener('click',()=>{if(mode===id)goFull();}));
 addEventListener('resize',()=>{if(mode==='sky')sizeFx();});
