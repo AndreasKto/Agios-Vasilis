@@ -201,6 +201,19 @@ label.sub{font-weight:600;font-size:13px;color:var(--muted)}
 .center{text-align:center}
 .gold-note{color:#f3dfa6}
 .quote{font:italic 600 18px/1.45 var(--serif);color:#e7c77a;text-align:center;margin:22px 10px;text-wrap:balance}
+/* the child's screens shrink to fit the phone (fitScreen): the picture first, then letters and gaps, then the small title */
+#intro .emblem.lg{width:var(--pic,min(60vw,220px));height:var(--pic,min(60vw,220px))}
+#wait .radarbig{width:var(--pic,min(70vw,270px));height:var(--pic,min(70vw,270px))}
+.screen.tight .col{gap:7px;padding-top:2px}
+.screen.tight .title.sm{font-size:15px}
+.screen.tight .hello{font-size:clamp(26px,7.4vw,32px);margin:0 0 2px}
+.screen.tight .story{font-size:15.5px;line-height:1.45}
+.screen.tight .story.accent{font-size:18px;margin-top:2px}
+.screen.tight .col .btn{margin-top:4px}
+.screen.tight .count{font-size:clamp(50px,15vw,66px)}
+.screen.tight .energy{padding:10px 14px;margin-top:2px}
+.screen.tight .quote{font-size:16px;margin:8px 8px 0}
+.screen.tighter .title.sm,.screen.tighter .foot{display:none}
 .screen{position:fixed;inset:0;z-index:1;overflow:auto;display:grid;justify-items:center;align-content:start;padding:max(16px,env(safe-area-inset-top)) 18px max(20px,env(safe-area-inset-bottom))}
 .col{width:min(100%,420px);display:grid;justify-items:center;text-align:center;gap:10px;padding-top:8px}
 .hello{font:500 clamp(32px,9.5vw,44px)/1.12 var(--serif);color:#f3dfa6;margin:2px 0 4px;text-wrap:balance}
@@ -507,7 +520,7 @@ const TX={
   el:{title:'Η Μαγική Κάμερα του Αγίου Βασίλη',kIntro:'✦ ΕΝΑ ΜΑΓΙΚΟ ΜΥΣΤΙΚΟ ✦',ready:'✦ Πάμε!',foot:'✦ ΧΡΙΣΤΟΥΓΕΝΝΙΑΤΙΚΗ ΜΑΓΕΙΑ ✦',
     kWait:'✦ ΜΑΓΙΚΟΣ ΑΝΙΧΝΕΥΤΗΣ ✦',energy:'ΜΑΓΙΚΗ ΕΝΕΡΓΕΙΑ',openCam:'✦ Άνοιξε τη μαγική κάμερα',
     headWait:'Η μαγεία πλησιάζει…',headDone:'Η μαγεία είναι εδώ!',capWait:'ΜΕΧΡΙ ΤΗ ΜΑΓΙΚΗ ΣΥΝΑΝΤΗΣΗ',capDone:'Η ΜΑΓΙΚΗ ΣΥΝΑΝΤΗΣΗ ΕΙΝΑΙ ΤΩΡΑ',
-    eSearch:'Ο ανιχνευτής ψάχνει στον ουρανό…',eDetect:'Ανιχνεύεται χριστουγεννιάτικη μαγεία στον ουρανό…',eFull:'Η μαγική ενέργεια έφτασε στο μέγιστο!',
+    eSearch:'Ο ανιχνευτής ψάχνει ίχνη στον ουρανό…',eDetect:'Ανιχνεύεται χριστουγεννιάτικη μαγεία στον ουρανό…',eFull:'Η μαγική ενέργεια έφτασε στο μέγιστο!',
     compass:['Β','Α','Ν','Δ'],
     radar:'Ραντάρ Αγίου Βασίλη',looking:'Ψάχνω τον Άγιο Βασίλη',hint:'Στρέψε το κινητό στον ουρανό',photos:'Οι φωτογραφίες σου',shot:'Τράβηξε φωτογραφία',
     sees:'Σε βλέπει!',listen:'Άκου τι σου λέει',there:'Να τος! Τον βλέπεις;',over:'Πετάει πάνω από το σπίτι σου',bells:'Άκου τα κουδουνάκια!',look:'Κοίτα ',up0:'ψηλά',
@@ -524,11 +537,13 @@ const TX={
     rel:(n,u)=>'σε '+(u==='m'?elP(n,'λεπτό','λεπτά'):u==='h'?elP(n,'ώρα','ώρες'):elP(n,'μέρα','μέρες')),
     dh:(d,h)=>elP(d,'μέρα','μέρες')+', '+elP(h,'ώρα','ώρες'),
     cdBig:(d,h)=>({big:elP(d,'μέρα','μέρες'),sub:h?'και '+elP(h,'ώρα','ώρες'):''}),
-    fill:(n,many,nm,tonight)=>({hello:n?(many?'Γεια σας, ':'Γεια σου, ')+nm+'!':'Γεια σου!',
-      s1:(many?'Ξέρατε':'Ήξερες')+' ότι ο Άγιος Βασίλης ταξιδεύει στον ουρανό χωρίς να τον βλέπει κανείς;',
-      s2:(tonight?'Απόψε, όμως, η κάμερά '+(many?'σας':'σου')+' έχει αποκτήσει':'Την παραμονή '+occ().eve+', όμως, η κάμερά '+(many?'σας':'σου')+' θα αποκτήσει')+' μια ξεχωριστή μαγική δύναμη…',
+    fill:(n,many,nm,w)=>{const now=w==='tonight'||w==='today',
+        lead={tonight:'Απόψε',today:'Σήμερα',tmrNight:'Αύριο το βράδυ',tmr:'Αύριο',xEve:'Την παραμονή των Χριστουγέννων',xDay:'Τα Χριστούγεννα',nEve:'Την παραμονή της Πρωτοχρονιάς',nDay:'Την Πρωτοχρονιά'}[w]||'Σύντομα';
+      return {hello:n?(many?'Γεια σας, ':'Γεια σου, ')+nm+'!':'Γεια σου!',
+      s1:(many?'Ξέρατε':'Ήξερες')+' ότι ο Άγιος Βασίλης ταξιδεύει ψηλά στον ουρανό χωρίς να τον βλέπει κανείς;',
+      s2:lead+', όμως, η κάμερά '+(many?'σας':'σου')+(now?' έχει αποκτήσει':' θα αποκτήσει')+' μια ξεχωριστή μαγική δύναμη…',
       s3:many?'Ίσως καταφέρετε να τον δείτε!':'Ίσως καταφέρεις να τον δεις!',
-      q:'«'+(n?nm+', κ':'Κ')+'άτι μαγικό '+(tonight?'συμβαίνει απόψε':'θα συμβεί σύντομα')+'…»'}),
+      q:'«'+(n?nm+', κ':'Κ')+'άτι μαγικό '+(w==='tonight'?'συμβαίνει απόψε':w==='today'?'συμβαίνει σήμερα':w==='tmr'||w==='tmrNight'?'θα συμβεί αύριο':'θα συμβεί σύντομα')+'…»'};},
     tk:(day,t)=>'Θα εμφανιστεί <b>την '+esc(day)+', στις&nbsp;'+t+'</b>',now:'Είναι η ώρα του!',past:'Αυτή η ώρα έχει περάσει. Άλλαξε την ημερομηνία ή την ώρα.',
     wh:(f,ny,wx,wn)=>f?'Ο Άγιος Βασίλης θα πει «'+(ny?wn:wx)+'!», όποια ημερομηνία κι αν βάλεις.':'Η ευχή επιλέγεται αυτόματα, ανάλογα με την ημερομηνία. Από τις 31 Δεκεμβρίου έως τις 6 Ιανουαρίου, ο Άγιος Βασίλης θα ευχηθεί «'+wn+'!». Με αυτή την ημερομηνία θα πει «'+(ny?wn:wx)+'!».',
     pinfo:(t,day)=>'Ώρα: '+t+' · '+day+'. Το «Να περάσει τώρα» φέρνει τον Άγιο Βασίλη αμέσως.',
@@ -543,7 +558,7 @@ const TX={
   en:{title:'Santa’s Magic Camera',kIntro:'✦ A MAGIC SECRET ✦',ready:'✦ Let’s go!',foot:'✦ CHRISTMAS MAGIC ✦',
     kWait:'✦ MAGIC DETECTOR ✦',energy:'MAGIC ENERGY',openCam:'✦ Open the magic camera',
     headWait:'The magic is getting closer…',headDone:'The magic is here!',capWait:'UNTIL THE MAGICAL ENCOUNTER',capDone:'THE MAGICAL ENCOUNTER IS NOW',
-    eSearch:'The detector is searching the sky…',eDetect:'Christmas magic detected in the sky…',eFull:'The magic energy is at its peak!',
+    eSearch:'Searching the sky for traces…',eDetect:'Christmas magic detected in the sky…',eFull:'The magic energy is at its peak!',
     compass:['N','E','S','W'],
     radar:'Santa Radar',looking:'Looking for Santa',hint:'Point the phone at the sky',photos:'Your photos',shot:'Take a photo',
     sees:'He can see you!',listen:'Listen to what he says',there:'There he is! Can you see him?',over:'Flying over your house',bells:'Listen to the bells!',look:'Look ',up0:'up',
@@ -562,11 +577,13 @@ const TX={
     rel:(n,u)=>'in '+(u==='m'?enP(n,'minute','minutes'):u==='h'?enP(n,'hour','hours'):enP(n,'day','days')),
     dh:(d,h)=>enP(d,'day','days')+', '+enP(h,'hour','hours'),
     cdBig:(d,h)=>({big:enP(d,'day','days'),sub:h?'and '+enP(h,'hour','hours'):''}),
-    fill:(n,many,nm,tonight)=>({hello:n?'Hello, '+nm+'!':'Hello!',
-      s1:'Did you know that Santa travels across the sky without anyone seeing him?',
-      s2:tonight?'But tonight, your camera has a very special magic power…':'But on '+occ().eve+', your camera will have a very special magic power…',
+    fill:(n,many,nm,w)=>{const now=w==='tonight'||w==='today',
+        lead={tonight:'tonight',today:'today',tmrNight:'tomorrow night',tmr:'tomorrow',xEve:'on Christmas Eve',xDay:'on Christmas Day',nEve:'on New Year’s Eve',nDay:'on New Year’s Day'}[w]||'soon';
+      return {hello:n?'Hello, '+nm+'!':'Hello!',
+      s1:'Did you know that Santa travels high up in the sky without anyone seeing him?',
+      s2:'But '+lead+', your camera '+(now?'has':'will have')+' a very special magic power…',
       s3:'Maybe you’ll get to see him!',
-      q:'“'+(n?nm+', s':'S')+'omething magical '+(tonight?'is happening tonight':'will happen soon')+'…”'}),
+      q:'“'+(n?nm+', s':'S')+'omething magical '+(w==='tonight'?'is happening tonight':w==='today'?'is happening today':w==='tmr'||w==='tmrNight'?'will happen tomorrow':'will happen soon')+'…”'};},
     tk:(day,t)=>'Santa will appear on <b>'+esc(day)+' at&nbsp;'+t+'</b>',now:'It’s his time!',past:'That time has passed. Change the date or the time.',
     wh:(f,ny,wx,wn)=>f?'Santa will say “'+(ny?wn:wx)+'!”, whatever the date.':'The greeting is chosen automatically from the date. From 31 December to 6 January, Santa says “'+wn+'!”. On this date he’ll say “'+(ny?wn:wx)+'!”.',
     pinfo:(t,day)=>'Time: '+t+' · '+day+'. “Fly by now” brings Santa straight away.',
@@ -592,7 +609,7 @@ const TX={
   ru:{title:'Волшебная камера Санта-Клауса',kIntro:'✦ ВОЛШЕБНЫЙ СЕКРЕТ ✦',ready:'✦ Поехали!',foot:'✦ ПРАЗДНИЧНОЕ ВОЛШЕБСТВО ✦',
     kWait:'✦ ВОЛШЕБНЫЙ ДЕТЕКТОР ✦',energy:'ВОЛШЕБНАЯ ЭНЕРГИЯ',openCam:'✦ Открой волшебную камеру',
     headWait:'Волшебство уже близко…',headDone:'Волшебство уже здесь!',capWait:'ДО ВОЛШЕБНОЙ ВСТРЕЧИ',capDone:'ВОЛШЕБНАЯ ВСТРЕЧА — СЕЙЧАС',
-    eSearch:'Детектор ищет в небе…',eDetect:'В небе обнаружено волшебство…',eFull:'Волшебная энергия на максимуме!',
+    eSearch:'Детектор ищет следы в небе…',eDetect:'В небе обнаружено волшебство…',eFull:'Волшебная энергия на максимуме!',
     compass:['С','В','Ю','З'],
     radar:'Радар Санты',looking:'Ищу Санту',hint:'Направь телефон на небо',photos:'Твои фотографии',shot:'Сделать фото',
     sees:'Он тебя видит!',listen:'Послушай, что он говорит',there:'Вот он! Видишь его?',over:'Летит над твоим домом',bells:'Слышишь колокольчики?',look:'Посмотри ',up0:'вверх',
@@ -611,9 +628,11 @@ const TX={
     rel:(n,u)=>'через '+(u==='m'?ruP(n,'минуту','минуты','минут'):u==='h'?ruP(n,'час','часа','часов'):ruP(n,'день','дня','дней')),
     dh:(d,h)=>ruP(d,'день','дня','дней')+', '+ruP(h,'час','часа','часов'),
     cdBig:(d,h)=>({big:ruP(d,'день','дня','дней'),sub:h?'и '+ruP(h,'час','часа','часов'):''}),
-    fill:(n,many,nm,tonight)=>{const q=(tonight?'сегодня':'скоро')+' случится что-то волшебное…';return {hello:n?'Привет, '+nm+'!':'Привет!',
-      s1:(many?'А вы знаете':'А ты знаешь')+', что Санта путешествует по небу так, что его никто не видит?',
-      s2:'Но '+(tonight?'сегодня':occ().eve)+' у '+(many?'вашей':'твоей')+' камеры '+(tonight?'появилась':'появится')+' особая волшебная сила…',
+    fill:(n,many,nm,w)=>{const now=w==='tonight'||w==='today',tm=w==='tmr'||w==='tmrNight',
+        lead={tonight:'сегодня',today:'сегодня',tmrNight:'завтра вечером',tmr:'завтра',xEve:'в канун Рождества',xDay:'на Рождество',nEve:'в канун Нового года',nDay:'в Новый год'}[w]||'скоро',
+        q=(now?'сегодня':tm?'завтра':'скоро')+' случится что-то волшебное…';return {hello:n?'Привет, '+nm+'!':'Привет!',
+      s1:(many?'А вы знаете':'А ты знаешь')+', что Санта путешествует высоко в небе и никто его не видит?',
+      s2:'Но '+lead+' у '+(many?'вашей':'твоей')+' камеры '+(now?'появилась':'появится')+' особая волшебная сила…',
       s3:many?'Может быть, вы его увидите!':'Может быть, ты его увидишь!',
       q:'«'+(n?nm+', '+q:q[0].toUpperCase()+q.slice(1))+'»'};},
     tk:(day,t)=>'Санта появится <b>в '+esc(ruAcc(day))+', в&nbsp;'+t+'</b>',now:'Его время пришло!',past:'Это время уже прошло. Измените дату или время.',
@@ -674,7 +693,27 @@ function fitWish(){
     return new Set([...r.getClientRects()].filter(q=>q.width>.5).map(q=>Math.round(q.top))).size>e.querySelectorAll('br').length+1;});
   f.classList.toggle('stack',broke);
 }
-{let fq=0;const fitSoon=()=>{if(!fq)fq=requestAnimationFrame(()=>{fq=0;fitWish();});};
+/* the child's screens should fit the phone without scrolling (iPhone Safari keeps its bars; several long names take more lines).
+   Step by step: the picture shrinks; then smaller letters and gaps ('tight'); then the small title goes ('tighter').
+   What must stay in view: «Πάμε!»; on the detector the wish at the bottom, or at least «Άνοιξε τη μαγική κάμερα» at 00:00 */
+function fitScreen(id){
+  const s=$(id);if(!s||s.hidden||!s.clientHeight)return;
+  const pic=s.querySelector(id==='intro'?'.emblem':'.radarbig'),MIN=id==='intro'?[130,100,72]:[180,140,96];
+  const keys=id==='intro'?[$('ready')]:$('openCam').hidden?[$('wQuote')]:[$('wQuote'),$('openCam')];
+  const padB=parseFloat(getComputedStyle(s).paddingBottom)||0;
+  const over=k=>k.getBoundingClientRect().bottom-(s.getBoundingClientRect().top-s.scrollTop)-(s.clientHeight-padB);
+  for(const k of keys){
+    for(let i=0;i<3;i++){
+      s.classList.toggle('tight',i>0);s.classList.toggle('tighter',i>1);s.style.removeProperty('--pic');
+      const nat=pic.offsetWidth,need=Math.floor(nat-over(k));
+      if(need>=MIN[i]){if(need<nat)s.style.setProperty('--pic',need+'px');s.scrollTop=0;return;}
+    }
+  }
+  /* still too tall (a phone on its side): the smallest layout, and at 00:00 the button is brought into view */
+  s.style.setProperty('--pic',MIN[2]+'px');
+  const k=keys[keys.length-1];if(k.id==='openCam'){const o=over(k);s.scrollTop=o>0?Math.ceil(o):0;}
+}
+{let fq=0;const fitSoon=()=>{if(!fq)fq=requestAnimationFrame(()=>{fq=0;fitWish();if(mode==='intro'||mode==='wait')fitScreen(mode);});};
  addEventListener('resize',fitSoon);document.getElementById('prefs').addEventListener('toggle',fitSoon);
  try{document.fonts.ready.then(fitSoon);document.fonts.addEventListener('loadingdone',fitSoon);}catch(e){}}
 function occ(){
@@ -1583,8 +1622,18 @@ function cdParts(ms){
 
 /* ---------- the child's path: welcome, countdown, magic camera ---------- */
 let MAGIC=null,PERM_ASKED=false;
+/* when Santa comes, in a child's words: tonight / today / tomorrow (night) / Christmas Eve or Day / New Year's Eve or Day / soon.
+   A visit after midnight (before 5:00) belongs to the evening before; evening = from 17:00 */
+function whenKind(target){
+  const t=new Date(target),b=new Date(target-5*3600000),n=new Date(),h=t.getHours(),night=h>=17||h<5;
+  const diff=Math.round((new Date(b.getFullYear(),b.getMonth(),b.getDate())-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);
+  if(diff<=0)return night?'tonight':'today';
+  if(diff===1)return night?'tmrNight':'tmr';
+  const m=b.getMonth()+1,d=b.getDate();
+  return m===12&&d===24?'xEve':m===12&&d===25?'xDay':m===12&&d===31?'nEve':m===1&&d===1?'nDay':'soon';
+}
 function fillChild(){
-  const n=names(),tonight=MAGIC.target-Date.now()<18*3600000,f=X_().fill(n.length,n.length>1,joinNames(n),tonight);
+  const n=names(),f=X_().fill(n.length,n.length>1,joinNames(n),whenKind(MAGIC.target));
   $('hello').textContent=f.hello;$('story1').textContent=f.s1;$('story2').textContent=f.s2;$('story3').textContent=f.s3;$('wQuote').textContent=f.q;
 }
 async function askCamera(){
@@ -1640,6 +1689,8 @@ function drawWait(nowP,force){
   setT($('eTxt'),tx);
   if(done&&$('openCam').hidden){$('openCam').hidden=false;}
   $('rotW').hidden=!(done&&innerHeight>innerWidth);
+  const fk=[done,$('rotW').hidden,tx,cp.sub?1:0,innerWidth,innerHeight].join('|');
+  if(fk!==MAGIC.fitK){MAGIC.fitK=fk;fitScreen('wait');}
 }
 /* secret for parents: hold the radar to jump to the last 10 seconds, so the child still gets the finale */
 function skipCountdown(){
@@ -1659,6 +1710,7 @@ function show(m){
   applyLang();
   document.documentElement.style.overflow=m==='setup'?'':'hidden';
   if(m==='sky')sizeFx();
+  if(m==='intro'||m==='wait')fitScreen(m);
   if(m==='setup'){ticket();scrollTo(0,0);}
 }
 function goFull(){
