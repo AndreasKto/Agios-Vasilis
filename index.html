@@ -138,10 +138,18 @@ input::placeholder{color:rgba(246,242,234,.45)}
 .sparkles i{position:absolute;font-style:normal;color:#e7c77a;animation:tw 3.2s ease-in-out infinite}
 @keyframes tw{50%{opacity:.12;transform:scale(.75)}}
 .brand{display:grid;justify-items:center;text-align:center;gap:6px;margin:0 0 20px}
-.langbar{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 6px}
-.langbar button{min-height:40px;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:700 13.5px var(--sans);white-space:nowrap;cursor:pointer}
-.langbar button[aria-checked=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.langbar button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.langrow{display:flex;justify-content:center;margin:0 0 6px}
+.langbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink);font:700 15px var(--sans);cursor:pointer}
+.langbtn .chev{color:var(--muted);font-size:12px}
+.langbtn:focus-visible,.langlist button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.langlist{display:grid;gap:8px;max-height:min(50vh,440px);overflow:auto;padding:2px}
+.langlist button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:58px;padding:9px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);text-align:left;cursor:pointer}
+.langlist .nm{display:grid}
+.langlist b{font:700 17px var(--sans)}
+.langlist small{font:500 13px var(--sans);color:var(--muted)}
+.langlist i{font-style:normal;font-size:20px;color:var(--gold);visibility:hidden}
+.langlist button[aria-checked=true]{border-color:var(--gold);background:rgba(242,193,78,.12)}
+.langlist button[aria-checked=true] i{visibility:visible}
 .langnote{text-align:center;color:var(--muted);font-size:13px;margin:0 0 12px}
 .emblem{display:block;width:104px;height:104px}
 .emblem.lg{width:min(60vw,220px);height:min(60vw,220px)}
@@ -186,11 +194,7 @@ label.sub{font-weight:600;font-size:13px;color:var(--muted)}
 
 <main id="setup">
   <div class="wrap">
-    <nav class="langbar" role="radiogroup" aria-label="Γλώσσα · Language · Язык">
-      <button type="button" role="radio" data-lang="el" lang="el" aria-checked="true">🇬🇷 Ελληνικά</button>
-      <button type="button" role="radio" data-lang="en" lang="en" aria-checked="false">🇬🇧 English</button>
-      <button type="button" role="radio" data-lang="ru" lang="ru" aria-checked="false">🇷🇺 Русский</button>
-    </nav>
+    <div class="langrow"><button class="langbtn" id="langBtn" type="button" aria-haspopup="dialog"><span aria-hidden="true">🌐</span><span id="langCur">Ελληνικά</span><span class="chev" aria-hidden="true">▾</span></button></div>
     <p class="langnote" data-t="p_langNote">🎅 Ο Άγιος Βασίλης θα μιλάει ελληνικά</p>
     <header class="brand">
       <canvas class="emblem" id="emb1" aria-hidden="true"></canvas>
@@ -319,6 +323,14 @@ label.sub{font-weight:600;font-size:13px;color:var(--muted)}
   </div>
 </div>
 
+<div class="modal" id="langSheet" hidden role="dialog" aria-modal="true" aria-labelledby="lsT">
+  <div class="sheet">
+    <h2 id="lsT"><span aria-hidden="true">🌐 </span><span data-t="p_langT">Γλώσσα</span></h2>
+    <p class="help" data-t="p_langSub">Σε αυτή τη γλώσσα θα μιλάει ο Άγιος Βασίλης και θα εμφανίζεται όλη η εφαρμογή.</p>
+    <div class="langlist" id="langList" role="radiogroup" aria-labelledby="lsT"></div>
+    <button class="btn ghost" id="lsClose" type="button" data-t="p_close">Κλείσιμο</button>
+  </div>
+</div>
 <div class="modal" id="parent" hidden role="dialog" aria-modal="true" aria-labelledby="pt">
   <div class="sheet">
     <h2 id="pt" data-t="parT">Για τους γονείς</h2>
@@ -411,12 +423,31 @@ document.querySelectorAll('.spin').forEach(sp=>{
   });
   inp.addEventListener('blur',()=>{const d=inp.value.replace(/\D/g,'');setSpin(inp,d===''?cur():Math.min(+d,max));commit();});
 });
-function markLang(){document.querySelectorAll('.langbar [data-lang]').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.lang===LG())));}
+/* the language: one button (🌐 and the current language) opens the list of every language, each written in itself.
+   A new language = its words in TX and one line here. */
+const LANGS=[['el','Ελληνικά'],['en','English'],['ru','Русский']];
+function markLang(){
+  const L=LG(),X=X_(),me=(LANGS.find(l=>l[0]===L)||LANGS[0])[1],list=$('langList');
+  $('langCur').textContent=me;$('langBtn').lang=L;$('langBtn').setAttribute('aria-label',(X.p_langT||'Language')+': '+me);
+  list.textContent='';
+  LANGS.forEach(([k,name])=>{
+    const b=document.createElement('button');b.type='button';b.lang=k;b.dataset.lang=k;b.setAttribute('role','radio');b.setAttribute('aria-checked',String(k===L));
+    const nm=document.createElement('span');nm.className='nm';b.appendChild(nm);
+    const t=document.createElement('b');t.textContent=name;nm.appendChild(t);
+    const o=(X.lnames||{})[k];if(o&&o!==name){const m=document.createElement('small');m.lang=L;m.textContent=o;nm.appendChild(m);}
+    const i=document.createElement('i');i.textContent='✓';i.setAttribute('aria-hidden','true');b.appendChild(i);
+    b.addEventListener('click',()=>{setLang(k);closeModal();});
+    list.appendChild(b);
+  });
+}
 function setLang(l){
   if(!TX[l])return;S.lang=l;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
   markLang();applyLang();ticket();loadVoice();
 }
-document.querySelectorAll('.langbar [data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+$('langBtn').addEventListener('click',()=>{markLang();$('langSheet').hidden=false;pushModal();const c=$('langList').querySelector('[aria-checked=true]');if(c)c.focus();});
+$('lsClose').addEventListener('click',()=>closeModal());
+$('langSheet').addEventListener('click',e=>{if(e.target===$('langSheet'))closeModal();});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('langSheet').hidden)closeModal();});
 function readForm(){
   S.names=F.names.value.trim();S.date=F.date.value||DEF.date;S.time=pad(+F.hh.dataset.ok||0)+':'+pad(+F.mm.dataset.ok||0);
   S.passes=1;
@@ -460,6 +491,7 @@ const TX={
     tk:(day,t)=>'Θα εμφανιστεί <b>'+esc(day)+', '+t+'</b>',now:'Είναι η ώρα του!',past:'Αυτή η ώρα έχει περάσει. Άλλαξε την ημερομηνία ή την ώρα.',
     wh:(f,ny,wx,wn)=>f?'Θα πει «'+(ny?wn:wx)+'!» όποια ημερομηνία κι αν βάλετε.':ny?'Θα πει «'+wn+'!», αφού η ημερομηνία είναι από 31/12 ως 6/1.':'Θα πει «'+wx+'!». Από 31/12 ως 6/1 θα έλεγε «'+wn+'!».',
     pinfo:(t,day)=>'Ώρα: '+t+' · '+day+'. Το «Να περάσει τώρα» φέρνει τον Άγιο Βασίλη αμέσως.',
+    lnames:{el:'Ελληνικά',en:'Αγγλικά',ru:'Ρωσικά'},
     p_camNo:'Η κάμερα δεν επιτράπηκε, οπότε ο Άγιος Βασίλης θα εμφανιστεί σε ζωγραφιστό ουρανό. Επίτρεψέ την από τις ρυθμίσεις του browser, ή πάτησε ξανά για να συνεχίσεις.',
     /* more than one child: the same words, said to all of them */
     pl:{openCam:'✦ Ανοίξτε τη μαγική κάμερα',hint:'Στρέψτε το κινητό στον ουρανό',photos:'Οι φωτογραφίες σας',shot:'Τραβήξτε φωτογραφία',
@@ -501,7 +533,7 @@ const TX={
     p_h1:'Santa’s<br>Magic Camera',p_tag:'SEE THE MAGIC · SEE SANTA',p_kick:'✦ PARENT SETTINGS',p_h2:'The magic meeting',
     p_intro:'Prepare an unforgettable Christmas surprise for your child.',
     p_name:'Child’s name',p_nameEg:'e.g. Natalie',p_nameHelp:'As Santa will write it in stardust, e.g. “Natalie”. For more than one child, separate the names with commas, e.g. “Natalie, Tom, Emma”. He’ll write “Natalie, Tom and Emma” and speak to all of them.',
-    p_langNote:'🎅 Santa will speak English',
+    p_langNote:'🎅 Santa will speak English',p_langT:'Language',p_langSub:'Santa will speak this language, and the whole app will be shown in it.',p_close:'Close',lnames:{el:'Greek',en:'English',ru:'Russian'},
     p_when:'When will he appear?',p_date:'Date',p_time:'Time',p_hhA:'Hour, 00 to 23',p_mmA:'Minutes, 00 to 59',
     p_timeHelp:'Type the time or swipe the numbers up and down. The phone’s clock is used.',
     p_go:'✦ Activate the magic camera',p_camNo:'The camera wasn’t allowed, so Santa will appear in a painted sky. Allow it in the browser settings, or tap again to continue.',
@@ -550,7 +582,7 @@ const TX={
     p_h1:'Волшебная камера<br>Санта-Клауса',p_tag:'УВИДЬ ВОЛШЕБСТВО · УВИДЬ САНТУ',p_kick:'✦ НАСТРОЙКИ ДЛЯ РОДИТЕЛЕЙ',p_h2:'Волшебная встреча',
     p_intro:'Подготовьте незабываемый праздничный сюрприз для вашего ребёнка.',
     p_name:'Имя ребёнка',p_nameEg:'например, Маша',p_nameHelp:'Так Санта напишет его звёздной пылью, например «Маша». Если детей несколько, перечислите имена через запятую, например «Маша, Петя, Аня». Санта напишет «Маша, Петя и Аня» и обратится ко всем детям.',
-    p_langNote:'🎅 Санта будет говорить по-русски',
+    p_langNote:'🎅 Санта будет говорить по-русски',p_langT:'Язык',p_langSub:'На этом языке будет говорить Санта, и на нём будет показано всё приложение.',p_close:'Закрыть',lnames:{el:'Греческий',en:'Английский',ru:'Русский'},
     p_when:'Когда он появится?',p_date:'Дата',p_time:'Время',p_hhA:'Часы, от 00 до 23',p_mmA:'Минуты, от 00 до 59',
     p_timeHelp:'Введите время или листайте цифры вверх и вниз. Используется время телефона.',
     p_go:'✦ Включить волшебную камеру',p_camNo:'Камера не разрешена, поэтому Санта появится на нарисованном небе. Разрешите её в настройках браузера или нажмите ещё раз, чтобы продолжить.',
@@ -1580,7 +1612,7 @@ function exitSky(){backToParent();}
 let DEPTH=0,MODAL=false;
 function pushScreen(m){DEPTH++;MODAL=false;try{history.pushState({s:m,d:DEPTH},'');}catch(e){}}
 function pushModal(){if(MODAL)return;MODAL=true;try{history.pushState({s:mode,d:DEPTH,m:1},'');}catch(e){}}
-function closeModal(){$('photoModal').hidden=true;$('parent').hidden=true;if(MODAL){MODAL=false;try{history.back();}catch(e){}}}
+function closeModal(){$('photoModal').hidden=true;$('parent').hidden=true;$('langSheet').hidden=true;if(MODAL){MODAL=false;try{history.back();}catch(e){}}}
 function backToParent(){const n=DEPTH+(MODAL?1:0);if(n>0){try{history.go(-n);return;}catch(e){}}goScreen('setup');}
 function goScreen(m){
   if(mode==='sky'&&m!=='sky'){stopCam();try{SV.pause();}catch(e){}voiceStop();dimRadar(false);FLY=null;PENDING=null;MSG=null;TRAIL.length=0;}
@@ -1590,8 +1622,8 @@ function goScreen(m){
   show(m);wake();
 }
 addEventListener('popstate',e=>{
-  const st=e.state||{s:'setup',d:0},hadWin=!$('photoModal').hidden||!$('parent').hidden;
-  $('photoModal').hidden=true;$('parent').hidden=true;MODAL=!!st.m;
+  const st=e.state||{s:'setup',d:0},hadWin=!$('photoModal').hidden||!$('parent').hidden||!$('langSheet').hidden;
+  $('photoModal').hidden=true;$('parent').hidden=true;$('langSheet').hidden=true;MODAL=!!st.m;
   if(st.m){try{history.back();}catch(x){}return;}   /* never land on a closed window */
   DEPTH=st.d||0;
   if(hadWin&&st.s===mode)return;                   /* back just closed the window */
