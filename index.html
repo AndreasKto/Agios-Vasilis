@@ -135,6 +135,14 @@ input::placeholder{color:rgba(246,242,234,.45)}
 .hint{position:absolute;left:50%;top:64%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;max-width:92vw;padding:12px 18px;border-radius:99px;background:var(--glass);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-weight:800;font-size:17px;line-height:1.25;width:max-content}
 .hint svg{flex:none;width:22px;height:22px;animation:bob 1s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-5px)}}
+/* turn the phone sideways: the whole team fits */
+.rot{display:flex;align-items:center;gap:12px;font-weight:800;line-height:1.3}
+.rot svg{flex:none;width:46px;height:46px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.rot .ph{transform-box:fill-box;transform-origin:center;animation:turn 2.6s ease-in-out infinite}
+.rot .arw{stroke:var(--gold)}
+@keyframes turn{0%,18%{transform:rotate(0)}42%,78%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+#rotW{margin:2px 0 12px;max-width:340px;color:#f3dfa6;font-size:16px;text-align:left}
+.rot.sky{position:absolute;left:50%;bottom:calc(118px + env(safe-area-inset-bottom));transform:translateX(-50%);width:max-content;max-width:90vw;padding:10px 18px 10px 12px;border-radius:99px;background:var(--glass);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:15px;color:var(--ink)}
 .big{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;pointer-events:none;font:800 clamp(110px,34vw,200px)/1 var(--serif);color:#fff;text-shadow:0 0 30px rgba(242,193,78,.85),0 4px 20px rgba(0,0,0,.6)}
 .big.tick{animation:tick .9s ease-out}
 @keyframes tick{0%{transform:translateY(-50%) scale(1.35);opacity:.15}30%{opacity:1}100%{transform:translateY(-50%) scale(1)}}
@@ -270,6 +278,7 @@ label.sub{font-weight:600;font-size:13px;color:var(--muted)}
         <li data-th="p_s3"><b>Πίσω σε αυτή τη σελίδα:</b> κράτησε πατημένο το <svg class="ico-t" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(-1.2 .8)"><circle cx="16.5" cy="11" r="2.4"/><path d="M16.5 4v2.4M16.5 15.6V18M9.5 11h2.4M21.1 11h2.4M11.55 6.05l1.7 1.7M19.75 14.25l1.7 1.7M11.55 15.95l1.7-1.7M19.75 7.75l1.7-1.7"/><path d="M26.5 12v6.5a4.5 4.5 0 0 1-4.5 4.5H8M11.5 19.5L8 23l3.5 3.5"/></g></svg> πάνω δεξιά, μέχρι να γεμίσει ο κύκλος. Μέσα στην κάμερα ανοίγει πρώτα το «Για τους γονείς».</li>
         <li data-th="p_s2"><b>Για να μην περιμένετε:</b> στον μαγικό ανιχνευτή, κράτησε πατημένο το ραντάρ <svg class="ico-t" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="16" r="10.5"/><circle cx="16" cy="16" r="5.5" opacity=".55"/><path d="M16 16l7.4-7.4"/><circle cx="20.3" cy="19.6" r="1.7" fill="currentColor" stroke="none"/></svg>, μέχρι να γεμίσει ο κύκλος. Η μέτρηση πηγαίνει στα τελευταία 10 δευτερόλεπτα.</li>
         <li data-th="p_s4"><b>Να ξαναπεράσει:</b> στην κάμερα, κράτησε πατημένη την κάρτα του ραντάρ <svg class="ico-t" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="16" r="10.5"/><circle cx="16" cy="16" r="5.5" opacity=".55"/><path d="M16 16l7.4-7.4"/><circle cx="20.3" cy="19.6" r="1.7" fill="currentColor" stroke="none"/></svg>, μέχρι να γεμίσει ο κύκλος.</li>
+        <li data-th="p_s8"><b>Οριζόντια είναι πιο ωραία:</b> με το κινητό πλάγια φαίνεται όλο το έλκηθρο με τους τάρανδους. Η εφαρμογή το θυμίζει και στο παιδί.</li>
         <li data-th="p_s5">Σβήσε τα φώτα του δωματίου ή άνοιξε το παράθυρο, για να μη φαίνονται αντανακλάσεις στο τζάμι. Δυνάμωσε την ένταση.</li>
         <li data-th="p_s6">Το κουμπί της κάμερας αποθηκεύει τις φωτογραφίες στο κινητό. Όσες τραβάει μόνη της η εφαρμογή είναι κάτω αριστερά.</li>
         <li data-th="p_s7">Το όνομα μένει μόνο σε αυτό το κινητό.</li>
@@ -302,6 +311,7 @@ label.sub{font-weight:600;font-size:13px;color:var(--muted)}
     <div class="count" id="wCount" aria-live="off">00:00</div>
     <p class="tag" id="wCap">ΜΕΧΡΙ ΤΗ ΜΑΓΙΚΗ ΣΥΝΑΝΤΗΣΗ</p>
     <div class="energy"><div class="erow"><span data-t="energy">ΜΑΓΙΚΗ ΕΝΕΡΓΕΙΑ</span><span id="ePct">0%</span></div><div class="ebar"><i id="eBar"></i></div><p id="eTxt"></p></div>
+    <div class="rot" id="rotW" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><g class="ph"><rect x="16" y="7" width="16" height="30" rx="3.5"/><path d="M21.5 32.5h5"/></g><path class="arw" d="M38.5 15a16 16 0 0 1 1.8 13.5M36.6 26.7l3.7 1.8 1.9-3.6"/></svg><span data-t="rotate">Γύρισε το κινητό πλάγια για να δεις και τους τάρανδους!</span></div>
     <button class="btn gold glow" id="openCam" type="button" hidden data-t="openCam">✦ Άνοιξε τη μαγική κάμερα</button>
     <p class="quote" id="wQuote"></p>
   </div>
@@ -320,6 +330,7 @@ label.sub{font-weight:600;font-size:13px;color:var(--muted)}
     </div>
     <button class="gear" id="gear" type="button" aria-label="Για γονείς, κράτησε πατημένο" data-ta="gear"><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(-1.2 .8)"><circle cx="16.5" cy="11" r="2.4"/><path d="M16.5 4v2.4M16.5 15.6V18M9.5 11h2.4M21.1 11h2.4M11.55 6.05l1.7 1.7M19.75 14.25l1.7 1.7M11.55 15.95l1.7-1.7M19.75 7.75l1.7-1.7"/><path d="M26.5 12v6.5a4.5 4.5 0 0 1-4.5 4.5H8M11.5 19.5L8 23l3.5 3.5"/></g></svg><svg class="hold" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/></svg></button>
   </div>
+  <div class="rot sky" id="rotS" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><g class="ph"><rect x="16" y="7" width="16" height="30" rx="3.5"/><path d="M21.5 32.5h5"/></g><path class="arw" d="M38.5 15a16 16 0 0 1 1.8 13.5M36.6 26.7l3.7 1.8 1.9-3.6"/></svg><span data-t="rotate">Γύρισε το κινητό πλάγια για να δεις και τους τάρανδους!</span></div>
   <div class="hint" id="hint" hidden><svg viewBox="0 0 24 24" fill="none" stroke="#f2c14e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg><span data-t="hint">Στρέψε το κινητό στον ουρανό</span></div>
   <div class="big" id="big" hidden></div>
   <p class="note" id="note" hidden></p>
@@ -513,7 +524,7 @@ const TX={
     lnames:{el:'Ελληνικά',en:'Αγγλικά',ru:'Ρωσικά'},
     p_camNo:'Η κάμερα δεν επιτράπηκε, οπότε ο Άγιος Βασίλης θα εμφανιστεί σε ζωγραφιστό ουρανό. Επίτρεψέ την από τις ρυθμίσεις του browser, ή πάτησε ξανά για να συνεχίσεις.',
     /* more than one child: the same words, said to all of them */
-    pl:{openCam:'✦ Ανοίξτε τη μαγική κάμερα',hint:'Στρέψτε το κινητό στον ουρανό',photos:'Οι φωτογραφίες σας',shot:'Τραβήξτε φωτογραφία',
+    pl:{rotate:'Γυρίστε το κινητό πλάγια για να δείτε και τους τάρανδους!',openCam:'✦ Ανοίξτε τη μαγική κάμερα',hint:'Στρέψτε το κινητό στον ουρανό',photos:'Οι φωτογραφίες σας',shot:'Τραβήξτε φωτογραφία',
       sees:'Σας βλέπει!',listen:'Ακούστε τι σας λέει',there:'Να τος! Τον βλέπετε;',over:'Πετάει πάνω από το σπίτι σας',bells:'Ακούστε τα κουδουνάκια!',look:'Κοιτάξτε ',
       lookUp:'Κοιτάξτε ψηλά στον ουρανό',saw:'Σας είδε!',passed:'Πέρασε από το σπίτι σας!',near:'Πλησιάζει το σπίτι σας!',
       camHttps:'Η κάμερα θέλει σύνδεσμο https. Μέχρι τότε βλέπετε ζωγραφιστό ουρανό.',camFrame:'Στην προεπισκόπηση η κάμερα δεν ανοίγει, γι’ αυτό βλέπετε ζωγραφιστό ουρανό.',
@@ -552,7 +563,7 @@ const TX={
     p_h1:'Santa’s<br>Magic Camera',p_tag:'SEE THE MAGIC · SEE SANTA',p_kick:'✦ PARENT SETTINGS',p_h2:'The magic meeting',
     p_intro:'Prepare an unforgettable Christmas surprise for your child.',
     p_name:'Child’s name',p_nameEg:'e.g. Natalie',p_nameHelp:'As Santa will write it in stardust, e.g. “Natalie”. For more than one child, separate the names with commas, e.g. “Natalie, Tom, Emma”. He’ll write “Natalie, Tom and Emma” and speak to all of them.',
-    p_langNote:'🎅 Santa will speak English',p_langT:'Language',p_langSub:'Santa will speak this language, and the whole app will be shown in it.',p_close:'Close',lnames:{el:'Greek',en:'English',ru:'Russian'},
+    p_langNote:'🎅 Santa will speak English',rotate:'Turn your phone sideways to see the reindeer too!',p_s8:'<b>Sideways looks best:</b> with the phone held sideways, the whole sleigh and all the reindeer fit. The app reminds the child too.',p_langT:'Language',p_langSub:'Santa will speak this language, and the whole app will be shown in it.',p_close:'Close',lnames:{el:'Greek',en:'English',ru:'Russian'},
     p_when:'When will he appear?',p_date:'Date',p_time:'Time',p_hhA:'Hour, 00 to 23',p_mmA:'Minutes, 00 to 59',
     p_timeHelp:'Type the time or swipe the numbers up and down. The phone’s clock is used.',
     p_go:'✦ Activate the magic camera',p_camNo:'The camera wasn’t allowed, so Santa will appear in a painted sky. Allow it in the browser settings, or tap again to continue.',
@@ -601,7 +612,7 @@ const TX={
     p_h1:'Волшебная камера<br>Санта-Клауса',p_tag:'УВИДЬ ВОЛШЕБСТВО · УВИДЬ САНТУ',p_kick:'✦ НАСТРОЙКИ ДЛЯ РОДИТЕЛЕЙ',p_h2:'Волшебная встреча',
     p_intro:'Подготовьте незабываемый праздничный сюрприз для вашего ребёнка.',
     p_name:'Имя ребёнка',p_nameEg:'например, Маша',p_nameHelp:'Так Санта напишет его звёздной пылью, например «Маша». Если детей несколько, перечислите имена через запятую, например «Маша, Петя, Аня». Санта напишет «Маша, Петя и Аня» и обратится ко всем детям.',
-    p_langNote:'🎅 Санта будет говорить по-русски',p_langT:'Язык',p_langSub:'На этом языке будет говорить Санта, и на нём будет показано всё приложение.',p_close:'Закрыть',lnames:{el:'Греческий',en:'Английский',ru:'Русский'},
+    p_langNote:'🎅 Санта будет говорить по-русски',rotate:'Поверни телефон боком, чтобы увидеть и оленей!',p_s8:'<b>Лучше горизонтально:</b> если держать телефон боком, видны сани и все олени. Приложение напомнит об этом и ребёнку.',p_langT:'Язык',p_langSub:'На этом языке будет говорить Санта, и на нём будет показано всё приложение.',p_close:'Закрыть',lnames:{el:'Греческий',en:'Английский',ru:'Русский'},
     p_when:'Когда он появится?',p_date:'Дата',p_time:'Время',p_hhA:'Часы, от 00 до 23',p_mmA:'Минуты, от 00 до 59',
     p_timeHelp:'Введите время или листайте цифры вверх и вниз. Используется время телефона.',
     p_go:'✦ Включить волшебную камеру',p_camNo:'Камера не разрешена, поэтому Санта появится на нарисованном небе. Разрешите её в настройках браузера или нажмите ещё раз, чтобы продолжить.',
@@ -616,7 +627,7 @@ const TX={
     p_s5:'Выключите свет в комнате или откройте окно, чтобы в стекле не было отражений. Сделайте звук погромче.',
     p_s6:'Кнопка камеры сохраняет фото в телефон. Снимки, которые приложение делает само, — внизу слева.',
     p_s7:'Имя хранится только на этом телефоне.',
-    pl:{openCam:'✦ Откройте волшебную камеру',hint:'Направьте телефон на небо',photos:'Ваши фотографии',
+    pl:{rotate:'Поверните телефон боком, чтобы увидеть и оленей!',openCam:'✦ Откройте волшебную камеру',hint:'Направьте телефон на небо',photos:'Ваши фотографии',
       sees:'Он вас видит!',listen:'Послушайте, что он говорит',there:'Вот он! Видите его?',over:'Летит над вашим домом',bells:'Слышите колокольчики?',look:'Посмотрите ',
       lookUp:'Посмотрите вверх, на небо',saw:'Он вас увидел!',passed:'Он пролетел над вашим домом!',near:'Он почти у вашего дома!',
       camHttps:'Камере нужна ссылка https. А пока вы видите нарисованное небо.',camFrame:'В предпросмотре камера не открывается, поэтому вы видите нарисованное небо.',
@@ -1371,6 +1382,12 @@ function hud(nowP){
   if(big!=null){if(lastBig!==big){bigEl.textContent=big;bigEl.hidden=false;bigEl.classList.remove('tick');void bigEl.offsetWidth;bigEl.classList.add('tick');lastBig=big;ding();}}
   else if(!bigEl.hidden){bigEl.hidden=true;lastBig=null;}
   $('hint').hidden=!hint;
+  /* held upright before Santa speaks: show how to turn the phone (sideways the whole team fits) */
+  let rot=false;
+  if(FLY)rot=FLY.on?(!!FLY.vid&&SV.currentTime<V_TALK[0]):!FLY.seen;
+  else if(PENDING)rot=true;
+  else if(next!=null&&next>now&&nowP-lastFlightEnd>=15000)rot=true;
+  $('rotS').hidden=!(rot&&!hint&&innerHeight>innerWidth);
 }
 
 /* ---------- camera, wake lock ---------- */
@@ -1598,6 +1615,7 @@ function drawWait(nowP,force){
   }
   setT($('eTxt'),tx);
   if(done&&$('openCam').hidden){$('openCam').hidden=false;}
+  $('rotW').hidden=!(done&&innerHeight>innerWidth);
 }
 /* secret for parents: hold the radar to jump to the last 10 seconds, so the child still gets the finale */
 function skipCountdown(){
