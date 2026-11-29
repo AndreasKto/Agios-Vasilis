@@ -79,7 +79,15 @@ input::placeholder{color:rgba(246,242,234,.45)}
 .seg span{display:flex;align-items:center;justify-content:center;min-height:48px;border:1px solid var(--line);border-radius:12px;font-weight:800;cursor:pointer}
 .seg input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .seg input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
-.seg.wish span{font-size:14px;line-height:1.2;text-align:center;padding:6px 4px}
+.seg.wish{grid-template-columns:auto auto auto}
+.seg.wish span{font-size:14px;line-height:1.2;text-align:center;padding:6px 3px}
+@media (max-width:380px){.seg.wish span{font-size:13px}}
+/* the greetings are long words («Χριστούγεννα», «Рождеством»): the buttons take the width their words need.
+   If a word still has to break (very narrow phone, large text setting, a new language), fitWish() adds .stack:
+   «Αυτόματα» gets its own row and the two greetings share the row below. */
+.seg.wish.stack{grid-template-columns:1fr 1fr}
+.seg.wish.stack label:first-of-type{grid-column:1/-1}
+.seg.wish.stack span{font-size:14px}
 .tog{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;border-top:1px solid var(--line);font-weight:600;cursor:pointer}
 .tog input{-webkit-appearance:none;appearance:none;flex:none;position:relative;width:52px;height:32px;margin:0;border-radius:99px;background:rgba(255,255,255,.2);cursor:pointer;transition:background .2s}
 .tog input::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s}
@@ -230,16 +238,16 @@ label.sub{font-weight:600;font-size:13px;color:var(--muted)}
     </header>
 
     <section class="card">
-      <p class="kick" data-t="p_kick">✦ ΡΥΘΜΙΣΕΙΣ ΓΟΝΕΑ</p>
-      <h2 data-t="p_h2">Η μαγική συνάντηση</h2>
+      <p class="kick" data-t="p_kick">✦ ΡΥΘΜΙΣΕΙΣ ΓΟΝΕΩΝ</p>
+      <h2 data-t="p_h2">Μια μαγική συνάντηση</h2>
       <p class="help" data-t="p_intro">Ετοίμασε μια αξέχαστη χριστουγεννιάτικη έκπληξη για το παιδί σου.</p>
       <form id="form" autocomplete="off">
         <div class="f">
           <label for="names" data-t="p_name">Όνομα παιδιού</label>
           <input type="text" id="names" maxlength="60" placeholder="π.χ. Ναταλία" data-tph="p_nameEg" enterkeyhint="done">
-          <p class="help" data-t="p_nameHelp">Όπως θα το γράψει ο Άγιος Βασίλης με αστερόσκονη, π.χ. «Γιώργο» ή «Ναταλία». Για περισσότερα παιδιά, χώρισε τα ονόματα με κόμμα, π.χ. «Γιώργο, Ναταλία, Ελένη». Θα γράψει «Γιώργο, Ναταλία και Ελένη» και θα μιλήσει σε όλα τα παιδιά.</p>
+          <p class="help" data-t="p_nameHelp">Γράψε το όνομα του παιδιού σου όπως θέλεις να το γράψει ο Άγιος Βασίλης στον ουρανό με αστερόσκονη. Για περισσότερα παιδιά, χώρισε τα ονόματα με κόμμα, π.χ. «Γιώργο, Ναταλία, Ελένη». Ο Άγιος Βασίλης θα γράψει «Γιώργο, Ναταλία και Ελένη» και θα μιλήσει σε όλα τα παιδιά.</p>
         </div>
-        <p class="lbl" data-t="p_when">Πότε θα εμφανιστεί;</p>
+        <p class="lbl" data-t="p_when">Πότε θα εμφανιστεί ο Άγιος Βασίλης;</p>
         <div class="f"><label class="sub" for="date" data-t="p_date">Ημερομηνία</label><input type="date" id="date"></div>
         <div class="f"><label class="sub" for="hh" data-t="p_time">Ώρα</label>
           <div class="clock">
@@ -247,43 +255,43 @@ label.sub{font-weight:600;font-size:13px;color:var(--muted)}
             <b aria-hidden="true">:</b>
             <div class="spin" data-max="59"><button type="button" class="nb up" tabindex="-1" aria-hidden="true"></button><input id="mm" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Λεπτά, 00 έως 59" data-ta="p_mmA"><button type="button" class="nb dn" tabindex="-1" aria-hidden="true"></button></div>
           </div>
-          <p class="help" style="margin-top:6px" data-t="p_timeHelp">Γράψε την ώρα ή σύρε τα νούμερα πάνω-κάτω. Ισχύει η ώρα του κινητού.</p>
+          <p class="help" style="margin-top:6px" data-t="p_timeHelp">Πληκτρολόγησε την ώρα ή σύρε τους αριθμούς προς τα πάνω ή προς τα κάτω. Η εφαρμογή χρησιμοποιεί την τοπική ώρα του κινητού σου.</p>
         </div>
         <div class="ticket" id="ticket" aria-live="polite"></div>
         <button class="btn gold" id="go" type="button" data-t="p_go">✦ Ενεργοποίηση μαγικής κάμερας</button>
         <p class="help center gold-note" id="goNote" style="margin-top:10px" hidden></p>
-        <p class="help backhint" data-th="p_back">Για να γυρίσεις εδώ, κράτησε πατημένο το <svg class="ico-t" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(-1.2 .8)"><circle cx="16.5" cy="11" r="2.4"/><path d="M16.5 4v2.4M16.5 15.6V18M9.5 11h2.4M21.1 11h2.4M11.55 6.05l1.7 1.7M19.75 14.25l1.7 1.7M11.55 15.95l1.7-1.7M19.75 7.75l1.7-1.7"/><path d="M26.5 12v6.5a4.5 4.5 0 0 1-4.5 4.5H8M11.5 19.5L8 23l3.5 3.5"/></g></svg> πάνω δεξιά, μέχρι να γεμίσει ο κύκλος.</p>
+        <p class="help backhint" data-th="p_back">Για να επιστρέψεις σε αυτή τη σελίδα, κράτησε πατημένο το <svg class="ico-t" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(-1.2 .8)"><circle cx="16.5" cy="11" r="2.4"/><path d="M16.5 4v2.4M16.5 15.6V18M9.5 11h2.4M21.1 11h2.4M11.55 6.05l1.7 1.7M19.75 14.25l1.7 1.7M11.55 15.95l1.7-1.7M19.75 7.75l1.7-1.7"/><path d="M26.5 12v6.5a4.5 4.5 0 0 1-4.5 4.5H8M11.5 19.5L8 23l3.5 3.5"/></g></svg> πάνω δεξιά, μέχρι να γεμίσει ο κύκλος.</p>
         <details class="prefs" id="prefs">
           <summary data-t="p_more">Περισσότερες ρυθμίσεις</summary>
           <fieldset class="seg wish f">
-          <legend data-t="p_wish">Ποια ευχή θα πει</legend>
-          <label><input type="radio" name="wish" value="auto"><span data-th="p_wAuto">Από την<br>ημερομηνία</span></label>
-          <label><input type="radio" name="wish" value="xmas"><span data-th="p_wX">Καλά<br>Χριστούγεννα</span></label>
-          <label><input type="radio" name="wish" value="ny"><span data-th="p_wNY">Καλή<br>Πρωτοχρονιά</span></label>
+          <legend data-t="p_wish">Ευχή του Αγίου Βασίλη</legend>
+          <label><input type="radio" name="wish" value="auto"><span data-th="p_wAuto">Αυτόματα</span></label>
+          <label><input type="radio" name="wish" value="xmas"><span data-th="p_wX">Καλά<br>Χριστού&shy;γεννα</span></label>
+          <label><input type="radio" name="wish" value="ny"><span data-th="p_wNY">Καλή<br>Πρωτο&shy;χρονιά</span></label>
         </fieldset>
         <p class="help" id="wishHelp" style="margin:-8px 0 16px"></p>
           <label class="tog"><span data-t="p_sound">Κουδουνάκια και μουσική</span><input type="checkbox" id="sound"></label>
-        <label class="tog"><span data-t="p_msg">Το όνομα γράφεται στον ουρανό με αστερόσκονη</span><input type="checkbox" id="msg"></label>
-        <label class="tog"><span data-t="p_voice">Ο Άγιος Βασίλης μιλάει στο παιδί: «Με ανακάλυψες; Χο χο χο!»</span><input type="checkbox" id="voice"></label>
-          <button class="btn ghost" id="test2" type="button" style="margin-top:14px" data-t="p_test2">Δοκιμή όλης της σειράς (μέτρηση 15″)</button>
+        <label class="tog"><span data-t="p_msg">Εμφάνιση ονομάτων στον ουρανό με αστερόσκονη</span><input type="checkbox" id="msg"></label>
+        <label class="tog"><span data-t="p_voice">Ο Άγιος Βασίλης μιλάει: «Με ανακάλυψες; Χο χο χο!»</span><input type="checkbox" id="voice"></label>
+          <button class="btn ghost" id="test2" type="button" style="margin-top:14px" data-t="p_test2">Πλήρης δοκιμή (αντίστροφη μέτρηση 15″)</button>
           <button class="btn ghost" id="test" type="button" style="margin-top:10px" data-t="p_test">Δοκιμή: κατευθείαν στην κάμερα</button>
         </details>
       </form>
     </section>
 
-    <p class="quote" data-t="p_quote">«Μερικά πράγματα μπορείς να τα δεις μόνο μέσα από τη μαγεία…»</p>
+    <p class="quote" data-t="p_quote">«Κάποια πράγματα μπορείς να τα δεις μόνο αν πιστεύεις στη μαγεία…»</p>
 
     <section class="secrets">
       <h2 data-t="p_secrets">Οδηγίες για τους γονείς</h2>
       <ol>
-        <li data-th="p_s1"><b>Πώς παίζεται:</b> πάτησε «Ενεργοποίηση μαγικής κάμερας» και δώσε το κινητό στο παιδί. Θα δει έναν μαγικό ανιχνευτή με αντίστροφη μέτρηση. Την ώρα που όρισες πατάει «Άνοιξε τη μαγική κάμερα», σηκώνει το κινητό στον ουρανό, και έρχεται ο Άγιος Βασίλης.</li>
-        <li data-th="p_s3"><b>Πίσω σε αυτή τη σελίδα:</b> κράτησε πατημένο το <svg class="ico-t" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(-1.2 .8)"><circle cx="16.5" cy="11" r="2.4"/><path d="M16.5 4v2.4M16.5 15.6V18M9.5 11h2.4M21.1 11h2.4M11.55 6.05l1.7 1.7M19.75 14.25l1.7 1.7M11.55 15.95l1.7-1.7M19.75 7.75l1.7-1.7"/><path d="M26.5 12v6.5a4.5 4.5 0 0 1-4.5 4.5H8M11.5 19.5L8 23l3.5 3.5"/></g></svg> πάνω δεξιά, μέχρι να γεμίσει ο κύκλος. Μέσα στην κάμερα ανοίγει πρώτα το «Για τους γονείς».</li>
-        <li data-th="p_s2"><b>Για να μην περιμένετε:</b> στον μαγικό ανιχνευτή, κράτησε πατημένο το ραντάρ <svg class="ico-t" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="16" r="10.5"/><circle cx="16" cy="16" r="5.5" opacity=".55"/><path d="M16 16l7.4-7.4"/><circle cx="20.3" cy="19.6" r="1.7" fill="currentColor" stroke="none"/></svg>, μέχρι να γεμίσει ο κύκλος. Η μέτρηση πηγαίνει στα τελευταία 10 δευτερόλεπτα.</li>
-        <li data-th="p_s4"><b>Να ξαναπεράσει:</b> στην κάμερα, κράτησε πατημένη την κάρτα του ραντάρ <svg class="ico-t" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="16" r="10.5"/><circle cx="16" cy="16" r="5.5" opacity=".55"/><path d="M16 16l7.4-7.4"/><circle cx="20.3" cy="19.6" r="1.7" fill="currentColor" stroke="none"/></svg>, μέχρι να γεμίσει ο κύκλος.</li>
-        <li data-th="p_s8"><b>Οριζόντια είναι πιο ωραία:</b> με το κινητό πλάγια φαίνεται όλο το έλκηθρο με τους τάρανδους. Η εφαρμογή το θυμίζει και στο παιδί.</li>
-        <li data-th="p_s5">Σβήσε τα φώτα του δωματίου ή άνοιξε το παράθυρο, για να μη φαίνονται αντανακλάσεις στο τζάμι. Δυνάμωσε την ένταση.</li>
-        <li data-th="p_s6">Το κουμπί της κάμερας αποθηκεύει τις φωτογραφίες στο κινητό. Όσες τραβάει μόνη της η εφαρμογή είναι κάτω αριστερά.</li>
-        <li data-th="p_s7">Το όνομα μένει μόνο σε αυτό το κινητό.</li>
+        <li data-th="p_s1"><b>Πώς λειτουργεί:</b> Πάτησε «Ενεργοποίηση μαγικής κάμερας» και δώσε το κινητό στο παιδί σου. Στην οθόνη θα εμφανιστεί ένας μαγικός ανιχνευτής με αντίστροφη μέτρηση. Μόλις τελειώσει η μέτρηση, το παιδί πατάει «Άνοιξε τη μαγική κάμερα», στρέφει το κινητό προς τον ουρανό και εμφανίζεται ο Άγιος Βασίλης.</li>
+        <li data-th="p_s3"><b>Επιστροφή στις ρυθμίσεις:</b> Κράτησε πατημένο το <svg class="ico-t" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(-1.2 .8)"><circle cx="16.5" cy="11" r="2.4"/><path d="M16.5 4v2.4M16.5 15.6V18M9.5 11h2.4M21.1 11h2.4M11.55 6.05l1.7 1.7M19.75 14.25l1.7 1.7M11.55 15.95l1.7-1.7M19.75 7.75l1.7-1.7"/><path d="M26.5 12v6.5a4.5 4.5 0 0 1-4.5 4.5H8M11.5 19.5L8 23l3.5 3.5"/></g></svg> πάνω δεξιά, μέχρι να γεμίσει ο κύκλος. Αν βρίσκεσαι στην οθόνη της κάμερας, θα εμφανιστεί πρώτα το μενού «Για τους γονείς».</li>
+        <li data-th="p_s2"><b>Χωρίς αναμονή:</b> Στην οθόνη του μαγικού ανιχνευτή, κράτησε πατημένο το ραντάρ <svg class="ico-t" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="16" r="10.5"/><circle cx="16" cy="16" r="5.5" opacity=".55"/><path d="M16 16l7.4-7.4"/><circle cx="20.3" cy="19.6" r="1.7" fill="currentColor" stroke="none"/></svg>, μέχρι να γεμίσει ο κύκλος. Η αντίστροφη μέτρηση πηδάει στα τελευταία 10 δευτερόλεπτα.</li>
+        <li data-th="p_s4"><b>Να ξαναπεράσει ο Άγιος Βασίλης:</b> Για να τον δεις ξανά να περνάει, κράτησε πατημένη την κάρτα του ραντάρ <svg class="ico-t" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="16" r="10.5"/><circle cx="16" cy="16" r="5.5" opacity=".55"/><path d="M16 16l7.4-7.4"/><circle cx="20.3" cy="19.6" r="1.7" fill="currentColor" stroke="none"/></svg> στην οθόνη της κάμερας, μέχρι να γεμίσει ο κύκλος.</li>
+        <li data-th="p_s8"><b>Οριζόντια προβολή:</b> Κράτησε το κινητό οριζόντια, ώστε να φαίνεται ολόκληρο το έλκηθρο μαζί με όλους τους τάρανδους. Βεβαιώσου ότι η αυτόματη περιστροφή οθόνης είναι ανοιχτή. Η εφαρμογή θα το υπενθυμίσει και στο παιδί.</li>
+        <li data-th="p_s5"><b>Για καλύτερη εμπειρία:</b> Σβήσε τα φώτα του δωματίου, ώστε να αποφεύγονται οι αντανακλάσεις στο τζάμι του παραθύρου. Δυνάμωσε την ένταση, για να ακούσετε καλά τον Άγιο Βασίλη.</li>
+        <li data-th="p_s6"><b>Αποτύπωσε τη μαγεία:</b> Πάτησε το κουμπί της κάμερας για να αποθηκεύσεις φωτογραφίες στο κινητό σου. Οι φωτογραφίες που τραβάει μόνη της η εφαρμογή εμφανίζονται κάτω αριστερά στην οθόνη.</li>
+        <li data-th="p_s7"><b>Προστασία προσωπικών δεδομένων:</b> Τα ονόματα των παιδιών παραμένουν αποκλειστικά στη συσκευή σου.</li>
       </ol>
     </section>
   </div>
@@ -493,6 +501,7 @@ function joinNames(a){return a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+X_()
 
 /* ---------- every word of the app, in Santa's language (the parent page too) ---------- */
 const elP=(n,one,many)=>n+' '+(n===1?one:many),enP=elP;
+const ruAcc=d=>String(d).replace(/^(сред|пятниц|суббот)а/,'$1у');
 const ruW=(n,a,b,c)=>{const t=n%10,h=n%100;return t===1&&h!==11?a:t>=2&&t<=4&&(h<12||h>14)?b:c;},ruP=(n,a,b,c)=>n+' '+ruW(n,a,b,c);
 const TX={
   el:{title:'Η Μαγική Κάμερα του Αγίου Βασίλη',kIntro:'✦ ΕΝΑ ΜΑΓΙΚΟ ΜΥΣΤΙΚΟ ✦',ready:'✦ Πάμε!',foot:'✦ ΧΡΙΣΤΟΥΓΕΝΝΙΑΤΙΚΗ ΜΑΓΕΙΑ ✦',
@@ -520,8 +529,8 @@ const TX={
       s2:(tonight?'Απόψε, όμως, η κάμερά '+(many?'σας':'σου')+' έχει αποκτήσει':'Την παραμονή '+occ().eve+', όμως, η κάμερά '+(many?'σας':'σου')+' θα αποκτήσει')+' μια ξεχωριστή μαγική δύναμη…',
       s3:many?'Ίσως καταφέρετε να τον δείτε!':'Ίσως καταφέρεις να τον δεις!',
       q:'«'+(n?nm+', κ':'Κ')+'άτι μαγικό '+(tonight?'συμβαίνει απόψε':'θα συμβεί σύντομα')+'…»'}),
-    tk:(day,t)=>'Θα εμφανιστεί <b>'+esc(day)+', '+t+'</b>',now:'Είναι η ώρα του!',past:'Αυτή η ώρα έχει περάσει. Άλλαξε την ημερομηνία ή την ώρα.',
-    wh:(f,ny,wx,wn)=>f?'Θα πει «'+(ny?wn:wx)+'!» όποια ημερομηνία κι αν βάλετε.':ny?'Θα πει «'+wn+'!», αφού η ημερομηνία είναι από 31/12 ως 6/1.':'Θα πει «'+wx+'!». Από 31/12 ως 6/1 θα έλεγε «'+wn+'!».',
+    tk:(day,t)=>'Θα εμφανιστεί <b>την '+esc(day)+', στις&nbsp;'+t+'</b>',now:'Είναι η ώρα του!',past:'Αυτή η ώρα έχει περάσει. Άλλαξε την ημερομηνία ή την ώρα.',
+    wh:(f,ny,wx,wn)=>f?'Ο Άγιος Βασίλης θα πει «'+(ny?wn:wx)+'!», όποια ημερομηνία κι αν βάλεις.':'Η ευχή επιλέγεται αυτόματα, ανάλογα με την ημερομηνία. Από τις 31 Δεκεμβρίου έως τις 6 Ιανουαρίου, ο Άγιος Βασίλης θα ευχηθεί «'+wn+'!». Με αυτή την ημερομηνία θα πει «'+(ny?wn:wx)+'!».',
     pinfo:(t,day)=>'Ώρα: '+t+' · '+day+'. Το «Να περάσει τώρα» φέρνει τον Άγιο Βασίλη αμέσως.',
     lnames:{el:'Ελληνικά',en:'Αγγλικά',ru:'Ρωσικά'},
     p_camNo:'Η κάμερα δεν επιτράπηκε, οπότε ο Άγιος Βασίλης θα εμφανιστεί σε ζωγραφιστό ουρανό. Επίτρεψέ την από τις ρυθμίσεις του browser, ή πάτησε ξανά για να συνεχίσεις.',
@@ -533,7 +542,7 @@ const TX={
       camDenied:'Δεν δόθηκε άδεια για την κάμερα, γι’ αυτό βλέπετε ζωγραφιστό ουρανό. Επιτρέψτε την κάμερα και ανοίξτε ξανά τη σελίδα.',camFail:'Η κάμερα δεν άνοιξε, γι’ αυτό βλέπετε ζωγραφιστό ουρανό.'}},
   en:{title:'Santa’s Magic Camera',kIntro:'✦ A MAGIC SECRET ✦',ready:'✦ Let’s go!',foot:'✦ CHRISTMAS MAGIC ✦',
     kWait:'✦ MAGIC DETECTOR ✦',energy:'MAGIC ENERGY',openCam:'✦ Open the magic camera',
-    headWait:'The magic is getting closer…',headDone:'The magic is here!',capWait:'UNTIL THE MAGIC MEETING',capDone:'THE MAGIC MEETING IS NOW',
+    headWait:'The magic is getting closer…',headDone:'The magic is here!',capWait:'UNTIL THE MAGICAL ENCOUNTER',capDone:'THE MAGICAL ENCOUNTER IS NOW',
     eSearch:'The detector is searching the sky…',eDetect:'Christmas magic detected in the sky…',eFull:'The magic energy is at its peak!',
     compass:['N','E','S','W'],
     radar:'Santa Radar',looking:'Looking for Santa',hint:'Point the phone at the sky',photos:'Your photos',shot:'Take a photo',
@@ -558,28 +567,28 @@ const TX={
       s2:tonight?'But tonight, your camera has a very special magic power…':'But on '+occ().eve+', your camera will have a very special magic power…',
       s3:'Maybe you’ll get to see him!',
       q:'“'+(n?nm+', s':'S')+'omething magical '+(tonight?'is happening tonight':'will happen soon')+'…”'}),
-    tk:(day,t)=>'He’ll appear on <b>'+esc(day)+' at&nbsp;'+t+'</b>',now:'It’s his time!',past:'That time has passed. Change the date or the time.',
-    wh:(f,ny,wx,wn)=>f?'He’ll say “'+(ny?wn:wx)+'!” whatever date you set.':ny?'He’ll say “'+wn+'!”, because the date is between 31/12 and 6/1.':'He’ll say “'+wx+'!”. From 31/12 to 6/1 he would say “'+wn+'!”.',
+    tk:(day,t)=>'Santa will appear on <b>'+esc(day)+' at&nbsp;'+t+'</b>',now:'It’s his time!',past:'That time has passed. Change the date or the time.',
+    wh:(f,ny,wx,wn)=>f?'Santa will say “'+(ny?wn:wx)+'!”, whatever the date.':'The greeting is chosen automatically from the date. From 31 December to 6 January, Santa says “'+wn+'!”. On this date he’ll say “'+(ny?wn:wx)+'!”.',
     pinfo:(t,day)=>'Time: '+t+' · '+day+'. “Fly by now” brings Santa straight away.',
     parT:'For parents',parNow:'Fly by now',parSet:'Settings',parClose:'Continue',
-    p_h1:'Santa’s<br>Magic Camera',p_tag:'SEE THE MAGIC · SEE SANTA',p_kick:'✦ PARENT SETTINGS',p_h2:'The magic meeting',
-    p_intro:'Prepare an unforgettable Christmas surprise for your child.',
-    p_name:'Child’s name',p_nameEg:'e.g. Natalie',p_nameHelp:'As Santa will write it in stardust, e.g. “Natalie”. For more than one child, separate the names with commas, e.g. “Natalie, Tom, Emma”. He’ll write “Natalie, Tom and Emma” and speak to all of them.',
-    p_langNote:'🎅 Santa will speak English',rotate:'Turn your phone sideways to see the reindeer too!',p_s8:'<b>Sideways looks best:</b> with the phone held sideways, the whole sleigh and all the reindeer fit. The app reminds the child too.',p_langT:'Language',p_langSub:'Santa will speak this language, and the whole app will be shown in it.',p_close:'Close',lnames:{el:'Greek',en:'English',ru:'Russian'},
-    p_when:'When will he appear?',p_date:'Date',p_time:'Time',p_hhA:'Hour, 00 to 23',p_mmA:'Minutes, 00 to 59',
-    p_timeHelp:'Type the time or swipe the numbers up and down. The phone’s clock is used.',
+    p_h1:'Santa’s<br>Magic Camera',p_tag:'SEE THE MAGIC · SEE SANTA',p_kick:'✦ PARENT SETTINGS',p_h2:'A magical encounter',
+    p_intro:'Create an unforgettable Christmas surprise for your child.',
+    p_name:'Child’s name',p_nameEg:'e.g. Natalie',p_nameHelp:'Enter your child’s name as you’d like Santa to write it in stardust. For multiple children, separate their names with commas, e.g. “Natalie, Tom, Emma”. Santa will write “Natalie, Tom and Emma” and speak to them all.',
+    p_langNote:'🎅 Santa will speak English',rotate:'Turn your phone sideways to see the reindeer too!',p_s8:'<b>Landscape mode works best:</b> Hold the phone horizontally to see Santa’s entire sleigh and all the reindeer. Make sure auto-rotate is on. The app will also remind your child.',p_langT:'Language',p_langSub:'Santa will speak this language, and the whole app will be shown in it.',p_close:'Close',lnames:{el:'Greek',en:'English',ru:'Russian'},
+    p_when:'When will Santa appear?',p_date:'Date',p_time:'Time',p_hhA:'Hour, 00 to 23',p_mmA:'Minutes, 00 to 59',
+    p_timeHelp:'Enter the time or swipe up and down to adjust it. The app uses your phone’s local time.',
     p_go:'✦ Activate the magic camera',p_camNo:'The camera wasn’t allowed, so Santa will appear in a painted sky. Allow it in the browser settings, or tap again to continue.',
-    p_more:'More settings',p_wish:'Which greeting he says',p_wAuto:'From the<br>date',p_wX:'Merry<br>Christmas',p_wNY:'Happy<br>New Year',
-    p_sound:'Bells and music',p_msg:'The name is written in the sky in stardust',p_voice:'Santa talks to the child: “You found me? Ho ho ho!”',
-    p_test2:'Test the whole sequence (15″ countdown)',p_test:'Test: straight to the camera',
-    p_quote:'“Some things can only be seen through magic…”',p_secrets:'Instructions for parents',
-    p_s1:'<b>How it works:</b> tap “Activate the magic camera” and give the phone to your child. They’ll see a magic detector with a countdown. At the time you set, they tap “Open the magic camera”, hold the phone up to the sky, and Santa comes.',
-    p_s2:'<b>To skip the wait:</b> on the magic detector, press and hold the radar {radar} until the circle fills. The countdown jumps to the last 10 seconds.',
-    p_s3:'<b>Back to this page:</b> press and hold the {icon} at the top right until the circle fills. In the camera it first opens “For parents”.',p_back:'To come back here, press and hold the {icon} at the top right until the circle fills.',
-    p_s4:'<b>To fly by again:</b> in the camera, press and hold the radar card {radar} until the circle fills.',
-    p_s5:'Turn off the room lights or open the window, so there are no reflections in the glass. Turn the volume up.',
-    p_s6:'The camera button saves the photos to the phone. The ones the app takes by itself are at the bottom left.',
-    p_s7:'The name stays only on this phone.'},
+    p_more:'More settings',p_wish:'Santa’s greeting',p_wAuto:'Automatic',p_wX:'Merry<br>Christmas',p_wNY:'Happy<br>New Year',
+    p_sound:'Bells and music',p_msg:'Write names in the sky with stardust',p_voice:'Santa speaks: “You found me? Ho ho ho!”',
+    p_test2:'Test the full experience (15-second countdown)',p_test:'Test: skip to camera',
+    p_quote:'“Some things can only be seen if you believe in magic…”',p_secrets:'Instructions for parents',
+    p_s1:'<b>How it works:</b> Tap “Activate the magic camera” and hand the phone to your child. They’ll see a magic detector with a countdown. When the countdown ends, they can tap “Open the magic camera”, point the phone towards the sky and watch Santa appear.',
+    p_s2:'<b>To skip the wait:</b> On the magic detector screen, press and hold the radar {radar} until the circle fills. The countdown will jump to the final 10 seconds.',
+    p_s3:'<b>To return to settings:</b> Press and hold the {icon} in the top-right corner until the circle fills. On the camera screen, this will first open the “For parents” menu.',p_back:'To return to this page, press and hold the {icon} in the top-right corner until the circle fills.',
+    p_s4:'<b>To see Santa fly by again:</b> On the camera screen, press and hold the radar card {radar} until the circle fills.',
+    p_s5:'<b>For the best experience:</b> Turn off the room lights to avoid reflections when viewing through a window. Turn up the volume to enjoy the full magical experience.',
+    p_s6:'<b>Capture the magic:</b> Tap the camera button to save photos to your phone. Photos taken automatically by the app can be found in the bottom-left corner.',
+    p_s7:'<b>Privacy:</b> Your child’s name stays on this device.'},
   ru:{title:'Волшебная камера Санта-Клауса',kIntro:'✦ ВОЛШЕБНЫЙ СЕКРЕТ ✦',ready:'✦ Поехали!',foot:'✦ ПРАЗДНИЧНОЕ ВОЛШЕБСТВО ✦',
     kWait:'✦ ВОЛШЕБНЫЙ ДЕТЕКТОР ✦',energy:'ВОЛШЕБНАЯ ЭНЕРГИЯ',openCam:'✦ Открой волшебную камеру',
     headWait:'Волшебство уже близко…',headDone:'Волшебство уже здесь!',capWait:'ДО ВОЛШЕБНОЙ ВСТРЕЧИ',capDone:'ВОЛШЕБНАЯ ВСТРЕЧА — СЕЙЧАС',
@@ -607,28 +616,28 @@ const TX={
       s2:'Но '+(tonight?'сегодня':occ().eve)+' у '+(many?'вашей':'твоей')+' камеры '+(tonight?'появилась':'появится')+' особая волшебная сила…',
       s3:many?'Может быть, вы его увидите!':'Может быть, ты его увидишь!',
       q:'«'+(n?nm+', '+q:q[0].toUpperCase()+q.slice(1))+'»'};},
-    tk:(day,t)=>'Он появится: <b>'+esc(day)+', в&nbsp;'+t+'</b>',now:'Его время пришло!',past:'Это время уже прошло. Измените дату или время.',
-    wh:(f,ny,wx,wn)=>f?'Он скажет «'+(ny?wn:wx)+'!» при любой дате.':ny?'Он скажет «'+wn+'!», потому что дата — с 31.12 по 6.01.':'Он скажет «'+wx+'!». С 31.12 по 6.01 он сказал бы «'+wn+'!».',
+    tk:(day,t)=>'Санта появится <b>в '+esc(ruAcc(day))+', в&nbsp;'+t+'</b>',now:'Его время пришло!',past:'Это время уже прошло. Измените дату или время.',
+    wh:(f,ny,wx,wn)=>f?'Санта скажет «'+(ny?wn:wx)+'!» при любой дате.':'Поздравление выбирается автоматически в зависимости от даты. С 31 декабря по 6 января Санта поздравит с Новым годом. В выбранный день он скажет «'+(ny?wn:wx)+'!».',
     pinfo:(t,day)=>'Время: '+t+' · '+day+'. Кнопка «Пусть пролетит сейчас» вызывает Санту сразу.',
     parT:'Для родителей',parNow:'Пусть пролетит сейчас',parSet:'Настройки',parClose:'Продолжить',
     p_h1:'Волшебная камера<br>Санта-Клауса',p_tag:'УВИДЬ ВОЛШЕБСТВО · УВИДЬ САНТУ',p_kick:'✦ НАСТРОЙКИ ДЛЯ РОДИТЕЛЕЙ',p_h2:'Волшебная встреча',
-    p_intro:'Подготовьте незабываемый праздничный сюрприз для вашего ребёнка.',
-    p_name:'Имя ребёнка',p_nameEg:'например, Маша',p_nameHelp:'Так Санта напишет его звёздной пылью, например «Маша». Если детей несколько, перечислите имена через запятую, например «Маша, Петя, Аня». Санта напишет «Маша, Петя и Аня» и обратится ко всем детям.',
-    p_langNote:'🎅 Санта будет говорить по-русски',rotate:'Поверни телефон боком, чтобы увидеть и оленей!',p_s8:'<b>Лучше горизонтально:</b> если держать телефон боком, видны сани и все олени. Приложение напомнит об этом и ребёнку.',p_langT:'Язык',p_langSub:'На этом языке будет говорить Санта, и на нём будет показано всё приложение.',p_close:'Закрыть',lnames:{el:'Греческий',en:'Английский',ru:'Русский'},
-    p_when:'Когда он появится?',p_date:'Дата',p_time:'Время',p_hhA:'Часы, от 00 до 23',p_mmA:'Минуты, от 00 до 59',
-    p_timeHelp:'Введите время или листайте цифры вверх и вниз. Используется время телефона.',
+    p_intro:'Подарите своему ребёнку незабываемый праздничный сюрприз.',
+    p_name:'Имя ребёнка',p_nameEg:'например, Маша',p_nameHelp:'Введите имя ребёнка так, как вы хотите, чтобы Санта написал его звёздной пылью на небе. Если детей несколько, укажите их имена через запятую, например: «Маша, Петя, Аня». Санта напишет «Маша, Петя и Аня» и обратится ко всем детям.',
+    p_langNote:'🎅 Санта будет говорить по-русски',rotate:'Поверни телефон боком, чтобы увидеть и оленей!',p_s8:'<b>Горизонтальный режим:</b> Держите телефон горизонтально, чтобы увидеть сани Санты целиком и всех северных оленей. Убедитесь, что автоповорот экрана включён. Приложение также напомнит об этом ребёнку.',p_langT:'Язык',p_langSub:'На этом языке будет говорить Санта, и на нём будет показано всё приложение.',p_close:'Закрыть',lnames:{el:'Греческий',en:'Английский',ru:'Русский'},
+    p_when:'Когда появится Санта?',p_date:'Дата',p_time:'Время',p_hhA:'Часы, от 00 до 23',p_mmA:'Минуты, от 00 до 59',
+    p_timeHelp:'Введите время вручную или прокрутите цифры вверх или вниз. Приложение использует местное время вашего телефона.',
     p_go:'✦ Включить волшебную камеру',p_camNo:'Камера не разрешена, поэтому Санта появится на нарисованном небе. Разрешите её в настройках браузера или нажмите ещё раз, чтобы продолжить.',
-    p_more:'Дополнительные настройки',p_wish:'Какое поздравление он скажет',p_wAuto:'По<br>дате',p_wX:'С<br>Рождеством',p_wNY:'С Новым<br>годом',
-    p_sound:'Колокольчики и музыка',p_msg:'Имя появляется в небе из звёздной пыли',p_voice:'Санта говорит с ребёнком: «Ты меня видишь? Хо-хо-хо!»',
-    p_test2:'Проверить всё по порядку (отсчёт 15″)',p_test:'Проверка: сразу в камеру',
-    p_quote:'«Некоторые вещи можно увидеть только с помощью волшебства…»',p_secrets:'Инструкция для родителей',
-    p_s1:'<b>Как это работает:</b> нажмите «Включить волшебную камеру» и дайте телефон ребёнку. Он увидит волшебный детектор с обратным отсчётом. В назначенное время ребёнок нажимает «Открой волшебную камеру», поднимает телефон к небу — и прилетает Санта.',
-    p_s2:'<b>Чтобы не ждать:</b> на волшебном детекторе нажмите на радар {radar} и держите, пока не заполнится круг. Отсчёт перескочит на последние 10 секунд.',
-    p_s3:'<b>Вернуться на эту страницу:</b> нажмите на {icon} вверху справа и держите, пока не заполнится круг. В камере сначала откроется окно «Для родителей».',p_back:'Чтобы вернуться сюда, нажмите на {icon} вверху справа и держите, пока не заполнится круг.',
-    p_s4:'<b>Чтобы он пролетел ещё раз:</b> в камере нажмите на карточку радара {radar} и держите, пока не заполнится круг.',
-    p_s5:'Выключите свет в комнате или откройте окно, чтобы в стекле не было отражений. Сделайте звук погромче.',
-    p_s6:'Кнопка камеры сохраняет фото в телефон. Снимки, которые приложение делает само, — внизу слева.',
-    p_s7:'Имя хранится только на этом телефоне.',
+    p_more:'Дополнительные настройки',p_wish:'Поздравление Санты',p_wAuto:'Автомати&shy;чески',p_wX:'С<br>Рожде&shy;ством',p_wNY:'С Новым<br>годом',
+    p_sound:'Колокольчики и музыка',p_msg:'Имена на небе из звёздной пыли',p_voice:'Санта говорит: «Ты меня видишь? Хо-хо-хо!»',
+    p_test2:'Полная проверка (обратный отсчёт 15 сек.)',p_test:'Проверка: сразу открыть камеру',
+    p_quote:'«Некоторые вещи можно увидеть, только если веришь в волшебство…»',p_secrets:'Инструкция для родителей',
+    p_s1:'<b>Как это работает:</b> Нажмите «Включить волшебную камеру» и передайте телефон ребёнку. На экране появится волшебный детектор с обратным отсчётом. Когда отсчёт закончится, ребёнок сможет нажать «Открой волшебную камеру», направить телефон на небо и увидеть Санту.',
+    p_s2:'<b>Как сократить ожидание:</b> На экране волшебного детектора нажмите и удерживайте радар {radar}, пока круг не заполнится. Обратный отсчёт перескочит на последние 10 секунд.',
+    p_s3:'<b>Возврат к настройкам:</b> Нажмите и удерживайте значок {icon} в правом верхнем углу, пока круг не заполнится. На экране камеры сначала откроется меню «Для родителей».',p_back:'Чтобы вернуться на эту страницу, нажмите и удерживайте значок {icon} в правом верхнем углу, пока круг не заполнится.',
+    p_s4:'<b>Повторное появление Санты:</b> Чтобы снова увидеть пролетающего Санту, нажмите и удерживайте карточку радара {radar} на экране камеры, пока круг не заполнится.',
+    p_s5:'<b>Для лучшего впечатления:</b> Выключите свет в комнате, чтобы избежать отражений в оконном стекле. Увеличьте громкость, чтобы в полной мере насладиться волшебством.',
+    p_s6:'<b>Сохраните волшебные моменты:</b> Нажмите кнопку камеры, чтобы сохранить фотографии на телефоне. Снимки, сделанные приложением автоматически, отображаются в левом нижнем углу экрана.',
+    p_s7:'<b>Конфиденциальность:</b> Имена детей хранятся только на вашем устройстве.',
     pl:{rotate:'Поверните телефон боком, чтобы увидеть и оленей!',openCam:'✦ Откройте волшебную камеру',hint:'Направьте телефон на небо',photos:'Ваши фотографии',
       sees:'Он вас видит!',listen:'Послушайте, что он говорит',there:'Вот он! Видите его?',over:'Летит над вашим домом',bells:'Слышите колокольчики?',look:'Посмотрите ',
       lookUp:'Посмотрите вверх, на небо',saw:'Он вас увидел!',passed:'Он пролетел над вашим домом!',near:'Он почти у вашего дома!',
@@ -652,9 +661,22 @@ function applyLang(){
   put('ta',(e,v)=>e.setAttribute('aria-label',v));put('talt',(e,v)=>e.setAttribute('alt',v));put('tph',(e,v)=>e.setAttribute('placeholder',v));
   document.documentElement.lang=LG();if(document.title!==X.title)document.title=X.title;
   /* the stardust is drawn on a canvas, so its letters (Greek, Cyrillic) are loaded ahead */
+  fitWish();
   const w=occ().wish+', '+S.names+'!';
   if(FONTK!==LG()+w){FONTK=LG()+w;try{if(document.fonts&&document.fonts.load){document.fonts.load('italic 700 40px Alegreya',w);document.fonts.load('800 20px Alegreya',X.title);}}catch(e){}}
 }
+/* greeting buttons: if any label needs more lines than written (a word broke), stack them; see .seg.wish.stack */
+function fitWish(){
+  const f=document.querySelector('.seg.wish');if(!f||!f.offsetParent)return;
+  f.classList.remove('stack');
+  const broke=[...f.querySelectorAll('span')].some(e=>{if(e.scrollWidth>e.clientWidth+1)return true;
+    const r=document.createRange();r.selectNodeContents(e);
+    return new Set([...r.getClientRects()].filter(q=>q.width>.5).map(q=>Math.round(q.top))).size>e.querySelectorAll('br').length+1;});
+  f.classList.toggle('stack',broke);
+}
+{let fq=0;const fitSoon=()=>{if(!fq)fq=requestAnimationFrame(()=>{fq=0;fitWish();});};
+ addEventListener('resize',fitSoon);document.getElementById('prefs').addEventListener('toggle',fitSoon);
+ try{document.fonts.ready.then(fitSoon);document.fonts.addEventListener('loadingdone',fitSoon);}catch(e){}}
 function occ(){
   const d=(S.date||DEF.date).split('-').map(Number),m=d[1],day=d[2];
   const ny=S.wish==='ny'?true:S.wish==='xmas'?false:(m===12&&day>=31)||(m===1&&day<=6);
