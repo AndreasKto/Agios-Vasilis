@@ -113,6 +113,14 @@ input::placeholder{color:rgba(246,242,234,.45)}
 .gear .hold{position:absolute;left:-3px;top:-3px;width:calc(100% + 6px);height:calc(100% + 6px);transform:rotate(-90deg);pointer-events:none}
 .gear .hold circle{fill:none;stroke:var(--gold);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:113.1;stroke-dashoffset:113.1;opacity:0}
 .gear.holding .hold circle{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset var(--hold,1.5s) linear}
+/* the secret holds on the radars: the ring shows only after half a second, so a child's tap shows nothing */
+.rwrap{position:relative;display:inline-block;line-height:0}
+.rwrap .hold{position:absolute;left:-8px;top:-8px;width:calc(100% + 16px);height:calc(100% + 16px);transform:rotate(-90deg);pointer-events:none}
+.scopew{position:relative;flex:none;width:58px;height:58px}
+.scopew .hold{position:absolute;left:-6px;top:-6px;width:70px;height:70px;transform:rotate(-90deg);pointer-events:none}
+.rwrap .hold circle,.scopew .hold circle{fill:none;stroke:var(--gold);stroke-width:3px;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-dasharray:119.4;stroke-dashoffset:119.4;opacity:0}
+.rwrap.holding .hold circle,.radar.holding .hold circle{opacity:1;stroke-dashoffset:0;transition:opacity .2s linear .5s,stroke-dashoffset var(--fill,1s) linear .5s}
+.radar.dim.holding{opacity:1}
 .holdtip{position:fixed;z-index:20;max-width:72vw;padding:7px 12px;border-radius:12px;background:rgba(7,12,32,.9);border:1px solid var(--line);color:var(--ink);font:600 13px/1.3 var(--sans);pointer-events:none}
 .ico-t{display:inline-block;width:1.5em;height:1.5em;vertical-align:-.45em;margin:0 .1em;padding:1px;border-radius:50%;background:rgba(255,255,255,.1);color:var(--ink)}
 .backhint{margin:10px 4px 0;text-align:center}
@@ -256,12 +264,12 @@ label.sub{font-weight:600;font-size:13px;color:var(--muted)}
     <p class="quote" data-t="p_quote">«Μερικά πράγματα μπορείς να τα δεις μόνο μέσα από τη μαγεία…»</p>
 
     <section class="secrets">
-      <h2 data-t="p_secrets">Μυστικά για τους γονείς</h2>
+      <h2 data-t="p_secrets">Οδηγίες για τους γονείς</h2>
       <ol>
         <li data-th="p_s1"><b>Πώς παίζεται:</b> πάτησε «Ενεργοποίηση μαγικής κάμερας» και δώσε το κινητό στο παιδί. Θα δει έναν μαγικό ανιχνευτή με αντίστροφη μέτρηση. Την ώρα που όρισες πατάει «Άνοιξε τη μαγική κάμερα», σηκώνει το κινητό στον ουρανό, και έρχεται ο Άγιος Βασίλης.</li>
-        <li data-th="p_s2"><b>Για να μην περιμένετε:</b> στον μαγικό ανιχνευτή, κράτησε πατημένο το ραντάρ για ενάμισι δευτερόλεπτο. Η μέτρηση πηγαίνει στα τελευταία 10 δευτερόλεπτα.</li>
         <li data-th="p_s3"><b>Πίσω σε αυτή τη σελίδα:</b> κράτησε πατημένο το <svg class="ico-t" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(-1.2 .8)"><circle cx="16.5" cy="11" r="2.4"/><path d="M16.5 4v2.4M16.5 15.6V18M9.5 11h2.4M21.1 11h2.4M11.55 6.05l1.7 1.7M19.75 14.25l1.7 1.7M11.55 15.95l1.7-1.7M19.75 7.75l1.7-1.7"/><path d="M26.5 12v6.5a4.5 4.5 0 0 1-4.5 4.5H8M11.5 19.5L8 23l3.5 3.5"/></g></svg> πάνω δεξιά, μέχρι να γεμίσει ο κύκλος. Μέσα στην κάμερα ανοίγει πρώτα το «Για τους γονείς».</li>
-        <li data-th="p_s4"><b>Να ξαναπεράσει:</b> στην κάμερα, κράτησε πατημένη την κάρτα του ραντάρ για ένα δευτερόλεπτο.</li>
+        <li data-th="p_s2"><b>Για να μην περιμένετε:</b> στον μαγικό ανιχνευτή, κράτησε πατημένο το ραντάρ <svg class="ico-t" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="16" r="10.5"/><circle cx="16" cy="16" r="5.5" opacity=".55"/><path d="M16 16l7.4-7.4"/><circle cx="20.3" cy="19.6" r="1.7" fill="currentColor" stroke="none"/></svg>, μέχρι να γεμίσει ο κύκλος. Η μέτρηση πηγαίνει στα τελευταία 10 δευτερόλεπτα.</li>
+        <li data-th="p_s4"><b>Να ξαναπεράσει:</b> στην κάμερα, κράτησε πατημένη την κάρτα του ραντάρ <svg class="ico-t" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="16" r="10.5"/><circle cx="16" cy="16" r="5.5" opacity=".55"/><path d="M16 16l7.4-7.4"/><circle cx="20.3" cy="19.6" r="1.7" fill="currentColor" stroke="none"/></svg>, μέχρι να γεμίσει ο κύκλος.</li>
         <li data-th="p_s5">Σβήσε τα φώτα του δωματίου ή άνοιξε το παράθυρο, για να μη φαίνονται αντανακλάσεις στο τζάμι. Δυνάμωσε την ένταση.</li>
         <li data-th="p_s6">Το κουμπί της κάμερας αποθηκεύει τις φωτογραφίες στο κινητό. Όσες τραβάει μόνη της η εφαρμογή είναι κάτω αριστερά.</li>
         <li data-th="p_s7">Το όνομα μένει μόνο σε αυτό το κινητό.</li>
@@ -289,7 +297,7 @@ label.sub{font-weight:600;font-size:13px;color:var(--muted)}
   <div class="col">
     <p class="title sm" data-t="title">Η Μαγική Κάμερα του Αγίου Βασίλη</p>
     <p class="kick" data-t="kWait">✦ ΜΑΓΙΚΟΣ ΑΝΙΧΝΕΥΤΗΣ ✦</p>
-    <canvas class="radarbig" id="radarCv" aria-hidden="true"></canvas>
+    <div class="rwrap" id="radarWrap"><canvas class="radarbig" id="radarCv" aria-hidden="true"></canvas><svg class="hold" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19"/></svg></div>
     <h2 class="hello" id="wHead">Η μαγεία πλησιάζει…</h2>
     <div class="count" id="wCount" aria-live="off">00:00</div>
     <p class="tag" id="wCap">ΜΕΧΡΙ ΤΗ ΜΑΓΙΚΗ ΣΥΝΑΝΤΗΣΗ</p>
@@ -307,7 +315,7 @@ label.sub{font-weight:600;font-size:13px;color:var(--muted)}
   <canvas id="fx"></canvas>
   <div class="top">
     <div class="radar" id="radar">
-      <div class="scope" aria-hidden="true"><i class="sweep"></i><i class="home"></i><b id="blip"></b></div>
+      <div class="scopew"><div class="scope" aria-hidden="true"><i class="sweep"></i><i class="home"></i><b id="blip"></b></div><svg class="hold" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19"/></svg></div>
       <div class="rt" aria-live="polite"><small data-t="radar">Ραντάρ Αγίου Βασίλη</small><strong id="st1" data-t="looking">Ψάχνω τον Άγιο Βασίλη</strong><span id="st2"></span></div>
     </div>
     <button class="gear" id="gear" type="button" aria-label="Για γονείς, κράτησε πατημένο" data-ta="gear"><svg class="ico" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(-1.2 .8)"><circle cx="16.5" cy="11" r="2.4"/><path d="M16.5 4v2.4M16.5 15.6V18M9.5 11h2.4M21.1 11h2.4M11.55 6.05l1.7 1.7M19.75 14.25l1.7 1.7M11.55 15.95l1.7-1.7M19.75 7.75l1.7-1.7"/><path d="M26.5 12v6.5a4.5 4.5 0 0 1-4.5 4.5H8M11.5 19.5L8 23l3.5 3.5"/></g></svg><svg class="hold" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18"/></svg></button>
@@ -551,11 +559,11 @@ const TX={
     p_more:'More settings',p_wish:'Which greeting he says',p_wAuto:'From the<br>date',p_wX:'Merry<br>Christmas',p_wNY:'Happy<br>New Year',
     p_sound:'Bells and music',p_msg:'The name is written in the sky in stardust',p_voice:'Santa talks to the child: “You found me? Ho ho ho!”',
     p_test2:'Test the whole sequence (15″ countdown)',p_test:'Test: straight to the camera',
-    p_quote:'“Some things can only be seen through magic…”',p_secrets:'Secrets for parents',
+    p_quote:'“Some things can only be seen through magic…”',p_secrets:'Instructions for parents',
     p_s1:'<b>How it works:</b> tap “Activate the magic camera” and give the phone to your child. They’ll see a magic detector with a countdown. At the time you set, they tap “Open the magic camera”, hold the phone up to the sky, and Santa comes.',
-    p_s2:'<b>To skip the wait:</b> on the magic detector, press and hold the radar for a second and a half. The countdown jumps to the last 10 seconds.',
+    p_s2:'<b>To skip the wait:</b> on the magic detector, press and hold the radar {radar} until the circle fills. The countdown jumps to the last 10 seconds.',
     p_s3:'<b>Back to this page:</b> press and hold the {icon} at the top right until the circle fills. In the camera it first opens “For parents”.',p_back:'To come back here, press and hold the {icon} at the top right until the circle fills.',
-    p_s4:'<b>To fly by again:</b> in the camera, press and hold the radar card for one second.',
+    p_s4:'<b>To fly by again:</b> in the camera, press and hold the radar card {radar} until the circle fills.',
     p_s5:'Turn off the room lights or open the window, so there are no reflections in the glass. Turn the volume up.',
     p_s6:'The camera button saves the photos to the phone. The ones the app takes by itself are at the bottom left.',
     p_s7:'The name stays only on this phone.'},
@@ -600,11 +608,11 @@ const TX={
     p_more:'Дополнительные настройки',p_wish:'Какое поздравление он скажет',p_wAuto:'По<br>дате',p_wX:'С<br>Рождеством',p_wNY:'С Новым<br>годом',
     p_sound:'Колокольчики и музыка',p_msg:'Имя появляется в небе из звёздной пыли',p_voice:'Санта говорит с ребёнком: «Ты меня видишь? Хо-хо-хо!»',
     p_test2:'Проверить всё по порядку (отсчёт 15″)',p_test:'Проверка: сразу в камеру',
-    p_quote:'«Некоторые вещи можно увидеть только с помощью волшебства…»',p_secrets:'Секреты для родителей',
+    p_quote:'«Некоторые вещи можно увидеть только с помощью волшебства…»',p_secrets:'Инструкция для родителей',
     p_s1:'<b>Как это работает:</b> нажмите «Включить волшебную камеру» и дайте телефон ребёнку. Он увидит волшебный детектор с обратным отсчётом. В назначенное время ребёнок нажимает «Открой волшебную камеру», поднимает телефон к небу — и прилетает Санта.',
-    p_s2:'<b>Чтобы не ждать:</b> на волшебном детекторе нажмите на радар и подержите полторы секунды. Отсчёт перескочит на последние 10 секунд.',
+    p_s2:'<b>Чтобы не ждать:</b> на волшебном детекторе нажмите на радар {radar} и держите, пока не заполнится круг. Отсчёт перескочит на последние 10 секунд.',
     p_s3:'<b>Вернуться на эту страницу:</b> нажмите на {icon} вверху справа и держите, пока не заполнится круг. В камере сначала откроется окно «Для родителей».',p_back:'Чтобы вернуться сюда, нажмите на {icon} вверху справа и держите, пока не заполнится круг.',
-    p_s4:'<b>Чтобы он пролетел ещё раз:</b> в камере нажмите на карточку радара и подержите одну секунду.',
+    p_s4:'<b>Чтобы он пролетел ещё раз:</b> в камере нажмите на карточку радара {radar} и держите, пока не заполнится круг.',
     p_s5:'Выключите свет в комнате или откройте окно, чтобы в стекле не было отражений. Сделайте звук погромче.',
     p_s6:'Кнопка камеры сохраняет фото в телефон. Снимки, которые приложение делает само, — внизу слева.',
     p_s7:'Имя хранится только на этом телефоне.',
@@ -622,11 +630,12 @@ const X_=()=>{const L=LG(),m=MANY(),k=L+(m?'+':'');if(XC.k!==k){const b=TX[L];XC
 [['t',e=>e.textContent],['th',e=>e.innerHTML],['ta',e=>e.getAttribute('aria-label')],['tph',e=>e.getAttribute('placeholder')],['talt',e=>e.getAttribute('alt')]].forEach(([k,get])=>
   document.querySelectorAll('[data-'+k+']').forEach(e=>{const key=e.dataset[k];if(TX.el[key]==null)TX.el[key]=get(e);}));
 const ICO='<svg class="ico-t" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(-1.2 .8)"><circle cx="16.5" cy="11" r="2.4"/><path d="M16.5 4v2.4M16.5 15.6V18M9.5 11h2.4M21.1 11h2.4M11.55 6.05l1.7 1.7M19.75 14.25l1.7 1.7M11.55 15.95l1.7-1.7M19.75 7.75l1.7-1.7"/><path d="M26.5 12v6.5a4.5 4.5 0 0 1-4.5 4.5H8M11.5 19.5L8 23l3.5 3.5"/></g></svg>';
+const RAD='<svg class="ico-t" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="16" cy="16" r="10.5"/><circle cx="16" cy="16" r="5.5" opacity=".55"/><path d="M16 16l7.4-7.4"/><circle cx="20.3" cy="19.6" r="1.7" fill="currentColor" stroke="none"/></svg>';
 let FONTK='';
 function applyLang(){
   const X=X_(),put=(k,set)=>document.querySelectorAll('[data-'+k+']').forEach(e=>{const v=X[e.dataset[k]];if(typeof v==='string')set(e,v);});
   put('t',(e,v)=>{if(e.textContent!==v)e.textContent=v;});
-  put('th',(e,v)=>{v=v.replace(/\{icon\}/g,ICO);if(e.innerHTML!==v)e.innerHTML=v;});
+  put('th',(e,v)=>{v=v.replace(/\{icon\}/g,ICO).replace(/\{radar\}/g,RAD);if(e.innerHTML!==v)e.innerHTML=v;});
   put('ta',(e,v)=>e.setAttribute('aria-label',v));put('talt',(e,v)=>e.setAttribute('alt',v));put('tph',(e,v)=>e.setAttribute('placeholder',v));
   document.documentElement.lang=LG();if(document.title!==X.title)document.title=X.title;
   /* the stardust is drawn on a canvas, so its letters (Greek, Cyrillic) are loaded ahead */
@@ -1437,15 +1446,15 @@ $('closeP').addEventListener('click',closeModal);
 $('save').addEventListener('click',()=>savePhoto(PHOTOS[PI]));
 
 /* ---------- secret long presses ---------- */
-function longPress(el,ms,fn,shown){
-  /* shown (the parent's button): a ring fills while held, and a short tap says what the button is for.
-     The secret presses on the radar show nothing. */
+function longPress(el,ms,fn,mode){
+  /* mode 'tip' (the parent's button): a ring fills at once, and a short tap says what the button is for.
+     mode 'secret' (the radars): the ring shows only after half a second of holding, and a tap shows nothing. */
   let tm=null;
   el.addEventListener('pointerdown',()=>{clearTimeout(tm);
-    if(shown){el.style.setProperty('--hold',ms+'ms');el.classList.add('holding');}
+    if(mode){el.style.setProperty('--hold',ms+'ms');el.style.setProperty('--fill',Math.max(200,ms-500)+'ms');el.classList.add('holding');}
     tm=setTimeout(()=>{tm=null;el.classList.remove('holding');try{navigator.vibrate&&navigator.vibrate(30);}catch(e){}fn();},ms);});
   ['pointerup','pointerleave','pointercancel'].forEach(t=>el.addEventListener(t,()=>{
-    if(!tm)return;clearTimeout(tm);tm=null;el.classList.remove('holding');if(shown&&t==='pointerup')holdTip(el);}));
+    if(!tm)return;clearTimeout(tm);tm=null;el.classList.remove('holding');if(mode==='tip'&&t==='pointerup')holdTip(el);}));
   el.addEventListener('contextmenu',e=>e.preventDefault());
 }
 let TIPT=null;
@@ -1454,12 +1463,12 @@ function holdTip(el){
   t.textContent=X_().gear;t.style.top=Math.round(r.bottom+8)+'px';t.style.right=Math.max(8,Math.round(innerWidth-r.right))+'px';t.hidden=false;
   clearTimeout(TIPT);TIPT=setTimeout(()=>{t.hidden=true;},2200);
 }
-longPress($('radar'),1100,()=>requestPass(1500));
+longPress($('radar'),1500,()=>requestPass(1500),'secret');
 longPress($('gear'),1500,()=>{$('holdTip').hidden=true;
   const T=times();
   $('pinfo').textContent=X_().pinfo(hhmm(T[0]),dayName(T[0]));
   $('parent').hidden=false;pushModal();
-},true);
+},'tip');
 $('pNow').addEventListener('click',()=>{closeModal();requestPass(2500);});
 $('pSet').addEventListener('click',()=>{$('parent').hidden=true;exitSky();});
 $('pClose').addEventListener('click',closeModal);
@@ -1665,7 +1674,7 @@ $('test2').addEventListener('click',()=>startMagic(true));
 $('test').addEventListener('click',()=>enterSky('test'));
 $('ready').addEventListener('click',startCountdown);
 $('openCam').addEventListener('click',()=>enterSky('magic'));
-longPress($('gear2'),1500,()=>{$('holdTip').hidden=true;toParent();},true);longPress($('gear3'),1500,()=>{$('holdTip').hidden=true;toParent();},true);longPress($('radarCv'),1500,skipCountdown);
+longPress($('gear2'),1500,()=>{$('holdTip').hidden=true;toParent();},'tip');longPress($('gear3'),1500,()=>{$('holdTip').hidden=true;toParent();},'tip');longPress($('radarWrap'),1500,skipCountdown,'secret');
 /* if fullscreen was left (back button, swipe), a tap brings it back */
 ['intro','wait','sky'].forEach(id=>$(id).addEventListener('click',()=>{if(mode===id)goFull();}));
 addEventListener('resize',()=>{if(mode==='sky')sizeFx();});
