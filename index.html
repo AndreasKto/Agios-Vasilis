@@ -1588,6 +1588,8 @@ function show(m){
   if(m==='setup'){ticket();scrollTo(0,0);}
 }
 function goFull(){
+  /* opened from the home-screen icon: it is already full screen as an app, so no browser full screen and no browser notice */
+  try{if(matchMedia('(display-mode: fullscreen)').matches)return;}catch(e){}
   const d=document.documentElement,rq=d.requestFullscreen||d.webkitRequestFullscreen;
   if(!rq||document.fullscreenElement||document.webkitFullscreenElement)return;
   try{const p=rq.call(d,{navigationUI:'hide'});if(p&&p.catch)p.catch(()=>{});}catch(e){}
