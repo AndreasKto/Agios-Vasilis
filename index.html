@@ -433,7 +433,13 @@ const TX={
     tk:(day,t)=>'Θα εμφανιστεί <b>'+esc(day)+', '+t+'</b>',now:'Είναι η ώρα του!',past:'Αυτή η ώρα έχει περάσει. Άλλαξε την ημερομηνία ή την ώρα.',
     wh:(f,ny,wx,wn)=>f?'Θα πει «'+(ny?wn:wx)+'!» όποια ημερομηνία κι αν βάλετε.':ny?'Θα πει «'+wn+'!», αφού η ημερομηνία είναι από 31/12 ως 6/1.':'Θα πει «'+wx+'!». Από 31/12 ως 6/1 θα έλεγε «'+wn+'!».',
     pinfo:(t,day)=>'Ώρα: '+t+' · '+day+'. Το «Να περάσει τώρα» φέρνει τον Άγιο Βασίλη αμέσως.',
-    p_camNo:'Η κάμερα δεν επιτράπηκε, οπότε ο Άγιος Βασίλης θα εμφανιστεί σε ζωγραφιστό ουρανό. Επίτρεψέ την από τις ρυθμίσεις του browser, ή πάτησε ξανά για να συνεχίσεις.'},
+    p_camNo:'Η κάμερα δεν επιτράπηκε, οπότε ο Άγιος Βασίλης θα εμφανιστεί σε ζωγραφιστό ουρανό. Επίτρεψέ την από τις ρυθμίσεις του browser, ή πάτησε ξανά για να συνεχίσεις.',
+    /* more than one child: the same words, said to all of them */
+    pl:{openCam:'✦ Ανοίξτε τη μαγική κάμερα',hint:'Στρέψτε το κινητό στον ουρανό',photos:'Οι φωτογραφίες σας',shot:'Τραβήξτε φωτογραφία',
+      sees:'Σας βλέπει!',listen:'Ακούστε τι σας λέει',there:'Να τος! Τον βλέπετε;',over:'Πετάει πάνω από το σπίτι σας',bells:'Ακούστε τα κουδουνάκια!',look:'Κοιτάξτε ',
+      lookUp:'Κοιτάξτε ψηλά στον ουρανό',saw:'Σας είδε!',passed:'Πέρασε από το σπίτι σας!',near:'Πλησιάζει το σπίτι σας!',
+      camHttps:'Η κάμερα θέλει σύνδεσμο https. Μέχρι τότε βλέπετε ζωγραφιστό ουρανό.',camFrame:'Στην προεπισκόπηση η κάμερα δεν ανοίγει, γι’ αυτό βλέπετε ζωγραφιστό ουρανό.',
+      camDenied:'Δεν δόθηκε άδεια για την κάμερα, γι’ αυτό βλέπετε ζωγραφιστό ουρανό. Επιτρέψτε την κάμερα και ανοίξτε ξανά τη σελίδα.',camFail:'Η κάμερα δεν άνοιξε, γι’ αυτό βλέπετε ζωγραφιστό ουρανό.'}},
   en:{title:'Santa’s Magic Camera',kIntro:'✦ A MAGIC SECRET ✦',ready:'✦ Let’s go!',foot:'✦ CHRISTMAS MAGIC ✦',
     kWait:'✦ MAGIC DETECTOR ✦',energy:'MAGIC ENERGY',openCam:'✦ Open the magic camera',
     headWait:'The magic is getting closer…',headDone:'The magic is here!',capWait:'UNTIL THE MAGIC MEETING',capDone:'THE MAGIC MEETING IS NOW',
@@ -531,9 +537,17 @@ const TX={
     p_s4:'<b>Чтобы он пролетел ещё раз:</b> в камере нажмите на карточку радара и подержите одну секунду.',
     p_s5:'Выключите свет в комнате или откройте окно, чтобы в стекле не было отражений. Сделайте звук погромче.',
     p_s6:'Кнопка камеры сохраняет фото в телефон. Снимки, которые приложение делает само, — внизу слева.',
-    p_s7:'Имя хранится только на этом телефоне.'}
+    p_s7:'Имя хранится только на этом телефоне.',
+    pl:{openCam:'✦ Откройте волшебную камеру',hint:'Направьте телефон на небо',photos:'Ваши фотографии',
+      sees:'Он вас видит!',listen:'Послушайте, что он говорит',there:'Вот он! Видите его?',over:'Летит над вашим домом',bells:'Слышите колокольчики?',look:'Посмотрите ',
+      lookUp:'Посмотрите вверх, на небо',saw:'Он вас увидел!',passed:'Он пролетел над вашим домом!',near:'Он почти у вашего дома!',
+      camHttps:'Камере нужна ссылка https. А пока вы видите нарисованное небо.',camFrame:'В предпросмотре камера не открывается, поэтому вы видите нарисованное небо.',
+      camDenied:'Доступ к камере не разрешён, поэтому вы видите нарисованное небо. Разрешите камеру и откройте страницу снова.',camFail:'Камера не открылась, поэтому вы видите нарисованное небо.'}}
 };
-const LG=()=>TX[S.lang]?S.lang:'el',X_=()=>TX[LG()];
+const LG=()=>TX[S.lang]?S.lang:'el',MANY=()=>names().length>1;
+/* the words of the chosen language; with more than one child, the plural ones on top */
+let XC={k:''};
+const X_=()=>{const L=LG(),m=MANY(),k=L+(m?'+':'');if(XC.k!==k){const b=TX[L];XC={k,v:m&&b.pl?Object.assign({},b,b.pl):b};}return XC.v;};
 /* the Greek words of the page are the page itself: keep them before another language is shown */
 [['t',e=>e.textContent],['th',e=>e.innerHTML],['ta',e=>e.getAttribute('aria-label')],['tph',e=>e.getAttribute('placeholder')],['talt',e=>e.getAttribute('alt')]].forEach(([k,get])=>
   document.querySelectorAll('[data-'+k+']').forEach(e=>{const key=e.dataset[k];if(TX.el[key]==null)TX.el[key]=get(e);}));
@@ -652,10 +666,13 @@ function click(){
 }
 
 /* ---------- the film's own sound (his voice, the hooves): it follows the picture ---------- */
-/* two versions of the sound in each language: the closing wish is Christmas or New Year, by the date or the parent's choice */
+/* the sound in each language: the closing wish is Christmas or New Year, by the date or the parent's choice.
+   With more than one child Santa speaks to all of them (…-pl.mp3), once those recordings are listed in VPL. */
 let VBUF=null,VFOR='',VLOAD='',VBAD={},VSRC=null,VRESTART=0;
+const VPL=new Set([]);
 function voiceFile(){
-  const L=LG(),ny=occ().ny,c=[];
+  const L=LG(),ny=occ().ny,c=[],pl=(L==='el'?'santa-final':'santa-final-'+L)+(ny?'-ny':'')+'-pl.mp3';
+  if(MANY()&&VPL.has(pl))c.push(pl);
   if(L!=='el')c.push('santa-final-'+L+(ny?'-ny':'')+'.mp3','santa-final-'+L+'.mp3');
   c.push(ny?'santa-final-ny.mp3':'santa-final.mp3','santa-final.mp3');
   return c.find(f=>!VBAD[f])||'santa-final.mp3';
@@ -1245,7 +1262,7 @@ function drawSky(now,dt){
 const ROUTE=[[180,'Ξεκίνησε από τον Βόρειο Πόλο'],[150,'Πετάει πάνω από τη Λαπωνία'],[120,'Πετάει πάνω από τη Σκανδιναβία'],[95,'Περνάει πάνω από τη Γερμανία'],[70,'Περνάει πάνω από τις Άλπεις'],[50,'Πετάει πάνω από την Ιταλία'],[32,'Πετάει πάνω από την Ελλάδα'],[18,'Περνάει πάνω από την Κρήτη'],[8,'Πετάει πάνω από τη θάλασσα, προς την Κύπρο'],[3,'Είναι πάνω από την Κύπρο!'],[1,'Πλησιάζει το σπίτι σου!']];
 const ROUTE_EN=[[180,'He left the North Pole'],[150,'Flying over Lapland'],[120,'Flying over Scandinavia'],[95,'Passing over Germany'],[70,'Passing over the Alps'],[50,'Flying over Italy'],[32,'Flying over Greece'],[18,'Passing over Crete'],[8,'Flying over the sea, towards Cyprus'],[3,'He’s over Cyprus!'],[1,'He’s almost at your house!']];
 const ROUTE_RU=[[180,'Вылетел с Северного полюса'],[150,'Летит над Лапландией'],[120,'Летит над Скандинавией'],[95,'Пролетает над Германией'],[70,'Пролетает над Альпами'],[50,'Летит над Италией'],[32,'Летит над Грецией'],[18,'Пролетает над Критом'],[8,'Летит над морем, к Кипру'],[3,'Он над Кипром!'],[1,'Он почти у твоего дома!']];
-const RT=()=>({en:ROUTE_EN,ru:ROUTE_RU})[LG()]||ROUTE;
+const RT=()=>{const r=({en:ROUTE_EN,ru:ROUTE_RU})[LG()]||ROUTE,n=X_().near;return n?r.slice(0,-1).concat([[r[r.length-1][0],n]]):r;};
 function hud(nowP){
   const now=Date.now(),T=times(),X=X_();
   let s1,s2,frac=1,big=null,hint=false;
